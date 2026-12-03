@@ -617,56 +617,90 @@
   <div class="tldr">
 
     <strong>TL;DR:</strong>
-    We transfer heterogeneous pretrained diffusion and flow models
-    to new target domains as high-quality few-step MeanFlow generators,
-    and further improve generation quality with continuous adversarial refinement.
+    We turn pretrained diffusion and flow models with different output parameterizations into high-quality few-step generators for new domains.
+    Our framework introduces MeanFlow-Transfer (MF-T) for joint adaptation and acceleration, and Continuous Adversarial MeanFlow (CAMF),
+    a unified adversarial objective that directly scores finite sampling jumps and remains well-conditioned across interval lengths.
 
   </div>
 
-
   <div class="highlights">
-
+  
+    <!-- Highlight 1: Parameterization -->
+  
     <div class="highlight-box">
-
+  
       <div class="highlight-number">
-        \(x\ /\ \epsilon\ /\ v\ /\ u\)
+        \(x,\;\epsilon,\;v,\;u\)
       </div>
-
+  
+      <div class="highlight-title">
+        Any Parameterization
+      </div>
+  
       <div class="highlight-text">
-        Supports heterogeneous source parameterizations
+        Unified generative adaptation across four pretrained model families
       </div>
-
+  
     </div>
-
-
+  
+  
+    <!-- Highlight 2: Adversarial Criterion -->
+  
     <div class="highlight-box">
-
+  
+      <div class="highlight-number">
+        All Intervals
+      </div>
+  
+      <div class="highlight-title">
+        Unified Adversarial Criterion
+      </div>
+  
+      <div class="highlight-text">
+        From finite sampling jumps to the instantaneous limit
+      </div>
+  
+    </div>
+  
+  
+    <!-- Highlight 3: Efficiency -->
+  
+    <div class="highlight-box">
+  
       <div class="highlight-number">
         Up to 125×
       </div>
-
-      <div class="highlight-text">
-        Fewer NFE with comparable or better FID and FDD than teacher fine-tuning
+  
+      <div class="highlight-title">
+        Fewer NFEs
       </div>
-
+  
+      <div class="highlight-text">
+        Comparable or better generation quality than many-step fine-tuned teachers
+      </div>
+  
     </div>
-
-
+  
+  
+    <!-- Highlight 4: Generation Quality -->
+  
     <div class="highlight-box">
-
+  
       <div class="highlight-number">
-        29%
+        ~30%
       </div>
-
+  
+      <div class="highlight-title">
+        Lower FID
+      </div>
+  
       <div class="highlight-text">
-        Average improvement in Few-step FID in the CAMF stage
+        Average few-step FID reduction over MF-T through CAMF
       </div>
-
+  
     </div>
-
+  
   </div>
-
-</div>
 
 
 
