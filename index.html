@@ -454,9 +454,26 @@
 
 
       /* Highlights */
-
+      
       .highlights {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      
+      .highlight-box {
+        padding: 20px 10px;
+      }
+      
+      .highlight-number {
+        font-size: 23px;
+      }
+      
+      .highlight-title {
+        font-size: 14px;
+      }
+      
+      .highlight-text {
+        font-size: 13px;
       }
 
 
