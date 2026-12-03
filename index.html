@@ -99,7 +99,24 @@ pre { font-size: 14px; line-height: 1.6; }
   .budget strong { font-size: 24px; }
   #results table { font-size: 14px !important; }
 }
-</style></head><body><nav aria-label="Page sections"><a href="#top"><strong>CAMFT</strong></a><div><a href="#explore">Explore</a><a href="#motivation">Why CAMF?</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">BibTeX</a></div></nav><main class="container" id="top"><header class="hero">
+
+/* Figure 6: qualitative comparison */
+.comparison-scroll { overflow-x:auto; }
+.comparison-table { width:100%; min-width:720px; border-collapse:separate; border-spacing:8px; table-layout:fixed; text-align:center; font-size:15px; }
+.comparison-table th { font-weight:650; padding:8px 4px; }
+.comparison-table th:first-child { width:94px; }
+.comparison-table .group { background:var(--soft); border-radius:8px; font-size:16px; }
+.comparison-table .group-ours { background:#eaf3fc; color:var(--blue); }
+.comparison-table td { padding:5px; vertical-align:middle; }
+.comparison-table img { display:block; width:100%; height:auto; border-radius:6px; }
+.comparison-table .camf-row th, .comparison-table .camf-row td { background:#eef6ff; border-radius:8px; }
+.comparison-table .camf-row th { color:var(--blue); }
+.comparison-table .subhead { color:var(--muted); }
+.comparison-table a { display:block; }
+.comparison-hint { font-size:14px; color:var(--muted); text-align:center; }
+@media(max-width:650px) { .comparison-table { min-width:690px; font-size:14px; } #comparison .panel { padding:10px; } }
+
+</style></head><body><nav aria-label="Page sections"><a href="#top"><strong>CAMFT</strong></a><div><a href="#explore">Explore</a><a href="#motivation">Why CAMF?</a><a href="#method">Method</a><a href="#comparison">Comparison</a><a href="#results">Results</a><a href="#citation">BibTeX</a></div></nav><main class="container" id="top"><header class="hero">
 
   <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -224,7 +241,7 @@ pre { font-size: 14px; line-height: 1.6; }
     </div>
 
  </header>
-<section class="showcase"><p class="eyebrow">Unified generative adaptation</p><h2>Any Parameterization. New Domains. Few Steps.</h2><p class="lead">Adapt pretrained diffusion and flow models to new domains and accelerate generation with MeanFlow-Transfer and Continuous Adversarial MeanFlow.</p><img src="assets/1_teaser.png" alt="Overview of source-to-target adaptation and acceleration with MF-T and CAMF"><div class="metrics">
+<section class="showcase"><p class="eyebrow">Unified generative adaptation</p><p class="lead">Adapt pretrained diffusion and flow models to new domains and accelerate generation with MeanFlow-Transfer and Continuous Adversarial MeanFlow.</p><img src="assets/1_teaser.png" alt="Overview of source-to-target adaptation and acceleration with MF-T and CAMF"><div class="metrics">
   <div class="metric">
     <b>4</b>
     <span><strong>Source Model Families</strong></span>
@@ -342,8 +359,45 @@ pre { font-size: 14px; line-height: 1.6; }
     </div>
 
   </section>
-<section id="results"><p class="eyebrow">04 / Quantitative results</p><h2>Better generation at few-step budgets</h2><p class="lead">Compare MF-T against MF-T + CAMF at the same NFE for each model. Values are averages over all five target domains, from Table 2.</p><div class="panel"><div class="controls" id="metrics" role="group" aria-label="Evaluation metric"></div><div class="legend"><span><i class="swatch" style="background:#91a5c1"></i>MF-T</span><span><i class="swatch" style="background:#087f82"></i>MF-T + CAMF</span></div><div id="chart" aria-live="polite"></div><p class="caption">Lower is better. The displayed NFE differs across source models; unlike the appendix gallery above, this chart uses the model-specific budgets from Table 2.</p></div><h3>Sampling efficiency and quality relative to many-step fine-tuning</h3><div class="panel" style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left;font-size:14px"><thead><tr><th>Model</th><th>FT NFE → Ours</th><th>FT FID → Ours</th></tr></thead><tbody><tr><td>SiT</td><td>500 → 4</td><td>10.47 → 10.30</td></tr><tr><td>DiT</td><td>500 → 8</td><td>11.87 → 11.17</td></tr><tr><td>JiT</td><td>100 → 4</td><td>16.97 → 22.11</td></tr></tbody></table><p class="caption">Table 2 averages. JiT trades some quality for fewer evaluations; NFE ratios are not measured wall-clock speedups.</p></div></section>
-<section id="limited"><p class="eyebrow">05 / Data efficiency</p><h2>Less target data, fewer evaluations</h2><p class="lead">With iMF-XL/2, MF-T + CAMF using 10% of target data at 2 NFE outperforms full-data MF-T at 4 NFE, averaged over CUB and Stanford Cars (Figure 7).</p><div class="two"><div class="panel"><span class="field">MF-T</span><h3>100% target data · 4 NFE</h3><div class="bar-track"><div class="bar" style="width:100%"></div></div></div><div class="panel"><span class="field">MF-T + CAMF</span><h3>10% target data · 2 NFE</h3><div class="bar-track"><div class="bar ours" style="width:10%"></div></div></div></div></section>
+<section id="comparison">
+  <p class="eyebrow">04 / Qualitative comparison</p>
+  <h2>Comparing adversarial refinement methods</h2>
+  <p class="lead">Compare CAMF, AFM and CAFM with and without MeanFlow-Transfer at 4 and 250 neural function evaluations (NFEs).</p>
+  <div class="panel">
+    <div class="comparison-scroll" role="region" aria-label="Qualitative comparison table" tabindex="0">
+      <table class="comparison-table">
+        <thead>
+          <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2" class="group group-ours">With MF-T</th><th scope="colgroup" colspan="2" class="group">Without MF-T</th></tr>
+          <tr class="subhead"><th scope="col">4 NFE</th><th scope="col">250 NFE</th><th scope="col">4 NFE</th><th scope="col">250 NFE</th></tr>
+        </thead>
+        <tbody>
+        <tr class="camf-row"><th scope="row">CAMF (ours)</th>
+          <td><a href="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" alt="CAMF, with MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
+          <td><a href="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" alt="CAMF, with MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
+          <td><a href="assets/cub_birds/Comparison/camf_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/camf_nfe4.jpg" alt="CAMF, without MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
+          <td><a href="assets/cub_birds/Comparison/camf_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/camf_nfe250.jpg" alt="CAMF, without MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
+        </tr>
+        <tr><th scope="row">AFM</th>
+          <td><a href="assets/cub_birds/Comparison/mftafm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftafm_nfe4.jpg" alt="AFM, with MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
+          <td><a href="assets/cub_birds/Comparison/mftafm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftafm_nfe250.jpg" alt="AFM, with MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
+          <td><a href="assets/cub_birds/Comparison/afm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/afm_nfe4.jpg" alt="AFM, without MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
+          <td><a href="assets/cub_birds/Comparison/afm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/afm_nfe250.jpg" alt="AFM, without MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
+        </tr>
+        <tr><th scope="row">CAFM</th>
+          <td><a href="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" alt="CAFM, with MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
+          <td><a href="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" alt="CAFM, with MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
+          <td><a href="assets/cub_birds/Comparison/cafm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/cafm_nfe4.jpg" alt="CAFM, without MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
+          <td><a href="assets/cub_birds/Comparison/cafm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/cafm_nfe250.jpg" alt="CAFM, without MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption"><strong>Quality comparison of generated samples (Figure 6).</strong> Model: iMF-XL/2. Target domain: Birds (CUB). Unconditional samples.</p>
+    <p class="comparison-hint">Select any image to view it at full resolution. On narrow screens, scroll horizontally to compare all columns.</p>
+  </div>
+</section>
+<section id="results"><p class="eyebrow">05 / Quantitative results</p><h2>Better generation at few-step budgets</h2><p class="lead">Compare MF-T against MF-T + CAMF at the same NFE for each model. Values are averages over all five target domains, from Table 2.</p><div class="panel"><div class="controls" id="metrics" role="group" aria-label="Evaluation metric"></div><div class="legend"><span><i class="swatch" style="background:#91a5c1"></i>MF-T</span><span><i class="swatch" style="background:#087f82"></i>MF-T + CAMF</span></div><div id="chart" aria-live="polite"></div><p class="caption">Lower is better. The displayed NFE differs across source models; unlike the appendix gallery above, this chart uses the model-specific budgets from Table 2.</p></div><h3>Sampling efficiency and quality relative to many-step fine-tuning</h3><div class="panel" style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left;font-size:14px"><thead><tr><th>Model</th><th>FT NFE → Ours</th><th>FT FID → Ours</th></tr></thead><tbody><tr><td>SiT</td><td>500 → 4</td><td>10.47 → 10.30</td></tr><tr><td>DiT</td><td>500 → 8</td><td>11.87 → 11.17</td></tr><tr><td>JiT</td><td>100 → 4</td><td>16.97 → 22.11</td></tr></tbody></table><p class="caption">Table 2 averages. JiT trades some quality for fewer evaluations; NFE ratios are not measured wall-clock speedups.</p></div></section>
+<section id="limited"><p class="eyebrow">06 / Data efficiency</p><h2>Less target data, fewer evaluations</h2><p class="lead">With iMF-XL/2, MF-T + CAMF using 10% of target data at 2 NFE outperforms full-data MF-T at 4 NFE, averaged over CUB and Stanford Cars (Figure 7).</p><div class="two"><div class="panel"><span class="field">MF-T</span><h3>100% target data · 4 NFE</h3><div class="bar-track"><div class="bar" style="width:100%"></div></div></div><div class="panel"><span class="field">MF-T + CAMF</span><h3>10% target data · 2 NFE</h3><div class="bar-track"><div class="bar ours" style="width:10%"></div></div></div></div></section>
 <section id="citation">
 
     <h2>
