@@ -198,6 +198,21 @@ pre { font-size: 14px; line-height: 1.6; }
   .gallery-image { margin: 16px auto; }
 }
 
+
+/* Full-width comparison strips, matching the main gallery width. */
+.comparison-group { width: min(100%, 760px); margin: 0 auto 32px; }
+.comparison-group h3 { text-align:center; font-size:23px; padding:12px; margin:0 0 20px; border-radius:8px; background:var(--soft); }
+.comparison-group.with-mft h3 { background:#eaf3fc; color:var(--blue); }
+.comparison-budget { margin: 0 0 26px; }
+.comparison-budget h4 { font-size:18px; text-align:center; margin:0 0 14px; color:var(--muted); }
+.comparison-strip { margin:0 0 16px; }
+.comparison-strip figcaption { font-size:16px; font-weight:650; text-align:left; margin:0 0 5px; }
+.comparison-strip.comparison-ours figcaption { color:var(--blue); }
+.comparison-strip a { display:block; width:100%; }
+.comparison-strip img { display:block; width:100%; height:auto; border-radius:4px; }
+.comparison-group + .comparison-group { border-top:1px solid var(--line); padding-top:28px; }
+@media(max-width:650px) { .comparison-panel { padding:12px; } .comparison-group h3 { font-size:20px; } }
+
 </style></head><body><nav aria-label="Page sections"><a href="#top"><strong>CAMFT</strong></a><div><a href="#explore">Explore</a><a href="#motivation">Why CAMF?</a><a href="#method">Method</a><a href="#comparison">Comparison</a><a href="#results">Results</a><a href="#citation">BibTeX</a></div></nav><main class="container" id="top"><header class="hero">
 
   <h1>
@@ -445,39 +460,34 @@ pre { font-size: 14px; line-height: 1.6; }
   <p class="eyebrow">04 / Qualitative comparison</p>
   <h2>Comparing adversarial refinement methods</h2>
   <p class="lead">Compare CAMF, AFM and CAFM with and without MeanFlow-Transfer at 4 and 250 neural function evaluations (NFEs).</p>
-  <div class="panel">
-    <div class="comparison-scroll" role="region" aria-label="Qualitative comparison table" tabindex="0">
-      <table class="comparison-table">
-        <thead>
-          <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2" class="group group-ours">With MF-T</th><th scope="colgroup" colspan="2" class="group">Without MF-T</th></tr>
-          <tr class="subhead"><th scope="col">4 NFE</th><th scope="col">250 NFE</th><th scope="col">4 NFE</th><th scope="col">250 NFE</th></tr>
-        </thead>
-        <tbody>
-        <tr class="camf-row"><th scope="row">CAMF (ours)</th>
-          <td><a href="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" alt="CAMF, with MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
-          <td><a href="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" alt="CAMF, with MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
-          <td><a href="assets/cub_birds/Comparison/camf_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/camf_nfe4.jpg" alt="CAMF, without MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
-          <td><a href="assets/cub_birds/Comparison/camf_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/camf_nfe250.jpg" alt="CAMF, without MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
-        </tr>
-        <tr><th scope="row">AFM</th>
-          <td><a href="assets/cub_birds/Comparison/mftafm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftafm_nfe4.jpg" alt="AFM, with MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
-          <td><a href="assets/cub_birds/Comparison/mftafm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftafm_nfe250.jpg" alt="AFM, with MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
-          <td><a href="assets/cub_birds/Comparison/afm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/afm_nfe4.jpg" alt="AFM, without MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
-          <td><a href="assets/cub_birds/Comparison/afm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/afm_nfe250.jpg" alt="AFM, without MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
-        </tr>
-        <tr><th scope="row">CAFM</th>
-          <td><a href="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" alt="CAFM, with MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
-          <td><a href="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" alt="CAFM, with MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
-          <td><a href="assets/cub_birds/Comparison/cafm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/cafm_nfe4.jpg" alt="CAFM, without MF-T, 4 NFE, unconditional CUB samples" loading="lazy"></a></td>
-          <td><a href="assets/cub_birds/Comparison/cafm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/cafm_nfe250.jpg" alt="CAFM, without MF-T, 250 NFE, unconditional CUB samples" loading="lazy"></a></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="caption"><strong>Quality comparison of generated samples (Figure 6).</strong> Model: iMF-XL/2. Target domain: Birds (CUB). Unconditional samples.</p>
-    <p class="comparison-hint">Select any image to view it at full resolution. On narrow screens, scroll horizontally to compare all columns.</p>
-  </div>
-</section>
+  <div class="panel comparison-panel">
+<div class="comparison-group with-mft"><h3>With MF-T</h3>
+<div class="comparison-budget"><h4>4 NFE</h4>
+<figure class="comparison-strip comparison-ours"><figcaption>CAMF (ours)</figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" alt="CAMF, with mf-t, 4 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+<figure class="comparison-strip "><figcaption>AFM</figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftafm_nfe4.jpg" alt="AFM, with mf-t, 4 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+<figure class="comparison-strip "><figcaption>CAFM</figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" alt="CAFM, with mf-t, 4 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+</div>
+<div class="comparison-budget"><h4>250 NFE</h4>
+<figure class="comparison-strip comparison-ours"><figcaption>CAMF (ours)</figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" alt="CAMF, with mf-t, 250 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+<figure class="comparison-strip "><figcaption>AFM</figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftafm_nfe250.jpg" alt="AFM, with mf-t, 250 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+<figure class="comparison-strip "><figcaption>CAFM</figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" alt="CAFM, with mf-t, 250 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+</div>
+</div>
+<div class="comparison-group without-mft"><h3>Without MF-T</h3>
+<div class="comparison-budget"><h4>4 NFE</h4>
+<figure class="comparison-strip comparison-ours"><figcaption>CAMF (ours)</figcaption><a href="assets/cub_birds/Comparison/camf_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/camf_nfe4.jpg" alt="CAMF, without mf-t, 4 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+<figure class="comparison-strip "><figcaption>AFM</figcaption><a href="assets/cub_birds/Comparison/afm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/afm_nfe4.jpg" alt="AFM, without mf-t, 4 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+<figure class="comparison-strip "><figcaption>CAFM</figcaption><a href="assets/cub_birds/Comparison/cafm_nfe4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/cafm_nfe4.jpg" alt="CAFM, without mf-t, 4 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+</div>
+<div class="comparison-budget"><h4>250 NFE</h4>
+<figure class="comparison-strip comparison-ours"><figcaption>CAMF (ours)</figcaption><a href="assets/cub_birds/Comparison/camf_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/camf_nfe250.jpg" alt="CAMF, without mf-t, 250 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+<figure class="comparison-strip "><figcaption>AFM</figcaption><a href="assets/cub_birds/Comparison/afm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/afm_nfe250.jpg" alt="AFM, without mf-t, 250 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+<figure class="comparison-strip "><figcaption>CAFM</figcaption><a href="assets/cub_birds/Comparison/cafm_nfe250.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/cub_birds/Comparison/cafm_nfe250.jpg" alt="CAFM, without mf-t, 250 NFE, unconditional CUB samples" loading="lazy"></a></figure>
+</div>
+</div>
+<p class="caption"><strong>Quality comparison of generated samples (Figure 6).</strong> Model: iMF-XL/2. Target domain: Birds (CUB). Unconditional samples.</p>
+<p class="comparison-hint">Select any image to view it at full resolution.</p>
+</div></section>
 <section id="results"><p class="eyebrow">05 / Quantitative results</p><h2>Better generation at few-step budgets</h2><p class="lead">Compare MF-T against MF-T + CAMF at the same NFE for each model. Values are averages over all five target domains, from Table 2.</p><div class="panel"><div class="controls" id="metrics" role="group" aria-label="Evaluation metric"></div><div class="legend"><span><i class="swatch" style="background:#91a5c1"></i>MF-T</span><span><i class="swatch" style="background:#087f82"></i>MF-T + CAMF</span></div><div id="chart" aria-live="polite"></div><p class="caption">Lower is better. The displayed NFE differs across source models; unlike the appendix gallery above, this chart uses the model-specific budgets from Table 2.</p></div><h3>Sampling efficiency and quality relative to many-step fine-tuning</h3><div class="panel" style="overflow:auto"><table style="width:100%;border-collapse:collapse;text-align:left;font-size:14px"><thead><tr><th>Model</th><th>FT NFE → Ours</th><th>FT FID → Ours</th></tr></thead><tbody><tr><td>SiT</td><td>500 → 4</td><td>10.47 → 10.30</td></tr><tr><td>DiT</td><td>500 → 8</td><td>11.87 → 11.17</td></tr><tr><td>JiT</td><td>100 → 4</td><td>16.97 → 22.11</td></tr></tbody></table><p class="caption">Table 2 averages. JiT trades some quality for fewer evaluations; NFE ratios are not measured wall-clock speedups.</p></div></section>
 <section id="limited"><p class="eyebrow">06 / Data efficiency</p><h2>Less target data, fewer evaluations</h2><p class="lead">With iMF-XL/2, MF-T + CAMF using 10% of target data at 2 NFE outperforms full-data MF-T at 4 NFE, averaged over CUB and Stanford Cars (Figure 7).</p><div class="two"><div class="panel"><span class="field">MF-T</span><h3>100% target data · 4 NFE</h3><div class="bar-track"><div class="bar" style="width:100%"></div></div></div><div class="panel"><span class="field">MF-T + CAMF</span><h3>10% target data · 2 NFE</h3><div class="bar-track"><div class="bar ours" style="width:10%"></div></div></div></div></section>
 <section id="citation">
