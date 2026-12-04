@@ -504,7 +504,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #limited .de-dual>div{min-width:0}
 #limited .de-dual .de-chart{display:block;width:100%;max-width:none;height:auto;margin:0}
 @media(max-width:600px){#limited .de-dual{grid-template-columns:1fr;gap:12px}}
-</style><style>#results #limited.data-efficiency-panel{margin-top:24px;background:transparent;border:0;border-radius:0;padding:0;scroll-margin-top:110px;}</style><style>.academic-footer .footer-affiliations{white-space:nowrap;max-width:none;width:100%;font-size:clamp(8px,1.12vw,13px);letter-spacing:-.12px;margin-left:auto;margin-right:auto;}@media(max-width:700px){.academic-footer .footer-affiliations{overflow-x:auto;scrollbar-width:thin;font-size:10px;}}</style><style>#results .results-category-heading{font-size:24px;color:var(--ink);margin:24px 0 16px}#results #comparison{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}#results #comparison .results-category-heading{margin-top:0}</style><style>p.lead.refinement-description{max-width:none;width:100%;white-space:nowrap;font-size:clamp(14px,1.35vw,16px)}@media(max-width:900px){p.lead.refinement-description{white-space:normal}}</style>
+</style><style>#results #limited.data-efficiency-panel{margin-top:24px;background:transparent;border:0;border-radius:0;padding:0;scroll-margin-top:110px;}</style><style>.academic-footer .footer-affiliations{white-space:nowrap;max-width:none;width:100%;font-size:clamp(8px,1.12vw,13px);letter-spacing:-.12px;margin-left:auto;margin-right:auto;}@media(max-width:700px){.academic-footer .footer-affiliations{overflow-x:auto;scrollbar-width:thin;font-size:10px;}}</style><style>#results .results-category-heading{font-size:24px;color:var(--ink);margin:24px 0 16px}#results{border-top:1px solid var(--line);padding-top:24px}#results #comparison{margin-top:12px;padding-top:0;border-top:0}#results #comparison .results-category-heading{margin-top:0}</style><style>p.lead.refinement-description{max-width:none;width:100%;white-space:nowrap;font-size:clamp(14px,1.35vw,16px)}@media(max-width:900px){p.lead.refinement-description{white-space:normal}}</style>
 <style id="generation-grid-width">/* Match the qualitative comparison grid while preserving square sample mosaics. */
 #explore .panel{padding:20px 20px;}
 #explore .model-comparison{width:100%;max-width:1200px;gap:26px;}
@@ -537,7 +537,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #camf-explanation .mot-grid article{display:flex; flex-direction:column; align-items:center;}
 #camf-explanation .mot-grid article > p{max-width:320px;}
 #camf-explanation .mot-grid h3{margin-bottom:8px;}
-#camf-explanation .mot-grid svg text{font-family:"Times New Roman", Times, serif; fill:#14243e;}
+#camf-explanation .mot-grid svg text{font-family:var(--math-font),"Cambria Math",serif;fill:#14243e;}
 #camf-explanation .mot-grid svg .panel-border{fill:#fff; stroke:#c9d3df; stroke-width:1.2; stroke-dasharray:2.5 4; rx:8; ry:8;}
 #camf-explanation .mot-paper .formula{font-size:15px; font-style:italic;}
 #camf-explanation .mot-paper .label{font-size:13px; font-style:italic;}
@@ -555,10 +555,10 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 </style>
 
 
-<style id="static-headline-nfe-pdf-style">
-.headline-nfe-panel .headline-nfe-pdf{width:100%;aspect-ratio:1024 / 345;overflow:hidden;margin:12px auto 0;background:#fff;border-radius:8px}
-.headline-nfe-panel .headline-nfe-pdf iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-@media(max-width:650px){.headline-nfe-panel .headline-nfe-pdf{aspect-ratio:1024 / 420;}}
+<style id="static-headline-nfe-image-style">
+.headline-nfe-panel .headline-nfe-figure{width:100%;margin:14px auto 0;padding:0;background:transparent;overflow:visible}
+.headline-nfe-panel .headline-nfe-figure img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;border:0;border-radius:0;box-shadow:none;background:#fff}
+@media(max-width:650px){.headline-nfe-panel .headline-nfe-figure{margin-top:10px}.headline-nfe-panel .headline-nfe-figure img{width:100%;height:auto}}
 </style>
 
 
@@ -569,6 +569,18 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #camf-explanation .camf-theory>h3{margin:0 0 14px;color:var(--ink);font-size:22px;}
 #camf-explanation .theory-grid{margin-top:0;}
 @media(max-width:650px){#camf-explanation{margin-top:22px;padding-top:18px}#camf-explanation .camf-theory{margin-top:20px;padding-top:18px}}
+</style>
+
+<style id="camf-interactive-math-fix">
+#camf-explanation .mot-formula{display:block!important;min-height:34px;margin:0 0 5px;font-size:15px;line-height:1.35;color:var(--ink)}
+#camf-explanation .mot-regimes{display:none!important}
+#camf-explanation .mot-visual{position:relative;width:100%;aspect-ratio:3/2;margin:0 auto;overflow:visible}
+#camf-explanation .mot-visual>svg{position:absolute;inset:0;width:100%;height:100%;display:block;border:0!important;background:transparent!important;overflow:visible}
+#camf-explanation .mot-math-layer{position:absolute;inset:0;pointer-events:none}
+#camf-explanation .mot-math-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#14243e;font-size:13px;line-height:1; font-family:var(--math-font);}
+#camf-explanation .mot-math-label mjx-container{margin:0!important;font-size:100%!important}
+#camf-explanation .mot-grid svg text{font-family:var(--math-font),"Cambria Math",serif}
+@media(max-width:700px){#camf-explanation .mot-visual{max-width:420px}#camf-explanation .mot-formula{font-size:14px}}
 </style>
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
@@ -694,12 +706,12 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 <div id="camf-explanation" class="camf-explanation">
 <div class="camf-comparison"><label class="field" for="interval">Sampling interval \(\Delta=t-r\): <output id="delta">1.00</output></label><input id="interval" max="1" min="0.01" step="0.01" type="range" value="1"/><div class="two"><span class="caption" style="text-align:left">Small interval</span><span class="caption" style="text-align:right">Large interval</span></div>
 <div class="mot-grid">
-<article><h3 style="color:#b16b28">AFM</h3><div class="mot-formula">\(\hat z_r=G_\theta(z_t,t,r)\)</div><svg aria-label="AFM endpoint distributions converge as interval shrinks" id="mot-afm" role="img" viewbox="0 0 300 200"></svg><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-fail">\(r\to t\)</span></div><p>Compares predicted and real endpoint distributions. As the interval shrinks, both collapse toward \(z_t\), weakening the adversarial signal.</p></article>
-<article><h3 style="color:#8154a6">CAFM</h3><div class="mot-formula">\(\operatorname{JVP}(D_\psi;v_\theta,1)\)</div><svg aria-label="CAFM instantaneous tangent misses finite generator ODE endpoint" id="mot-cafm" role="img" viewbox="0 0 300 200"></svg><div class="mot-regimes"><span class="mot-fail">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the instantaneous velocity \(v_\theta\). Extrapolating this tangent over a finite interval misses the curved generator ODE endpoint.</p></article>
-<article><h3 style="color:#087f82">CAMF (ours)</h3><div class="mot-formula">\(\hat z_r=z_t-(t-r)u_\theta\)</div><svg aria-label="CAMF mean velocity reaches finite generator ODE endpoint" id="mot-camf" role="img" viewbox="0 0 300 200"></svg><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the finite jump induced by the average velocity \(u_\theta\), comparing it with the real endpoint reached along \(v^*\).</p></article></div>
+<article><h3 style="color:#b16b28">AFM</h3><div class="mot-formula">\(\hat z_r=G_\theta(z_t,t,r)\)</div><div class="mot-visual"><svg aria-label="AFM endpoint distributions converge as interval shrinks" id="mot-afm" role="img" viewBox="0 0 300 200"></svg><div class="mot-math-layer" id="labels-afm" aria-hidden="true"></div></div><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-fail">\(r\to t\)</span></div><p>Compares predicted and real endpoint distributions. As the interval shrinks, both collapse toward \(z_t\), weakening the adversarial signal.</p></article>
+<article><h3 style="color:#8154a6">CAFM</h3><div class="mot-formula">\(\operatorname{JVP}(D_\psi;v_\theta,1)\)</div><div class="mot-visual"><svg aria-label="CAFM instantaneous tangent misses finite generator ODE endpoint" id="mot-cafm" role="img" viewBox="0 0 300 200"></svg><div class="mot-math-layer" id="labels-cafm" aria-hidden="true"></div></div><div class="mot-regimes"><span class="mot-fail">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the instantaneous velocity \(v_\theta\). Extrapolating this tangent over a finite interval misses the curved generator ODE endpoint.</p></article>
+<article><h3 style="color:#087f82">CAMF (ours)</h3><div class="mot-formula">\(\hat z_r=z_t-(t-r)u_\theta\)</div><div class="mot-visual"><svg aria-label="CAMF mean velocity reaches finite generator ODE endpoint" id="mot-camf" role="img" viewBox="0 0 300 200"></svg><div class="mot-math-layer" id="labels-camf" aria-hidden="true"></div></div><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the finite jump induced by the average velocity \(u_\theta\), comparing it with the real endpoint reached along \(v^*\).</p></article></div>
 <div class="mot-legend"><span><i class="mot-key-real"></i>Real conditional path</span><span><i class="mot-key-ode"></i>Generator ODE path</span><span><i class="mot-key-model"></i>Generator model</span><span><i class="mot-key-target"></i>Target velocity</span><span><i class="mot-key-fail"></i>Failure regime</span><span><i class="mot-key-win"></i>Win regime</span></div>
 </div>
-<div class="camf-theory"><h3 style="margin-top:0">Theoretical and practical properties of CAMF</h3><div class="theory-grid"><article><h3>Finite-Interval Potential Scores</h3><p>For Δ = t − r &gt; 0, CAMF compares normalized potential increments between the shared upper-time state and the real or predicted lower-time endpoint:</p><div class="mot-formula">\(\mathcal A_{\mathrm{real}}=\frac{D_\psi(z_t,t)-D_\psi(z_r,r)}{\Delta}\)</div><div class="mot-formula">\(\mathcal A_{\mathrm{fake}}=\frac{D_\psi(z_t,t)-D_\psi(\hat z_r,r)}{\Delta}\)</div><p>The centering penalty regularizes the potential at all three evaluated states, helping keep the scores well-conditioned despite the \(1/\Delta\) normalization.</p></article><article><h3>Consistency with CAFM</h3><p><strong>Proposition 1.</strong> Fix \((z_t,t)\), assume \(D_\psi\) is differentiable, and let the endpoints satisfy \(z_r=z_t-\Delta v^*\) and \(\hat z_r=z_t-\Delta u_\theta(z_t,r,t,c,w)\). As \(r\to t\):</p><div class="mot-formula">\(\mathcal A_{\mathrm{real}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v^*,1)\)</div><div class="mot-formula">\(\mathcal A_{\mathrm{fake}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v_\theta,1)\)</div><p>Here, \(v_\theta=u_\theta(z_t,t,t,c,w)\). Thus, both the real and fake CAMF scores recover their corresponding instantaneous CAFM scores.</p></article><article><h3>No JVP in CAMF Training</h3><p>The finite-interval adversarial objective uses potential differences rather than explicitly computing Jacobian-vector products.</p></article><article><h3>No Gradient Penalty</h3><p>CAMF post-training does not require the discriminator gradient penalties used by raw-endpoint adversarial flow models.</p></article></div></div>
+<div class="camf-theory"><h3 style="margin-top:0">Theoretical and practical properties of CAMF</h3><div class="theory-grid"><article><h3>Finite-Interval Potential Scores</h3><p>For Δ = t − r &gt; 0, CAMF compares normalized potential increments between the shared upper-time state and the real or predicted lower-time endpoint:</p><div class="mot-formula">\(\mathcal{A}^{\mathrm{real}}=\frac{D_\psi(z_t,t)-D_\psi(z_r,r)}{\Delta}\)</div><div class="mot-formula">\(\mathcal{A}^{\mathrm{fake}}=\frac{D_\psi(z_t,t)-D_\psi(\hat z_r,r)}{\Delta}\)</div><p>The centering penalty regularizes the potential at all three evaluated states, helping keep the scores well-conditioned despite the \(1/\Delta\) normalization.</p></article><article><h3>Consistency with CAFM</h3><p><strong>Proposition 1.</strong> Fix \((z_t,t)\), assume \(D_\psi\) is differentiable, and let the endpoints satisfy \(z_r=z_t-\Delta v^*\) and \(\hat z_r=z_t-\Delta u_\theta(z_t,r,t,c,w)\). As \(r\to t\):</p><div class="mot-formula">\(\mathcal{A}^{\mathrm{real}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v^*,1)\)</div><div class="mot-formula">\(\mathcal{A}^{\mathrm{fake}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v_\theta,1)\)</div><p>Here, \(v_\theta=u_\theta(z_t,t,t,c,w)\). Thus, both the real and fake CAMF scores recover their corresponding instantaneous CAFM scores.</p></article><article><h3>No JVP in CAMF Training</h3><p>The finite-interval adversarial objective uses potential differences rather than explicitly computing Jacobian-vector products.</p></article><article><h3>No Gradient Penalty</h3><p>CAMF post-training does not require the discriminator gradient penalties used by raw-endpoint adversarial flow models.</p></article></div></div>
 </div>
 </section>
 <section id="results">
@@ -724,7 +736,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 </div>
 </div>
 <div class="comparison-block" data-initialization="without" hidden="">
-<h3 class="comparison-main-heading comparison-main-heading-secondary">Without MF-T</h3>
+
 <div class="comparison-matrix">
 <div class="comparison-column">
 <div class="comparison-column-title">4 NFE</div>
@@ -744,9 +756,9 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 </div></div><section id="explore"><h2>Target-Domain Generations</h2><p class="lead">Explore MF-T + CAMF generations across source models and target domains, all at 4 NFE.</p><div class="panel"><div class="field">Target domain</div><div aria-label="Target domain" class="controls" id="domains" role="group"></div><div class="model-comparison" id="model-comparison"></div></div></section><div class="panel headline-nfe-panel" style="margin-top:24px">
 <h3>Generation quality across sampling budgets</h3>
 <p>iMF-XL/2 · Average over five target domains · Lower is better.</p>
-<div class="headline-nfe-pdf" role="img" aria-label="Static FID and FDD plots across sampling budgets">
-  <iframe title="Generation quality across sampling budgets: FID and FDD" src="assets/headline_nfe.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0" loading="lazy"></iframe>
-</div>
+<figure class="headline-nfe-figure">
+  <img src="assets/headline_nfe.png" alt="FID and FDD versus NFE for MF-T, CAMF, AFM, and CAFM, with and without MeanFlow-Transfer" loading="lazy" decoding="async">
+</figure>
 </div><div class="panel results-explorer" id="results-explorer">
 <h3>Performance Across Models and Domains</h3>
 <p class="lead">Compare FID and FDD across source models, target domains, and sampling budgets.</p>
@@ -809,63 +821,57 @@ function predictionMath(p){return `<math class="gallery-prediction-math" xmlns="
 
 function diagram(){
  const d=Number($('interval').value);$('delta').textContent=d.toFixed(2);
- const ink='#14243e', gray='#9aa1aa', ode='#e58a2b', yellow='#f0c419', blue='#65a9e8', red='#e45454', green='#22b83b';
+ const ink='#14243e', gray='#89929d', ode='#df8628', yellow='#d7b21b', blue='#5d9fd2', red='#d95a62';
  const start=[48,158], real=[48+151*d,158-50*d], pred=[48+112*d,158-108*d], tangent=[48+126*d,158-42*d];
- const esc=s=>s;
  const defs=id=>`<defs>
    <marker id="${id}-yellow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${yellow}"/></marker>
    <marker id="${id}-blue" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${blue}"/></marker>
    <marker id="${id}-red" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="${red}"/></marker>
  </defs>`;
- const panel=`<rect x="5" y="5" width="290" height="198" rx="2" fill="white" stroke="#cbd1d8" stroke-width="1.2" stroke-dasharray="2.5 3.5"/>`;
+ const panel=`<rect x="5" y="5" width="290" height="190" rx="7" fill="#fff" fill-opacity=".0" stroke="#d7dfe8" stroke-width="1.05" stroke-dasharray="2.5 4"/>`;
  const line=(a,b,c,w=3,extra='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
- const dot=(p,c,r=4)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}"/>`;
- const txt=(x,y,t,anchor='start',size=13)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Times New Roman,serif" font-style="italic" font-size="${size}" fill="${ink}">${t}</text>`;
- const regimes=(bad)=>`<g font-family="Times New Roman,serif" font-style="italic" font-size="13" text-anchor="middle">
-   <rect x="226" y="132" width="57" height="25" fill="white" stroke="${bad?red:green}" stroke-width="1.4"/><text x="254.5" y="149" fill="${ink}">r &lt; t</text>
-   <rect x="226" y="163" width="57" height="25" fill="white" stroke="${green}" stroke-width="1.4"/><text x="254.5" y="180" fill="${ink}">r → t</text>
- </g>`;
- const commonBase=(id)=>defs(id)+panel+line([18,177],[274,84],gray,2.4)+txt(17,193,'ϵ')+txt(39,178,'zₜ')+dot(start,ink,5.2)+txt(279,80,'x','end',15);
- const path=`<path d="M48 158 C95 144, 143 108, 196 38" fill="none" stroke="${ode}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
- const drawDots=(center,color,offsets,r=4)=>offsets.map(([dx,dy])=>dot([center[0]+dx,center[1]+dy],color,r)).join('');
- const clusterOffsets=[[-14,-6],[-4,-13],[8,-10],[15,0],[7,12],[-7,10],[-17,5],[0,1],[12,-17],[-11,-17],[20,9]];
- const afm=`${commonBase('afm')}
-   <text x="266" y="24" text-anchor="end" font-family="Times New Roman,serif" font-style="italic" font-size="14" fill="${ink}">ẑᵣ = G<tspan baseline-shift="sub" font-size="10">θ</tspan>(zₜ)</text>
-   ${path}
-   <circle cx="${start[0]+10*d}" cy="${start[1]-5*d}" r="${Math.max(8,25*d)}" fill="none" stroke="${red}" stroke-width="1.5" stroke-dasharray="2.5 3"/>
-   ${drawDots([start[0]+10*d,start[1]-5*d],blue,clusterOffsets.map(([x,y])=>[x*.62*d,y*.62*d]),4)}
-   ${drawDots([start[0]+10*d,start[1]-5*d],yellow,clusterOffsets.slice(0,8).map(([x,y])=>[x*.52*d,y*.52*d]),4)}
-   ${line([start[0]+18*d,start[1]-12*d],pred,yellow,4,`marker-end="url(#afm-yellow)"`)}
-   ${txt(start[0]+52*d,start[1]-38*d,'Gθ')}
-   ${drawDots([pred[0]+5,pred[1]+4],yellow,clusterOffsets,4.1)}
-   ${drawDots([real[0]+3,real[1]+7],blue,clusterOffsets,4.1)}
-   ${txt(pred[0]+3,pred[1]-15,'ẑᵣ')}${txt(real[0]+11,real[1]+20,'zᵣ')}
-   ${regimes(false).replace(`stroke="${green}"`,`stroke="${red}"`)}
- `;
- const cafm=`${commonBase('cafm')}
-   <text x="150" y="24" text-anchor="middle" font-family="Times New Roman,serif" font-style="italic" font-size="14" fill="${ink}">JVP(Dψ; vθ, 1)</text>
-   <path d="M48 158 C97 142, 145 102, ${pred[0]} ${pred[1]}" fill="none" stroke="${ode}" stroke-width="2.5" stroke-dasharray="6 5"/>
-   ${line(start,real,blue,4,`marker-end="url(#cafm-blue)"`)}
-   ${line(start,tangent,yellow,4,`marker-end="url(#cafm-yellow)"`)}
-   ${line(tangent,pred,red,1.8,`stroke-dasharray="2.5 3" marker-end="url(#cafm-red)"`)}
-   ${dot(real,blue,5.5)}${dot(pred,yellow,5.5)}
-   ${txt(real[0]+8,real[1]+18,'zᵣ')}${txt(pred[0]-8,pred[1]-13,'ẑᵣ')}
-   ${txt(start[0]+65*d,start[1]-20*d,'vθ')}${txt(start[0]+90*d,start[1]-4*d,'v*')}
-   ${regimes(true)}
- `;
- const camf=`${commonBase('camf')}
-   <text x="265" y="24" text-anchor="end" font-family="Times New Roman,serif" font-style="italic" font-size="14" fill="${ink}">ẑᵣ = zₜ − (t − r)uθ</text>
-   <path d="M48 158 C97 142, 145 102, ${pred[0]} ${pred[1]}" fill="none" stroke="${ode}" stroke-width="2.5" stroke-dasharray="6 5"/>
-   ${line(start,real,blue,4,`marker-end="url(#camf-blue)"`)}
-   ${line(start,pred,yellow,4,`marker-end="url(#camf-yellow)"`)}
-   ${dot(real,blue,5.5)}${dot(pred,yellow,5.5)}
-   ${txt(real[0]+8,real[1]+18,'zᵣ')}${txt(pred[0]-7,pred[1]-13,'ẑᵣ')}
-   ${txt(start[0]+75*d,start[1]-58*d,'uθ')}${txt(start[0]+92*d,start[1]-7*d,'v*')}
-   ${regimes(false)}
- `;
+ const dot=(p,c,r=4,opacity=1)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}" opacity="${opacity}"/>`;
+ const common=(id)=>defs(id)+panel+line([18,177],[274,84],gray,2.4)+dot(start,ink,5.2);
+ const bezier=(end)=>`<path d="M${start[0]} ${start[1]} C${start[0]+28*d} ${start[1]-5*d}, ${start[0]+80*d} ${start[1]-65*d}, ${end[0]} ${end[1]}" fill="none" stroke="${ode}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+ const offsets=[[-14,-6],[-4,-13],[8,-10],[15,0],[7,12],[-7,10],[-17,5],[0,1],[12,-17],[-11,-17],[20,9]];
+ const cloud=(center,color,scale,r)=>offsets.map(([x,y])=>dot([center[0]+x*scale,center[1]+y*scale],color,r)).join('');
+ const afm=`${common('afm')}${bezier(pred)}
+   <circle cx="${start[0]+10*d}" cy="${start[1]-5*d}" r="${Math.max(1.5,25*d)}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
+   ${cloud([start[0]+10*d,start[1]-5*d],blue,.62*d,Math.max(1.25,3.8*d))}
+   ${cloud([start[0]+10*d,start[1]-5*d],yellow,.52*d,Math.max(1.25,3.5*d))}
+   ${line([start[0]+18*d,start[1]-12*d],[pred[0]-4*d,pred[1]+5*d],yellow,3.8*d+0.6,`marker-end="url(#afm-yellow)"`)}
+   ${cloud([pred[0]+3*d,pred[1]+4*d],yellow,.78*d,Math.max(1.25,4*d))}
+   ${cloud([real[0]+3*d,real[1]+7*d],blue,.78*d,Math.max(1.25,4*d))}`;
+ const cafm=`${common('cafm')}${bezier(pred)}
+   ${line(start,real,blue,3.8*d+.6,`marker-end="url(#cafm-blue)"`)}
+   ${line(start,tangent,yellow,3.8*d+.6,`marker-end="url(#cafm-yellow)"`)}
+   ${line(tangent,pred,red,1.7,`stroke-dasharray="2.5 3" marker-end="url(#cafm-red)"`)}
+   ${dot(real,blue,Math.max(2.2,5.2*d))}${dot(pred,yellow,Math.max(2.2,5.2*d))}`;
+ const camf=`${common('camf')}${bezier(pred)}
+   ${line(start,real,blue,3.8*d+.6,`marker-end="url(#camf-blue)"`)}
+   ${line(start,pred,yellow,3.8*d+.6,`marker-end="url(#camf-yellow)"`)}
+   ${dot(real,blue,Math.max(2.2,5.2*d))}${dot(pred,yellow,Math.max(2.2,5.2*d))}`;
  $('mot-afm').innerHTML=afm;$('mot-cafm').innerHTML=cafm;$('mot-camf').innerHTML=camf;
+ // Math labels are real MathJax expressions (not hand-drawn Unicode text).
+ const labelSpecs={
+  afm:[['eps','\\epsilon',17,193],['zt','z_t',39,178],['x','x',279,80],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zhat','\\hat z_r',pred[0]+5,pred[1]-15],['zr','z_r',real[0]+12,real[1]+19]],
+  cafm:[['eps','\\epsilon',17,193],['zt','z_t',39,178],['x','x',279,80],['zhat','\\hat z_r',pred[0]-8,pred[1]-15],['zr','z_r',real[0]+11,real[1]+18],['vtheta','v_\\theta',start[0]+65*d,start[1]-20*d],['vstar','v^*',start[0]+91*d,start[1]-4*d]],
+  camf:[['eps','\\epsilon',17,193],['zt','z_t',39,178],['x','x',279,80],['zhat','\\hat z_r',pred[0]-8,pred[1]-15],['zr','z_r',real[0]+11,real[1]+18],['utheta','u_\\theta',start[0]+75*d,start[1]-58*d],['vstar','v^*',start[0]+92*d,start[1]-7*d]]
+ };
+ Object.entries(labelSpecs).forEach(([panelName,items])=>{
+   const layer=$('labels-'+panelName);
+   items.forEach(([key,tex,x,y])=>{
+     let node=layer.querySelector(`[data-math-label="${key}"]`);
+     if(!node){node=document.createElement('span');node.className='mot-math-label';node.dataset.mathLabel=key;node.innerHTML=`\\(${tex}\\)`;layer.appendChild(node);}
+     node.style.left=(x/300*100)+'%';node.style.top=(y/200*100)+'%';
+   });
+ });
+ if(window.MathJax?.typesetPromise){
+   const fresh=[...document.querySelectorAll('.mot-math-layer mjx-container')].length===0;
+   if(fresh) MathJax.typesetPromise([...document.querySelectorAll('.mot-math-layer')]);
+ }
 }
-$('interval').addEventListener('input',diagram);diagram();$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bibtex').textContent.trim());$('copy').textContent='Copied!';}catch(e){$('copy').textContent='Select and copy the citation below';}};
+$('interval').addEventListener('input',diagram);window.addEventListener('load',()=>{if(window.MathJax?.startup?.promise){MathJax.startup.promise.then(diagram);}else{diagram();}});$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bibtex').textContent.trim());$('copy').textContent='Copied!';}catch(e){$('copy').textContent='Select and copy the citation below';}};
 const comparisonViewButtons=[...document.querySelectorAll('#comparison [data-comparison-view]')];
 const comparisonViewBlocks=[...document.querySelectorAll('#comparison .comparison-block[data-initialization]')];
 function setComparisonView(view){
