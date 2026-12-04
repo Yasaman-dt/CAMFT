@@ -465,6 +465,13 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #limited .de-both-table thead tr:nth-child(2) th:nth-child(5){border-left:none}
 #limited .de-both-table thead tr:nth-child(2) th:nth-child(4){border-left:1px solid var(--line)}
 </style>
+<style>
+/* Compact motivation introduction, using the available content width. */
+#motivation > h2{margin-bottom:8px}
+#motivation > .section-subtitle{margin-bottom:8px}
+#motivation > .lead{max-width:none;margin:0 0 10px;line-height:1.6}
+#motivation > .panel{padding-top:10px;margin-top:0}
+</style>
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#overview">Overview</a><a href="#explore">Generations</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#comparison">Comparison</a><a href="#limited">Data Efficiency</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -610,13 +617,13 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 
 <div aria-live="polite" class="result-summary" id="exp-summary"></div>
 <div class="result-table-wrap"><table class="result-table"><thead><tr><th scope="col">Method</th><th scope="col">NFE</th><th id="exp-fid-label" scope="col">FID ↓</th><th id="exp-fdd-label" scope="col">FDD ↓</th></tr></thead><tbody id="exp-body"></tbody></table></div>
-<p class="caption">Tables 2 and 10. Bold teal: best score at each NFE. Teal row: MF-T + CAMF. ×2 denotes two evaluations per step; † indicates FT samples perceptually indistinguishable from noise.</p>
+<p class="caption">Bold teal: best score at each NFE. Teal row: MF-T + CAMF. ×2 denotes two evaluations per step; † indicates FT samples perceptually indistinguishable from noise.</p>
 </div><div class="panel" style="margin-top:24px"><h3>Generation quality across sampling budgets</h3><p>iMF-XL/2 · Average over five target domains · Lower is better.</p><div class="curve-two"><div class="curve-chart-card"><svg aria-label="Generation quality across sampling budgets for FID" class="curve-svg" id="curve-fid" role="img" viewbox="0 0 680 400"></svg></div><div class="curve-chart-card"><svg aria-label="Generation quality across sampling budgets for FDD" class="curve-svg" id="curve-fdd" role="img" viewbox="0 0 680 400"></svg></div></div><div aria-label="Toggle plotted methods" class="curve-legend" id="curve-legend" role="group"></div><div aria-live="polite" class="curve-note" id="curve-note"></div></div><div class="panel efficiency-panel"><h3>Sampling Efficiency and Generation Quality</h3><p class="lead">For iMF, compare quality at the same sampling budget; for SiT, DiT and JiT, compare many-step fine-tuning with MF-T + CAMF (Table 2).</p><div class="eff-grid"><article class="eff-card"><h4>iMF-XL/2</h4><div class="eff-ratio">40.0% ↓</div><div class="eff-unit">Lower FID</div><div class="eff-pair"><span>MF-T → MF-T + CAMF</span><strong>4 → 4</strong><small>Sampling budget (NFE)</small></div><div class="eff-pair"><span>FID ↓</span><strong>13.13 → 7.88</strong><small class="improved">Same sampling budget</small></div></article><article class="eff-card"><h4>SiT-XL/2</h4><div class="eff-ratio">125×</div><div class="eff-unit">Fewer NFEs</div><div class="eff-pair"><span>FT → MF-T + CAMF</span><strong>250 × 2 → 4</strong><small>Sampling budget (NFE)</small></div><div class="eff-pair"><span>FID ↓</span><strong>10.47 → 10.30</strong><small class="improved">Lower FID</small></div></article><article class="eff-card"><h4>DiT-XL/2</h4><div class="eff-ratio">62.5×</div><div class="eff-unit">Fewer NFEs</div><div class="eff-pair"><span>FT → MF-T + CAMF</span><strong>250 × 2 → 8</strong><small>Sampling budget (NFE)</small></div><div class="eff-pair"><span>FID ↓</span><strong>11.87 → 11.17</strong><small class="improved">Lower FID</small></div></article><article class="eff-card"><h4>JiT-H/16</h4><div class="eff-ratio">25×</div><div class="eff-unit">Fewer NFEs</div><div class="eff-pair"><span>FT → MF-T + CAMF</span><strong>50 × 2 → 4</strong><small>Sampling budget (NFE)</small></div><div class="eff-pair"><span>FID ↓</span><strong>16.97 → 22.11</strong><small class="tradeoff">Higher FID (quality trade-off)</small></div></article></div><p class="caption">FID averaged over five domains. NFE reductions are not measured runtime speedups.</p></div></section>
 <section id="comparison">
 <h2>Qualitative Comparison</h2><p class="section-subtitle">Comparing adversarial refinement methods</p>
 <p class="lead">Compare CAMF, AFM, and CAFM with and without MeanFlow-Transfer at 4 and 250 NFEs.</p><p class="comparison-observation"><strong>What to look for:</strong> At 4 NFE, CAMF produces sharper samples than CAFM in the displayed CUB examples.</p>
 <div class="panel comparison-panel"><div class="compare-controls"><div class="field">MeanFlow-Transfer</div><div aria-label="MeanFlow-Transfer" class="controls" id="comparison-mft" role="group"></div><div class="field">Sampling budget</div><div aria-label="Sampling budget" class="controls" id="comparison-nfe" role="group"></div><p aria-live="polite" class="caption" id="comparison-status"></p></div>
-<div class="comparison-group with-mft"><h3>With MF-T</h3>
+<div class="comparison-group with-mft" data-initialization="With MF-T">
 <div class="comparison-budget" data-budget="4 NFE">
 <figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>2.88</b></span><span>FDD ↓ <b>84.24</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, with mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcamf_nfe4.jpg"/></a></figure>
 <figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>3.01</b></span><span>FDD ↓ <b>75.72</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, with mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftafm_nfe4.jpg"/></a></figure>
@@ -628,7 +635,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 <figure class="comparison-strip"><figcaption>CAFM<span class="comparison-scores"><span>FID ↓ <b>8.01</b></span><span>FDD ↓ <b>237.93</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, with mf-t, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcafm_nfe250.jpg"/></a></figure>
 </div>
 </div>
-<div class="comparison-group without-mft"><h3>Without MF-T</h3>
+<div class="comparison-group without-mft" data-initialization="Without MF-T">
 <div class="comparison-budget" data-budget="4 NFE">
 <figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>9.34</b></span><span>FDD ↓ <b>367.57</b></span></span></figcaption><a href="assets/cub_birds/Comparison/camf_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, without mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/camf_nfe4.jpg"/></a></figure>
 <figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>10.06</b></span><span>FDD ↓ <b>589.22</b></span></span></figcaption><a href="assets/cub_birds/Comparison/afm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, without mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/afm_nfe4.jpg"/></a></figure>
@@ -725,7 +732,7 @@ function diagram(){
 let cmpMft='With MF-T', cmpNfe='4 NFE';
 function updateComparison(){
  document.querySelectorAll('#comparison .comparison-group').forEach(group=>{
-  const active=group.querySelector('h3').textContent.trim()===cmpMft;
+  const active=group.dataset.initialization===cmpMft;
   group.hidden=!active;
   group.querySelectorAll('.comparison-budget').forEach(b=>{b.hidden=b.dataset.budget!==cmpNfe;});
  });
