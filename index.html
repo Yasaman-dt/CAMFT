@@ -513,7 +513,13 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 </style>
 <style>nav{justify-content:flex-start}nav .nav-links{justify-content:flex-start;margin-left:0;margin-right:auto}</style>
 <style>.theory-grid article h3{color:var(--ink);}</style>
-<style>.overview-equation.camf-score-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:center;overflow:visible;font-size:clamp(13px,1.35vw,17px);}.camf-score{min-width:0;text-align:center;overflow-x:auto;padding:4px 0;}@media(max-width:1100px){.overview-equation.camf-score-pair{grid-template-columns:1fr;font-size:17px;gap:10px;}.camf-score{text-align:left;}}</style></head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#explore">Generations</a><a href="#research-overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
+<style>.overview-equation.camf-score-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:center;overflow:visible;font-size:clamp(13px,1.35vw,17px);}.camf-score{min-width:0;text-align:center;overflow-x:auto;padding:4px 0;}@media(max-width:1100px){.overview-equation.camf-score-pair{grid-template-columns:1fr;font-size:17px;gap:10px;}.camf-score{text-align:left;}}</style><style>
+/* Keep the paired CAMF scores within their columns. */
+.overview-equation.camf-score-pair{gap:10px;font-size:12px;}
+.camf-score-pair .camf-score mjx-container{font-size:100%!important;}
+@media(max-width:1100px){.overview-equation.camf-score-pair{grid-template-columns:1fr;font-size:14px;gap:8px;}}
+@media(max-width:650px){.overview-equation.camf-score-pair{font-size:13px;}}
+</style></head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#explore">Generations</a><a href="#research-overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
     Generative Adaptation from Any Parameterization
