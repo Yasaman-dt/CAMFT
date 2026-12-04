@@ -256,13 +256,13 @@ nav a{padding:5px 0} .conference{box-shadow:none}
 .model-comparison img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 #explore .gallery-image{width:var(--gallery-width);max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 #comparison .comparison-strip img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
-#motivation,#results,#limited{background:#f7f9fc;border:1px solid var(--line);border-radius:20px;padding:28px}
+#camf-explanation,#results,#limited{background:#f7f9fc;border:1px solid var(--line);border-radius:20px;padding:28px}
 .flow-stage.stage-mft{background:#eaf2ff;color:var(--blue);border-color:#b5cbea}.flow-stage.stage-camf{background:#e7f7f4;color:var(--teal);border-color:#a9d8d0}
 .method-title.mft-title{color:var(--blue)}.method-title.camf-title{color:var(--teal)}
 img[data-zoom]{cursor:zoom-in} dialog{border:0;border-radius:12px;padding:16px;max-width:95vw;width:max-content;background:white;color:var(--ink)}dialog::backdrop{background:#101c2de0}dialog img{display:block;max-width:88vw;max-height:80vh;object-fit:contain;margin:auto}dialog .close{display:block;margin:0 0 10px auto} #top-button{position:fixed;bottom:20px;right:20px;z-index:12;box-shadow:0 4px 20px #14243e25}
 [hidden]{display:none!important}.curve-svg{width:100%;height:auto;display:block}.curve-svg text{font-family:inherit;fill:var(--ink)}.curve-svg circle{cursor:help}.curve-svg circle:focus{stroke:#14243e;stroke-width:3px}.curve-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.curve-legend label{display:flex;gap:8px;align-items:center;font-size:15px}.curve-legend input{accent-color:var(--teal)}.curve-legend .legend-dot{display:inline-block;font-size:22px;line-height:1;font-weight:700;transform:translateY(-1px)}.curve-note{min-height:24px;font-size:15px;font-weight:600;color:var(--blue)}
 .reveal-in{animation:reveal-in .42s ease-out both}@keyframes reveal-in{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:650px){.model-comparison{gap:10px}.model-comparison figure{padding:6px}#motivation,#results,#limited{padding:16px}.curve-legend label{font-size:13px}#top-button{bottom:12px;right:12px}}
+@media(max-width:650px){.model-comparison{gap:10px}.model-comparison figure{padding:6px}#camf-explanation,#results,#limited{padding:16px}.curve-legend label{font-size:13px}#top-button{bottom:12px;right:12px}}
 @media(prefers-reduced-motion:reduce){.reveal-in{animation:none}*{scroll-behavior:auto!important}}
 
 
@@ -410,7 +410,7 @@ pre {font-size:15px;}
 </style><meta content="CAMFT: MeanFlow-Transfer and Continuous Adversarial MeanFlow for few-step generative adaptation." name="description"/><meta content="Continuous Adversarial MeanFlow · AAAI 2027" property="og:title"/><meta content="Four pretrained model families, five target domains, and up to 125× fewer NFEs." property="og:description"/><meta content="https://yasaman-dt.github.io/CAMFT/assets/1_teaser.png" property="og:image"/><meta content="https://yasaman-dt.github.io/CAMFT/" property="og:url"/><meta content="summary_large_image" name="twitter:card"/><link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23245ca8'/%3E%3Cpath d='M15 44Q23 12 34 32T51 20' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E" rel="icon"/><style>
 /* Final visual refinements */
 body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px}
-#motivation,#results,#limited{background:white;border:0;padding:0;border-radius:0}
+#camf-explanation,#results,#limited{background:white;border:0;padding:0;border-radius:0}
 .panel,.metric,.eff-card,.model-comparison figure{border-radius:12px;box-shadow:none}
 .controls{display:flex;gap:4px;background:#f1f5f9;border:1px solid #dfe7ef;border-radius:11px;padding:4px;width:fit-content;max-width:100%;flex-wrap:wrap}
 .controls .control,.controls button{border:1px solid transparent;background:transparent;border-radius:7px;font-size:16px;padding:8px 13px;transition:background .15s,color .15s}
@@ -428,9 +428,9 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 @media(prefers-reduced-motion:reduce){#explore .gallery-image,.model-comparison img{animation:none}.controls button{transition:none}}
 
 /* Final clarity refinements */
-#motivation,#results,#limited,#method,#comparison,#explore{background:#fff;border:0;padding:0;box-shadow:none}
-#motivation .panel,#results .panel{padding:20px 0;border:0;border-bottom:1px solid var(--line);border-radius:0}
-#motivation .diagram{max-width:920px;margin:12px auto 0;display:block}
+#camf-explanation,#results,#limited,#method,#comparison,#explore{background:#fff;border:0;padding:0;box-shadow:none}
+#camf-explanation .panel,#results .panel{padding:20px 0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#camf-explanation .diagram{max-width:920px;margin:12px auto 0;display:block}
 .motivation-explanations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:center;margin:8px 0 16px}.motivation-explanations p{font-size:15px;line-height:1.55;margin:5px 0;color:var(--muted)}
 .gallery-meta{display:block;color:var(--muted);font-size:15px;font-weight:500;margin:4px 0 8px}
 .sort-score{font:inherit;color:inherit;border:0;background:none;padding:5px 0;cursor:pointer;white-space:nowrap}.sort-score:hover{text-decoration:underline}.result-table th[aria-sort=ascending],.result-table th[aria-sort=descending]{color:var(--blue)}
@@ -453,7 +453,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 </style><style>
 .mot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 14px}.mot-grid article{min-width:0;text-align:center}.mot-grid h3{margin:0 0 7px;font-size:19px}.mot-formula{font-size:15px;min-height:36px}.mot-grid svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.mot-grid p{font-size:14px;line-height:1.55;color:var(--muted);margin:10px 0}.mot-regimes{display:flex;justify-content:center;gap:8px;margin-top:10px}.mot-regimes span{border:1px solid;padding:3px 10px;border-radius:4px;font-size:14px}.mot-win{color:#23754b;background:#f1faf4}.mot-fail{color:#ae4141;background:#fff5f5;border-style:dashed!important}.mot-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--muted)}.mot-legend span{display:inline-flex;align-items:center;gap:8px}.mot-legend i{display:inline-block;width:22px;height:0;border-top:3px solid currentColor}.mot-legend i.mot-key-real{color:#7f8996}.mot-legend i.mot-key-ode{color:#e07d1f;border-top-style:dashed}.mot-legend i.mot-key-model{color:#d4a619}.mot-legend i.mot-key-target{color:#559bd6}.mot-legend i.mot-key-fail,.mot-legend i.mot-key-win{width:14px;height:11px;border:1px solid #23754b;border-top-width:1px;color:transparent}.mot-legend i.mot-key-fail{border:1px dashed #ae4141}.mot-insight{background:var(--soft);padding:12px 15px;border-radius:8px;margin:16px 0 8px;font-size:14px}.math-symbol,.math-inline{font-family:var(--math-font)!important;font-style:italic;font-weight:normal}.mot-math{font-family:var(--math-font)!important;font-style:italic;font-size:15px;fill:#14243e;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}mjx-container{letter-spacing:normal!important;text-transform:none!important} @media(max-width:700px){.mot-grid{grid-template-columns:1fr;gap:24px}.mot-grid svg{max-width:340px;margin:auto}.mot-grid p{max-width:440px;margin:10px auto}.mot-formula{min-height:0;margin-bottom:8px}}
 </style><style>
-#motivation .mot-math{font-family:var(--math-font)!important;font-style:italic;font-size:16px;font-weight:400} #motivation .mot-formula mjx-container{font-size:110%!important} #motivation .mot-regimes mjx-container{font-size:105%!important} #motivation .callout mjx-container[display="true"]{font-size:115%!important} #motivation .mot-math tspan{font-style:italic} #motivation .field mjx-container{font-weight:400}
+#camf-explanation .mot-math{font-family:var(--math-font)!important;font-style:italic;font-size:16px;font-weight:400} #camf-explanation .mot-formula mjx-container{font-size:110%!important} #camf-explanation .mot-regimes mjx-container{font-size:105%!important} #camf-explanation .callout mjx-container[display="true"]{font-size:115%!important} #camf-explanation .mot-math tspan{font-style:italic} #camf-explanation .field mjx-container{font-weight:400}
 </style>
 <style>/* Static velocity reference table */
 .static-velocity .velocity-table{min-width:780px;table-layout:auto;margin:12px 0 0;line-height:1.5}
@@ -491,10 +491,10 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 </style>
 <style>
 /* Compact motivation introduction, using the available content width. */
-#motivation > h2{margin-bottom:8px}
-#motivation > .section-subtitle{margin-bottom:8px}
-#motivation > .lead{max-width:none;margin:0 0 10px;line-height:1.6}
-#motivation > .panel{padding-top:10px;margin-top:0}
+#camf-explanation > h2{margin-bottom:8px}
+#camf-explanation > .section-subtitle{margin-bottom:8px}
+#camf-explanation > .lead{max-width:none;margin:0 0 10px;line-height:1.6}
+#camf-explanation > .panel{padding-top:10px;margin-top:0}
 </style>
 <style>#limited .de-controls{grid-template-columns:minmax(0,1fr);max-width:360px}</style>
 <style>#results .efficiency-panel > .lead{max-width:none;width:100%;}</style>
@@ -532,25 +532,25 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 @media(max-width:650px){#method .method-score-pair{grid-template-columns:1fr;gap:10px;}}
 </style>
 <style id="motivation-paper-style-patch">
-#motivation .mot-formula, #motivation .mot-regimes{display:none !important;}
-#motivation .mot-grid svg{border:none !important; background:transparent !important;}
-#motivation .mot-grid article{display:flex; flex-direction:column; align-items:center;}
-#motivation .mot-grid article > p{max-width:320px;}
-#motivation .mot-grid h3{margin-bottom:8px;}
-#motivation .mot-paper svg text{font-family:"Times New Roman", Times, serif; fill:#14243e;}
-#motivation .mot-paper .panel-border{fill:#fff; stroke:#c9d3df; stroke-width:1.2; stroke-dasharray:2.5 4; rx:8; ry:8;}
-#motivation .mot-paper .formula{font-size:15px; font-style:italic;}
-#motivation .mot-paper .label{font-size:13px; font-style:italic;}
-#motivation .mot-paper .math{font-size:16px; font-style:italic;}
-#motivation .mot-paper .small{font-size:11px;}
-#motivation .mot-paper .legend-box{fill:#fff; stroke-width:1.4; rx:4; ry:4;}
-#motivation .mot-paper .legend-text{font-size:12px; font-style:italic;}
+#camf-explanation .mot-formula, #camf-explanation .mot-regimes{display:none !important;}
+#camf-explanation .mot-grid svg{border:none !important; background:transparent !important;}
+#camf-explanation .mot-grid article{display:flex; flex-direction:column; align-items:center;}
+#camf-explanation .mot-grid article > p{max-width:320px;}
+#camf-explanation .mot-grid h3{margin-bottom:8px;}
+#camf-explanation .mot-paper svg text{font-family:"Times New Roman", Times, serif; fill:#14243e;}
+#camf-explanation .mot-paper .panel-border{fill:#fff; stroke:#c9d3df; stroke-width:1.2; stroke-dasharray:2.5 4; rx:8; ry:8;}
+#camf-explanation .mot-paper .formula{font-size:15px; font-style:italic;}
+#camf-explanation .mot-paper .label{font-size:13px; font-style:italic;}
+#camf-explanation .mot-paper .math{font-size:16px; font-style:italic;}
+#camf-explanation .mot-paper .small{font-size:11px;}
+#camf-explanation .mot-paper .legend-box{fill:#fff; stroke-width:1.4; rx:4; ry:4;}
+#camf-explanation .mot-paper .legend-text{font-size:12px; font-style:italic;}
 </style>
 <script id="motivation-paper-style-script">
 window.addEventListener("DOMContentLoaded", function(){
   const SVGNS='http://www.w3.org/2000/svg';
   function setSVG(el, html){ if(el) el.innerHTML = html; }
-  document.querySelectorAll('#motivation .mot-grid article').forEach(a=>a.classList.add('mot-paper'));
+  document.querySelectorAll('#camf-explanation .mot-grid article').forEach(a=>a.classList.add('mot-paper'));
 
   const afm = `
     <rect class="panel-border" x="6" y="6" width="288" height="188"></rect>
@@ -652,7 +652,16 @@ window.addEventListener("DOMContentLoaded", function(){
 @media(max-width:650px){.headline-nfe-panel .headline-nfe-pdf{aspect-ratio:1024 / 420;}}
 </style>
 
-</head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
+
+<style id="camf-integrated-layout">
+#camf-explanation{margin:30px 0 12px;padding-top:24px;border-top:1px solid var(--line);background:transparent;border-radius:0;}
+#camf-explanation .camf-comparison{padding:0;margin:0;background:transparent;border:0;border-radius:0;}
+#camf-explanation .camf-theory{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);background:transparent;border-radius:0;}
+#camf-explanation .camf-theory>h3{margin:0 0 14px;color:var(--ink);font-size:22px;}
+#camf-explanation .theory-grid{margin-top:0;}
+@media(max-width:650px){#camf-explanation{margin-top:22px;padding-top:18px}#camf-explanation .camf-theory{margin-top:20px;padding-top:18px}}
+</style>
+</head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
     Generative Adaptation from Any Parameterization
@@ -732,15 +741,6 @@ window.addEventListener("DOMContentLoaded", function(){
 </div>
 </section>
 <section aria-labelledby="research-overview-heading" class="research-abstract" id="research-overview"><h2 id="research-overview-heading">Research Overview</h2><p class="overview-intro">Adapting pretrained diffusion and flow models to new domains often preserves their costly multi-step sampling. Heterogeneous output parameterizations also make unified adaptation and acceleration challenging.</p><div class="overview-contributions"><div class="overview-stage stage-mft"><h3>MeanFlow-Transfer (MF-T)</h3><p>Jointly adapts and accelerates pretrained generators across source parameterizations through a common velocity representation.</p></div><div class="overview-stage stage-camf"><h3>Continuous Adversarial MeanFlow (CAMF)</h3><p>Refines few-step MeanFlow generators by scoring the change of a learned potential over finite sampling intervals.</p></div></div><p class="overview-outcome">Across four source model families and five target domains, the framework approaches or exceeds many-step fine-tuned teachers in FID and FDD at up to 125× fewer NFEs. CAMF reduces MF-T’s few-step FID by approximately 30% on average.</p></section>
-<section id="motivation"><h2>Motivation</h2>
-<div class="panel"><label class="field" for="interval">Sampling interval \(\Delta=t-r\): <output id="delta">1.00</output></label><input id="interval" max="1" min="0.01" step="0.01" type="range" value="1"/><div class="two"><span class="caption" style="text-align:left">Small interval</span><span class="caption" style="text-align:right">Large interval</span></div>
-<div class="mot-grid">
-<article><h3 style="color:#b16b28">AFM</h3><div class="mot-formula">\(\hat z_r=G_\theta(z_t,t,r)\)</div><svg aria-label="AFM endpoint distributions converge as interval shrinks" id="mot-afm" role="img" viewbox="0 0 300 200"></svg><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-fail">\(r\to t\)</span></div><p>Compares predicted and real endpoint distributions. As the interval shrinks, both collapse toward \(z_t\), weakening the adversarial signal.</p></article>
-<article><h3 style="color:#8154a6">CAFM</h3><div class="mot-formula">\(\operatorname{JVP}(D_\psi;v_\theta,1)\)</div><svg aria-label="CAFM instantaneous tangent misses finite generator ODE endpoint" id="mot-cafm" role="img" viewbox="0 0 300 200"></svg><div class="mot-regimes"><span class="mot-fail">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the instantaneous velocity \(v_\theta\). Extrapolating this tangent over a finite interval misses the curved generator ODE endpoint.</p></article>
-<article><h3 style="color:#087f82">CAMF (ours)</h3><div class="mot-formula">\(\hat z_r=z_t-(t-r)u_\theta\)</div><svg aria-label="CAMF mean velocity reaches finite generator ODE endpoint" id="mot-camf" role="img" viewbox="0 0 300 200"></svg><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the finite jump induced by the average velocity \(u_\theta\), comparing it with the real endpoint reached along \(v^*\).</p></article></div>
-<div class="mot-legend"><span><i class="mot-key-real"></i>Real conditional path</span><span><i class="mot-key-ode"></i>Generator ODE path</span><span><i class="mot-key-model"></i>Generator model</span><span><i class="mot-key-target"></i>Target velocity</span><span><i class="mot-key-fail"></i>Failure regime</span><span><i class="mot-key-win"></i>Win regime</span></div>
-</div></section>
-<div class="panel" style="margin-top:18px"><h3 style="margin-top:0">Theoretical and practical properties of CAMF</h3><div class="theory-grid"><article><h3>Finite-Interval Potential Scores</h3><p>For Δ = t − r &gt; 0, CAMF compares normalized potential increments between the shared upper-time state and the real or predicted lower-time endpoint:</p><div class="mot-formula">\(\mathcal A_{\mathrm{real}}=\frac{D_\psi(z_t,t)-D_\psi(z_r,r)}{\Delta}\)</div><div class="mot-formula">\(\mathcal A_{\mathrm{fake}}=\frac{D_\psi(z_t,t)-D_\psi(\hat z_r,r)}{\Delta}\)</div><p>The centering penalty regularizes the potential at all three evaluated states, helping keep the scores well-conditioned despite the \(1/\Delta\) normalization.</p></article><article><h3>Consistency with CAFM</h3><p><strong>Proposition 1.</strong> Fix \((z_t,t)\), assume \(D_\psi\) is differentiable, and let the endpoints satisfy \(z_r=z_t-\Delta v^*\) and \(\hat z_r=z_t-\Delta u_\theta(z_t,r,t,c,w)\). As \(r\to t\):</p><div class="mot-formula">\(\mathcal A_{\mathrm{real}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v^*,1)\)</div><div class="mot-formula">\(\mathcal A_{\mathrm{fake}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v_\theta,1)\)</div><p>Here, \(v_\theta=u_\theta(z_t,t,t,c,w)\). Thus, both the real and fake CAMF scores recover their corresponding instantaneous CAFM scores.</p></article><article><h3>No JVP in CAMF Training</h3><p>The finite-interval adversarial objective uses potential differences rather than explicitly computing Jacobian-vector products.</p></article><article><h3>No Gradient Penalty</h3><p>CAMF post-training does not require the discriminator gradient penalties used by raw-endpoint adversarial flow models.</p></article></div></div>
 <section id="method">
 <h2>Proposed Method</h2>
 <p class="method-intro">
@@ -781,6 +781,16 @@ window.addEventListener("DOMContentLoaded", function(){
 <div class="method-figure">
 <img alt="Continuous Adversarial MeanFlow" class="camf-image" decoding="async" loading="lazy" src="assets/3_3_CAMF.png"/>
 <p class="method-caption"><strong>CAMF.</strong> The discriminator compares normalized potential changes over real and predicted transport segments.</p>
+</div>
+<div id="camf-explanation" class="camf-explanation">
+<div class="camf-comparison"><label class="field" for="interval">Sampling interval \(\Delta=t-r\): <output id="delta">1.00</output></label><input id="interval" max="1" min="0.01" step="0.01" type="range" value="1"/><div class="two"><span class="caption" style="text-align:left">Small interval</span><span class="caption" style="text-align:right">Large interval</span></div>
+<div class="mot-grid">
+<article><h3 style="color:#b16b28">AFM</h3><div class="mot-formula">\(\hat z_r=G_\theta(z_t,t,r)\)</div><svg aria-label="AFM endpoint distributions converge as interval shrinks" id="mot-afm" role="img" viewbox="0 0 300 200"></svg><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-fail">\(r\to t\)</span></div><p>Compares predicted and real endpoint distributions. As the interval shrinks, both collapse toward \(z_t\), weakening the adversarial signal.</p></article>
+<article><h3 style="color:#8154a6">CAFM</h3><div class="mot-formula">\(\operatorname{JVP}(D_\psi;v_\theta,1)\)</div><svg aria-label="CAFM instantaneous tangent misses finite generator ODE endpoint" id="mot-cafm" role="img" viewbox="0 0 300 200"></svg><div class="mot-regimes"><span class="mot-fail">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the instantaneous velocity \(v_\theta\). Extrapolating this tangent over a finite interval misses the curved generator ODE endpoint.</p></article>
+<article><h3 style="color:#087f82">CAMF (ours)</h3><div class="mot-formula">\(\hat z_r=z_t-(t-r)u_\theta\)</div><svg aria-label="CAMF mean velocity reaches finite generator ODE endpoint" id="mot-camf" role="img" viewbox="0 0 300 200"></svg><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the finite jump induced by the average velocity \(u_\theta\), comparing it with the real endpoint reached along \(v^*\).</p></article></div>
+<div class="mot-legend"><span><i class="mot-key-real"></i>Real conditional path</span><span><i class="mot-key-ode"></i>Generator ODE path</span><span><i class="mot-key-model"></i>Generator model</span><span><i class="mot-key-target"></i>Target velocity</span><span><i class="mot-key-fail"></i>Failure regime</span><span><i class="mot-key-win"></i>Win regime</span></div>
+</div>
+<div class="camf-theory"><h3 style="margin-top:0">Theoretical and practical properties of CAMF</h3><div class="theory-grid"><article><h3>Finite-Interval Potential Scores</h3><p>For Δ = t − r &gt; 0, CAMF compares normalized potential increments between the shared upper-time state and the real or predicted lower-time endpoint:</p><div class="mot-formula">\(\mathcal A_{\mathrm{real}}=\frac{D_\psi(z_t,t)-D_\psi(z_r,r)}{\Delta}\)</div><div class="mot-formula">\(\mathcal A_{\mathrm{fake}}=\frac{D_\psi(z_t,t)-D_\psi(\hat z_r,r)}{\Delta}\)</div><p>The centering penalty regularizes the potential at all three evaluated states, helping keep the scores well-conditioned despite the \(1/\Delta\) normalization.</p></article><article><h3>Consistency with CAFM</h3><p><strong>Proposition 1.</strong> Fix \((z_t,t)\), assume \(D_\psi\) is differentiable, and let the endpoints satisfy \(z_r=z_t-\Delta v^*\) and \(\hat z_r=z_t-\Delta u_\theta(z_t,r,t,c,w)\). As \(r\to t\):</p><div class="mot-formula">\(\mathcal A_{\mathrm{real}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v^*,1)\)</div><div class="mot-formula">\(\mathcal A_{\mathrm{fake}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v_\theta,1)\)</div><p>Here, \(v_\theta=u_\theta(z_t,t,t,c,w)\). Thus, both the real and fake CAMF scores recover their corresponding instantaneous CAFM scores.</p></article><article><h3>No JVP in CAMF Training</h3><p>The finite-interval adversarial objective uses potential differences rather than explicitly computing Jacobian-vector products.</p></article><article><h3>No Gradient Penalty</h3><p>CAMF post-training does not require the discriminator gradient penalties used by raw-endpoint adversarial flow models.</p></article></div></div>
 </div>
 </section>
 <section id="results">
