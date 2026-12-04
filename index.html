@@ -197,6 +197,23 @@ pre { font-size: 14px; line-height: 1.6; }
 .comparison-strip a { display:block; width:100%; }
 .comparison-strip img { display:block; width:100%; height:auto; border-radius:4px; }
 .comparison-group + .comparison-group { border-top:1px solid var(--line); padding-top:28px; }
+#comparison .comparison-panel{padding:28px;}
+#comparison .comparison-hidden-controls{display:none !important;}
+#comparison .comparison-block + .comparison-block{margin-top:34px;padding-top:30px;border-top:1px solid var(--line);}
+#comparison .comparison-main-heading{max-width:var(--gallery-width);margin:0 auto 22px;padding:14px 18px;border-radius:12px;background:#eaf3fc;color:var(--blue);text-align:center;font-size:32px;line-height:1.2;}
+#comparison .comparison-main-heading-secondary{background:#f5f8fc;color:var(--ink);}
+#comparison .comparison-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1200px;margin:0 auto;align-items:start;}
+#comparison .comparison-column{min-width:0;background:#fbfcfe;border:1px solid var(--line);border-radius:18px;padding:18px;}
+#comparison .comparison-column-title{text-align:center;font-size:26px;font-weight:800;color:var(--ink);margin:0 0 16px;}
+#comparison .comparison-strip{margin:0 0 18px;}
+#comparison .comparison-strip:last-child{margin-bottom:0;}
+#comparison .comparison-strip figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;text-align:left;margin-bottom:10px;font-size:18px;font-weight:700;line-height:1.35;color:var(--ink);}
+#comparison .comparison-strip.comparison-ours figcaption{color:var(--teal);}
+#comparison .comparison-scores{display:flex;gap:16px;flex-wrap:wrap;font-size:16px;color:var(--muted);}
+#comparison .comparison-scores b{color:inherit;}
+#comparison .comparison-strip img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:10px;}
+@media(max-width:980px){#comparison .comparison-matrix{grid-template-columns:1fr;}#comparison .comparison-main-heading{font-size:28px;}#comparison .comparison-column-title{font-size:22px;}}
+@media(max-width:650px){#comparison .comparison-panel{padding:18px;}#comparison .comparison-main-heading{font-size:24px;padding:12px 14px;}#comparison .comparison-strip figcaption{font-size:16px;}#comparison .comparison-scores{font-size:14px;gap:12px;}}
 @media(max-width:650px) { .comparison-panel { padding:12px; } .comparison-group h3 { font-size:20px; } }
 
 
@@ -623,29 +640,39 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 <section id="comparison">
 <h2>Qualitative Comparison</h2><p class="section-subtitle">Comparing adversarial refinement methods</p>
 <p class="lead">Compare CAMF, AFM, and CAFM with and without MeanFlow-Transfer at 4 and 250 NFEs.</p><p class="comparison-observation"><strong>What to look for:</strong> At 4 NFE, CAMF produces sharper samples than CAFM in the displayed CUB examples.</p>
-<div class="panel comparison-panel"><div class="compare-controls"><div class="field">MeanFlow-Transfer</div><div aria-label="MeanFlow-Transfer" class="controls" id="comparison-mft" role="group"></div><div class="field">Sampling budget</div><div aria-label="Sampling budget" class="controls" id="comparison-nfe" role="group"></div><p aria-live="polite" class="caption" id="comparison-status"></p></div>
-<div class="comparison-group with-mft" data-initialization="With MF-T">
-<div class="comparison-budget" data-budget="4 NFE">
-<figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>2.88</b></span><span>FDD ↓ <b>84.24</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, with mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcamf_nfe4.jpg"/></a></figure>
-<figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>3.01</b></span><span>FDD ↓ <b>75.72</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, with mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftafm_nfe4.jpg"/></a></figure>
-<figure class="comparison-strip"><figcaption>CAFM<span class="comparison-scores"><span>FID ↓ <b>79.00</b></span><span>FDD ↓ <b>891.57</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, with mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcafm_nfe4.jpg"/></a></figure>
+<div class="panel comparison-panel"><div class="compare-controls comparison-hidden-controls" hidden><div id="comparison-mft"></div><div id="comparison-nfe"></div><p aria-live="polite" class="caption" id="comparison-status"></p></div>
+<div class="comparison-block">
+<h3 class="comparison-main-heading">With MF-T</h3>
+<div class="comparison-matrix">
+<div class="comparison-column">
+<div class="comparison-column-title">4 NFE</div>
+<figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>2.88</b></span><span>FDD ↓ <b>84.24</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, with MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcamf_nfe4.jpg"/></a></figure>
+<figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>3.01</b></span><span>FDD ↓ <b>75.72</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, with MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftafm_nfe4.jpg"/></a></figure>
+<figure class="comparison-strip"><figcaption>CAFM<span class="comparison-scores"><span>FID ↓ <b>79.00</b></span><span>FDD ↓ <b>891.57</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, with MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcafm_nfe4.jpg"/></a></figure>
 </div>
-<div class="comparison-budget" data-budget="250 NFE">
-<figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>2.80</b></span><span>FDD ↓ <b>87.77</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, with mf-t, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcamf_nfe250.jpg"/></a></figure>
-<figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>3.09</b></span><span>FDD ↓ <b>76.29</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, with mf-t, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftafm_nfe250.jpg"/></a></figure>
-<figure class="comparison-strip"><figcaption>CAFM<span class="comparison-scores"><span>FID ↓ <b>8.01</b></span><span>FDD ↓ <b>237.93</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, with mf-t, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcafm_nfe250.jpg"/></a></figure>
+<div class="comparison-column">
+<div class="comparison-column-title">250 NFE</div>
+<figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>2.80</b></span><span>FDD ↓ <b>87.77</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, with MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcamf_nfe250.jpg"/></a></figure>
+<figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>3.09</b></span><span>FDD ↓ <b>76.29</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, with MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftafm_nfe250.jpg"/></a></figure>
+<figure class="comparison-strip"><figcaption>CAFM<span class="comparison-scores"><span>FID ↓ <b>8.01</b></span><span>FDD ↓ <b>237.93</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, with MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcafm_nfe250.jpg"/></a></figure>
 </div>
 </div>
-<div class="comparison-group without-mft" data-initialization="Without MF-T">
-<div class="comparison-budget" data-budget="4 NFE">
-<figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>9.34</b></span><span>FDD ↓ <b>367.57</b></span></span></figcaption><a href="assets/cub_birds/Comparison/camf_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, without mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/camf_nfe4.jpg"/></a></figure>
-<figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>10.06</b></span><span>FDD ↓ <b>589.22</b></span></span></figcaption><a href="assets/cub_birds/Comparison/afm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, without mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/afm_nfe4.jpg"/></a></figure>
-<figure class="comparison-strip"><figcaption>CAFM<span class="comparison-scores"><span>FID ↓ <b>77.55</b></span><span>FDD ↓ <b>1083.80</b></span></span></figcaption><a href="assets/cub_birds/Comparison/cafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, without mf-t, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/cafm_nfe4.jpg"/></a></figure>
 </div>
-<div class="comparison-budget" data-budget="250 NFE">
-<figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>13.06</b></span><span>FDD ↓ <b>423.50</b></span></span></figcaption><a href="assets/cub_birds/Comparison/camf_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, without mf-t, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/camf_nfe250.jpg"/></a></figure>
-<figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>8.16</b></span><span>FDD ↓ <b>552.30</b></span></span></figcaption><a href="assets/cub_birds/Comparison/afm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, without mf-t, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/afm_nfe250.jpg"/></a></figure>
-<figure class="comparison-strip"><figcaption>CAFM<span class="comparison-scores"><span>FID ↓ <b>10.47</b></span><span>FDD ↓ <b>595.70</b></span></span></figcaption><a href="assets/cub_birds/Comparison/cafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, without mf-t, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/cafm_nfe250.jpg"/></a></figure>
+<div class="comparison-block">
+<h3 class="comparison-main-heading comparison-main-heading-secondary">Without MF-T</h3>
+<div class="comparison-matrix">
+<div class="comparison-column">
+<div class="comparison-column-title">4 NFE</div>
+<figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>9.34</b></span><span>FDD ↓ <b>367.57</b></span></span></figcaption><a href="assets/cub_birds/Comparison/camf_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, without MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/camf_nfe4.jpg"/></a></figure>
+<figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>10.06</b></span><span>FDD ↓ <b>589.22</b></span></span></figcaption><a href="assets/cub_birds/Comparison/afm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, without MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/afm_nfe4.jpg"/></a></figure>
+<figure class="comparison-strip"><figcaption>CAFM<span class="comparison-scores"><span>FID ↓ <b>77.55</b></span><span>FDD ↓ <b>1083.80</b></span></span></figcaption><a href="assets/cub_birds/Comparison/cafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, without MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/cafm_nfe4.jpg"/></a></figure>
+</div>
+<div class="comparison-column">
+<div class="comparison-column-title">250 NFE</div>
+<figure class="comparison-strip comparison-ours"><figcaption>CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>13.06</b></span><span>FDD ↓ <b>423.50</b></span></span></figcaption><a href="assets/cub_birds/Comparison/camf_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, without MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/camf_nfe250.jpg"/></a></figure>
+<figure class="comparison-strip"><figcaption>AFM<span class="comparison-scores"><span>FID ↓ <b>8.16</b></span><span>FDD ↓ <b>552.30</b></span></span></figcaption><a href="assets/cub_birds/Comparison/afm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, without MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/afm_nfe250.jpg"/></a></figure>
+<figure class="comparison-strip"><figcaption>CAFM<span class="comparison-scores"><span>FID ↓ <b>10.47</b></span><span>FDD ↓ <b>595.70</b></span></span></figcaption><a href="assets/cub_birds/Comparison/cafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, without MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/cafm_nfe250.jpg"/></a></figure>
+</div>
 </div>
 </div>
 <p class="caption">Unconditional samples. FID and FDD are computed over the CUB dataset, not the individual samples shown.</p>
