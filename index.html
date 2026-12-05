@@ -1143,7 +1143,7 @@ function diagram(){
    <circle cx="${afmCircleCenter[0]}" cy="${afmCircleCenter[1]}" r="${afmCircleRadius}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
    ${boundedArrow(start,pred,yellow,3.0,0)}
    ${cloud(pred,yellow,.78,4.0)}
-   ${cloud(real,blue,.78,4.0)}`;
+   ${cloud(real,blue,.78,4.0)}${dot(start,ink,5.2)}`;
 
  // CAFM panel: the discriminator evaluates the instantaneous velocity at z_t.
  // v_theta is the tangent to the orange generator ODE path AT z_t.
@@ -1228,9 +1228,9 @@ function diagram(){
  camfEquation._place=placeCamfEquation;
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
-  afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+34,real[1]+10]],
-  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\hat{z}_r',tangentExtrapTip[0]+5,tangentExtrapTip[1]-13],['zrstar','z_r^*',zrStar[0]-2,zrStar[1]+24],['vtheta','v_\\theta',vthetaTip[0]-6,vthetaTip[1]-15],['vstar','v^*',zt[0]+0.44*(zrStar[0]-zt[0]),zt[1]+0.44*(zrStar[1]-zt[1])+16]],
-  camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+0.44*(zhatCamf[0]-zt[0])-8,zt[1]+0.44*(zhatCamf[1]-zt[1])-16],['vstar','v^*',zt[0]+0.44*(zrCamf[0]-zt[0]),zt[1]+0.44*(zrCamf[1]-zt[1])+15]]
+  afm:[['zt','z_t',start[0]-7,start[1]+12],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+34,real[1]+10]],
+  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-7,zt[1]+12],['x','x',274,83],['zhatr','\\hat{z}_r',tangentExtrapTip[0]+5,tangentExtrapTip[1]-13],['zrstar','z_r^*',zrStar[0]-2,zrStar[1]+24],['vtheta','v_\\theta',vthetaTip[0]-6,vthetaTip[1]-15],['vstar','v^*',zt[0]+0.44*(zrStar[0]-zt[0]),zt[1]+0.44*(zrStar[1]-zt[1])+16]],
+  camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-7,zt[1]+12],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+0.44*(zhatCamf[0]-zt[0])-8,zt[1]+0.44*(zhatCamf[1]-zt[1])-16],['vstar','v^*',zt[0]+0.44*(zrCamf[0]-zt[0]),zt[1]+0.44*(zrCamf[1]-zt[1])+15]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
    const layer=$('labels-'+panelName);
