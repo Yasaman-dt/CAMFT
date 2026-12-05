@@ -883,9 +883,9 @@ function diagram(){
    ${cloud([pred[0]+3*d,pred[1]+4*d],yellow,.78*d,Math.max(1.25,4*d))}
    ${cloud([real[0]+3*d,real[1]+7*d],blue,.78*d,Math.max(1.25,4*d))}`;
  const cafmStart=[82,164];
- const cafmReal=[82+165*d,164-30*d];
+ const cafmReal=[82+105*d,164-43*d];
  const cafmPred=[82+130*d,164-82*d];
- const cafmTangent=[82+88*d,164-35*d];
+ const cafmTangent=[82+72*d,164-40*d];
  const cafmCurve=`<path d="M${cafmStart[0]} ${cafmStart[1]} C${cafmStart[0]+42*d} ${cafmStart[1]-10*d}, ${cafmStart[0]+78*d} ${cafmStart[1]-115*d}, 224 8" fill="none" stroke="${ode}" stroke-width="3.2" opacity=".24" stroke-linecap="round"/>`;
  const cafm=`${defs('cafm')}${panel}
    ${line([20,184],[274,84],gray,2.4)}
@@ -917,7 +917,7 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',17,193],['zt','z_t',70,171],['x','x',279,80],['zhat','\\widehat z_r',cafmPred[0]-8,cafmPred[1]-15],['zr','z_r',cafmReal[0]+11,cafmReal[1]+18],['vtheta','v_\\theta',cafmStart[0]+62*d,cafmStart[1]-42*d],['vstar','v^*',cafmStart[0]+92*d,cafmStart[1]-5*d]],
+  cafm:[['eps','\\epsilon',17,193],['zt','z_t',70,171],['x','x',279,80],['zhat','\\widehat z_r',cafmPred[0]-8,cafmPred[1]-15],['zr','z_r',cafmReal[0]+10,cafmReal[1]+17],['vtheta','v_\\theta',cafmStart[0]+43*d,cafmStart[1]-39*d],['vstar','v^*',cafmStart[0]+61*d,cafmStart[1]-7*d]],
   camf:[['eps','\\epsilon',15,194],['zt','z_t',camfStart[0]-12,camfStart[1]-20],['x','x',280,82],['zhat','\\widehat z_r',camfPred[0]-9,camfPred[1]-17],['zr','z_r',camfReal[0]+10,camfReal[1]+17],['utheta','u_\\theta',camfStart[0]+55*d,camfStart[1]-54*d],['vstar','v^*',camfStart[0]+78*d,camfStart[1]-8*d]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
