@@ -1011,27 +1011,27 @@ function diagram(){
  const zt= [82,158.9];
  const xpt=[278,88], eps=[18,182];
  const axis=line(eps,xpt,gray,2.4);
- // Generator trajectory starts at z_t with a shallow tangent, then bends upward (concave up).
- const c0=zt, c1=[124,145], c2=[181,38], c3=[224,8];
+ // Generator trajectory starts at z_t and bends upward with decreasing slope (concave down).
+ const c0=zt, c1=[118,108], c2=[176,20], c3=[224,8];
  const curve=curvePath(c0,c1,c2,c3,5.2,.96);
  const vstarFraction=0.58*d;
  const zr=[zt[0]+(xpt[0]-zt[0])*vstarFraction,
            zt[1]+(xpt[1]-zt[1])*vstarFraction]; // v* endpoint is parameterized on the gray line at every interval
- const zhatCafm=bezierPt(c0,c1,c2,c3,0.52+0.28*d); // actual ODE endpoint lies on the curved trajectory
- // v_theta is the exact initial derivative B'(0)=3(c1-c0) at z_t,
- // so its arrow is tangent to the concave-up generator curve. The red dashed arrow shows
- // the straight tangent extrapolation ending at the true curved-path point.
+ // v_theta is the exact initial derivative B'(0)=3(c1-c0) at z_t.
+ // The red dashed segment is a collinear continuation of that same tangent.
  const tangentDir=[3*(c1[0]-c0[0]),3*(c1[1]-c0[1])];
  const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
- const tangentLength=66;
- const vthetaTip=[zt[0]+tangentDir[0]/tangentNorm*tangentLength,zt[1]+tangentDir[1]/tangentNorm*tangentLength];
+ const tangentUnit=[tangentDir[0]/tangentNorm,tangentDir[1]/tangentNorm];
+ const tangentLength=54;
+ const vthetaTip=[zt[0]+tangentUnit[0]*tangentLength,zt[1]+tangentUnit[1]*tangentLength];
+ const zhatCafm=[zt[0]+tangentUnit[0]*(tangentLength+58*d),zt[1]+tangentUnit[1]*(tangentLength+58*d)];
  const cafm=`${defs('cafm')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
    ${line(zt,zr,blue,3.1,`marker-end="url(#cafm-blue)"`)}
    ${line(zt,vthetaTip,yellow,3.4,`marker-end="url(#cafm-yellow)"`)}
    ${line(vthetaTip,zhatCafm,red,2.4,`stroke-dasharray="4 3" marker-end="url(#cafm-red)"`)}
-   ${dot(zt,ink,5.2)}${dot(zr,blue,5.2)}${dot(zhatCafm,yellow,5.5)}`;
+   ${dot(zt,ink,5.2)}${dot(zr,blue,5.2)}${dot(zhatCafm,red,5.2)}`;
 
  // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
