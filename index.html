@@ -1079,8 +1079,10 @@ function diagram(){
  const start=[48,158];
  const pred=lerp(start,[160,50],d);
  const real=lerp(start,[205,106],d);
+ const afmCircleCenter=lerp(real,pred,.5);
+ const afmCircleRadius=25*(1-.28*d);
  const afm=`${defs('afm')}${panel}
-   <circle cx="${start[0]+10*d}" cy="${start[1]-5*d}" r="25" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
+   <circle cx="${afmCircleCenter[0]}" cy="${afmCircleCenter[1]}" r="${afmCircleRadius}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
    ${cloud(lerp(start,real,.18),blue,.62,3.8)}
    ${cloud(lerp(start,pred,.18),yellow,.52,3.5)}
    ${line([start[0]+5,start[1]-2], [pred[0]-4,pred[1]+5], yellow,3.0,`marker-end="url(#afm-yellow)"`)}
@@ -1129,7 +1131,11 @@ function diagram(){
  const vstarCamfFraction=0.60*d;
  const zrCamf=[zt[0]+(xpt[0]-zt[0])*vstarCamfFraction,
                zt[1]+(xpt[1]-zt[1])*vstarCamfFraction];
- const zhatCamf=bezierPt(c0,c1,c2,c3,0.46+0.27*d);
+ // The predicted endpoint starts exactly at z_t when Δ=t-r=0.
+ // As the interval grows, it moves linearly along the u_theta direction.
+ const camfJumpLength=112*d;
+ const zhatCamf=[zt[0]+tangentUnit[0]*camfJumpLength,
+                 zt[1]+tangentUnit[1]*camfJumpLength];
  const camf=`${defs('camf')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
