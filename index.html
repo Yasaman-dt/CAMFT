@@ -815,6 +815,18 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 
 
 
+<style id="white-overview-method-cards">
+#overview .showcase-contributions .overview-stage {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#overview .showcase-contributions .overview-contributions {align-items: stretch;}
+@media(max-width:700px){#overview .showcase-contributions .overview-stage{padding:16px;}}
+</style>
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -1115,14 +1127,14 @@ function diagram(){
  const sR=0.52+0.28*d;
  const zr=bezierPt(c0,c1,c2,c3,sR);
  // B'(0)=3(c1-c0): initial tangent at z_t, aligned with v*.
- const tangentJumpLength=(154/tangentUnit[0])*d;
- const vthetaLength=tangentJumpLength*0.34;
- const vthetaTip=[zt[0]+tangentUnit[0]*vthetaLength,zt[1]+tangentUnit[1]*vthetaLength];
- // Continue the same tangent beyond the yellow v_theta arrow. Drawing the
- // red dashed continuation first lets the yellow arrow sit visibly on top.
- const tangentExtrapTip=[zt[0]+tangentUnit[0]*tangentJumpLength,zt[1]+tangentUnit[1]*tangentJumpLength];
+ // CAFM: match the paper, with the red extrapolation above the gray path.
+ const cafmSlope=0.64;
+ const cafmC1=[zt[0]+48,zt[1]-48*cafmSlope];
+ const cafmCurve=curvePath(zt,cafmC1,[202,65],[236,8],3.2,.96);
+ const tangentExtrapTip=[zt[0]+112*d,zt[1]-112*cafmSlope*d];
+ const vthetaTip=lerp(zt,tangentExtrapTip,0.38);
  const cafm=`${defs('cafm')}${panel}
-   ${axis}${curve}
+   ${axis}${cafmCurve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
    ${line(vthetaTip,tangentExtrapTip,red,2.5,`stroke-dasharray="2.5 4" marker-end="url(#cafm-red)"`)}
    ${line(zt,zrStar,blue,3.1,`marker-end="url(#cafm-blue)"`)}
@@ -1138,10 +1150,9 @@ function diagram(){
  const camf=`${defs('camf')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
-   ${dot(zt,ink,5.2)}
    ${line(zt,zrCamf,blue,3.1,`marker-end="url(#camf-blue)"`)}
    ${line(zt,zhatCamf,yellow,3.1,`marker-end="url(#camf-yellow)"`)}
-   ${dot(zrCamf,blue,5.2)}${dot(zhatCamf,yellow,5.2)}`;
+   ${dot(zrCamf,blue,5.2)}${dot(zhatCamf,yellow,5.2)}${dot(zt,ink,5.2)}`;
  $('mot-afm').innerHTML=afm;$('mot-cafm').innerHTML=cafm;$('mot-camf').innerHTML=camf;
  // Keep each endpoint equation anchored to its moving endpoint. The equation
  // follows the point whenever the interval slider changes.
@@ -1154,7 +1165,7 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\\hat{z}_r',tangentExtrapTip[0]+3,tangentExtrapTip[1]+11],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',vthetaTip[0]+2,vthetaTip[1]-12],['vstar','v^*',zt[0]+0.44*(zrStar[0]-zt[0]),zt[1]+0.44*(zrStar[1]-zt[1])+15]],
+  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\hat{z}_r',tangentExtrapTip[0]+3,tangentExtrapTip[1]-14],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',vthetaTip[0]+2,vthetaTip[1]-12],['vstar','v^*',zt[0]+0.44*(zrStar[0]-zt[0]),zt[1]+0.44*(zrStar[1]-zt[1])+15]],
   camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+0.44*(zhatCamf[0]-zt[0])-8,zt[1]+0.44*(zhatCamf[1]-zt[1])-16],['vstar','v^*',zt[0]+0.44*(zrCamf[0]-zt[0]),zt[1]+0.44*(zrCamf[1]-zt[1])+15]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
