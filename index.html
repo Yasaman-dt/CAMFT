@@ -1008,18 +1008,18 @@ function diagram(){
  // CAFM panel: v* follows the gray reference line; v_theta is tangent to
  // the curved generator trajectory. The red dashed segment connects the
  // tangent extrapolation to the actual finite-interval endpoint zhat_r.
- const zt= [82,164];
+ const zt= [82,158.9];
  const xpt=[278,88], eps=[18,182];
  const axis=line(eps,xpt,gray,2.4);
- // Generator trajectory starts at z_t and bends upward, as in the paper.
- const c0=zt, c1=[132,115], c2=[178,28], c3=[224,8];
+ // Generator trajectory starts at z_t with a shallow tangent, then bends upward (concave up).
+ const c0=zt, c1=[124,145], c2=[181,38], c3=[224,8];
  const curve=curvePath(c0,c1,c2,c3,5.2,.96);
  const vstarFraction=0.58*d;
  const zr=[zt[0]+(xpt[0]-zt[0])*vstarFraction,
            zt[1]+(xpt[1]-zt[1])*vstarFraction]; // v* endpoint is parameterized on the gray line at every interval
  const zhatCafm=bezierPt(c0,c1,c2,c3,0.52+0.28*d); // actual ODE endpoint lies on the curved trajectory
- // v_theta is the instantaneous derivative at z_t: its arrow must be tangent
- // to the orange curve at its starting point. The red dashed arrow shows
+ // v_theta is the exact initial derivative B'(0)=3(c1-c0) at z_t,
+ // so its arrow is tangent to the concave-up generator curve. The red dashed arrow shows
  // the straight tangent extrapolation ending at the true curved-path point.
  const tangentDir=[3*(c1[0]-c0[0]),3*(c1[1]-c0[1])];
  const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
