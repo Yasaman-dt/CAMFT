@@ -1008,7 +1008,7 @@ function diagram(){
  const xpt=[278,88], eps=[18,182];
  const axis=line(eps,xpt,gray,2.4);
  // Generator trajectory starts at z_t and bends upward, as in the paper.
- const c0=zt, c1=[116,132], c2=[174,66], c3=[224,8];
+ const c0=zt, c1=[92,151], c2=[150,30], c3=[224,8];
  const curve=curvePath(c0,c1,c2,c3,5.2,.96);
  const zr=lerp(zt,xpt,0.58*d);                  // v* starts at z_t and ends on the gray reference line
  const zhatCafm=bezierPt(c0,c1,c2,c3,0.52+0.28*d); // actual ODE endpoint lies on the curved trajectory
