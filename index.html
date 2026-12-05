@@ -1083,12 +1083,15 @@ function diagram(){
  const xpt=[278,88], eps=[18,182];
  const axis=line(eps,xpt,gray,2.4);
  // Concave-up generator ODE trajectory.
- // Make the initial ODE derivative exactly parallel to v*: the angle
- // between the CAFM tangent and the target velocity is therefore 0 degrees.
+ // The generator ODE has a steeper initial tangent than the straight
+ // reference path. v_theta follows this tangent at z_t; v* remains on
+ // the gray reference line. The curve then bends farther upward.
  const vstarDir=[xpt[0]-zt[0],xpt[1]-zt[1]];
  const vstarNorm=Math.hypot(vstarDir[0],vstarDir[1])||1;
- const tangentUnit=[vstarDir[0]/vstarNorm,vstarDir[1]/vstarNorm];
- const c0=zt, c1=[zt[0]+48*tangentUnit[0],zt[1]+48*tangentUnit[1]], c2=[182,62], c3=[235,8];
+ const tangentDir=[0.84,-0.54];
+ const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
+ const tangentUnit=[tangentDir[0]/tangentNorm,tangentDir[1]/tangentNorm];
+ const c0=zt, c1=[zt[0]+52*tangentUnit[0],zt[1]+52*tangentUnit[1]], c2=[182,62], c3=[235,8];
  const curve=curvePath(c0,c1,c2,c3,5.2,.96);
  const vstarFraction=0.58*d;
  const zrStar=lerp(zt,xpt,vstarFraction);
@@ -1096,15 +1099,17 @@ function diagram(){
  const sR=0.52+0.28*d;
  const zr=bezierPt(c0,c1,c2,c3,sR);
  // B'(0)=3(c1-c0): initial tangent at z_t, aligned with v*.
- const tangentJumpLength=94*d;
- const vthetaLength=Math.min(27,tangentJumpLength*0.36);
+ const tangentJumpLength=112*d;
+ const vthetaLength=Math.min(34,tangentJumpLength*0.34);
  const vthetaTip=[zt[0]+tangentUnit[0]*vthetaLength,zt[1]+tangentUnit[1]*vthetaLength];
+ // Continue the same tangent beyond the yellow v_theta arrow. Drawing the
+ // red dashed continuation first lets the yellow arrow sit visibly on top.
  const tangentExtrapTip=[zt[0]+tangentUnit[0]*tangentJumpLength,zt[1]+tangentUnit[1]*tangentJumpLength];
  const cafm=`${defs('cafm')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
+   ${line(zt,tangentExtrapTip,red,2.5,`stroke-dasharray="2.5 4" marker-end="url(#cafm-red)"`)}
    ${line(zt,zrStar,blue,3.1,`marker-end="url(#cafm-blue)"`)}
-   ${line(zt,tangentExtrapTip,red,2.5,`stroke-dasharray="5 4" marker-end="url(#cafm-red)"`)}
    ${line(zt,vthetaTip,yellow,3.5,`marker-end="url(#cafm-yellow)"`)}
    ${dot(zt,ink,5.2)}${dot(zrStar,blue,5.2)}${dot(zr,red,5.2)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
@@ -1123,7 +1128,7 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zr[0]+5,zr[1]+19],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',zt[0]+31*tangentUnit[0],zt[1]+31*tangentUnit[1]-13],['vstar','v^*',zt[0]+68,zt[1]+5]],
+  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zr[0]+5,zr[1]+19],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',zt[0]+25*tangentUnit[0]-2,zt[1]+25*tangentUnit[1]-15],['vstar','v^*',zt[0]+68,zt[1]+5]],
   camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+42*d,zt[1]-35*d],['vstar','v^*',zt[0]+75*d,zt[1]-3]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
