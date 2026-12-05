@@ -1101,6 +1101,17 @@ function diagram(){
  </defs>`;
  const panel=`<rect x="5" y="5" width="290" height="190" rx="7" fill="#fff" fill-opacity=".0" stroke="#d7dfe8" stroke-width="1.05" stroke-dasharray="2.5 4"/>`;
  const line=(a,b,c,w=3,extra='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+ // Draw bounded arrowheads: no part can extend behind the starting point.
+ const boundedArrow=(a,b,color,width=3,clearance=0,dashed=false)=>{
+   const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
+   if(length<=clearance+0.5)return '';
+   const ux=dx/length,uy=dy/length,available=length-clearance;
+   const head=Math.min(5*width,available*0.65),half=Math.min(2.6*width,head*0.55);
+   const start=[a[0]+ux*clearance,a[1]+uy*clearance];
+   const base=[b[0]-ux*head,b[1]-uy*head];
+   const shaft=available-head>0.5?line(start,base,color,Math.min(width,available/3),dashed?'stroke-dasharray="2.5 4"':''):'';
+   return shaft+`<path d="M${b[0]} ${b[1]} L${base[0]-uy*half} ${base[1]+ux*half} L${base[0]+uy*half} ${base[1]-ux*half} Z" fill="${color}"/>`;
+ };
  const dot=(p,c,r=4,opacity=1)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}" opacity="${opacity}"/>`;
  const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
  const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
@@ -1127,7 +1138,7 @@ function diagram(){
  const afmCircleRadius=25;
  const afm=`${defs('afm')}${panel}
    <circle cx="${afmCircleCenter[0]}" cy="${afmCircleCenter[1]}" r="${afmCircleRadius}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
-   ${line([start[0]+5,start[1]-2], [pred[0]-4,pred[1]+5], yellow,3.0,`marker-end="url(#afm-yellow)"`)}
+   ${boundedArrow(start,pred,yellow,3.0,0)}
    ${cloud(pred,yellow,.78,4.0)}
    ${cloud(real,blue,.78,4.0)}`;
 
@@ -1166,10 +1177,10 @@ function diagram(){
  const cafm=`${defs('cafm')}${panel}
    ${axis}${cafmCurve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
-   ${line(vthetaTip,tangentExtrapTip,red,2.5,`stroke-dasharray="2.5 4" marker-end="url(#cafm-red)"`)}
-   ${line(zt,zrStar,blue,3.1,`marker-end="url(#cafm-blue)"`)}
-   ${line(zt,vthetaTip,yellow,3.5,`marker-end="url(#cafm-yellow)"`)}
-   ${dot(zt,ink,5.2)}${dot(zrStar,blue,5.2)}${dot(tangentExtrapTip,yellow,4.6)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
+   ${Math.hypot(vthetaTip[0]-zt[0],vthetaTip[1]-zt[1])>6?boundedArrow(vthetaTip,tangentExtrapTip,red,2.5,0,true):''}
+   ${boundedArrow(zt,zrStar,blue,3.1,6)}
+   ${boundedArrow(zt,vthetaTip,yellow,3.5,6)}
+   ${dot(zrStar,blue,5.2)}${dot(tangentExtrapTip,yellow,4.6)}${dot(zt,ink,5.2)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
  const vstarCamfFraction=0.60*d;
  const zrCamf=[zt[0]+(xpt[0]-zt[0])*vstarCamfFraction,
@@ -1180,8 +1191,8 @@ function diagram(){
  const camf=`${defs('camf')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
-   ${line(zt,zrCamf,blue,3.1,`marker-end="url(#camf-blue)"`)}
-   ${line(zt,zhatCamf,yellow,3.1,`marker-end="url(#camf-yellow)"`)}
+   ${boundedArrow(zt,zrCamf,blue,3.1,6)}
+   ${boundedArrow(zt,zhatCamf,yellow,3.1,6)}
    ${dot(zrCamf,blue,5.2)}${dot(zhatCamf,yellow,5.2)}${dot(zt,ink,5.2)}`;
  $('mot-afm').innerHTML=afm;$('mot-cafm').innerHTML=cafm;$('mot-camf').innerHTML=camf;
  // Keep each endpoint equation anchored to its moving endpoint. The equation
