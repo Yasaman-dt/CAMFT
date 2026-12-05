@@ -1104,7 +1104,7 @@ function diagram(){
  const tangentDir=[0.84,-0.54];
  const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
  const tangentUnit=[tangentDir[0]/tangentNorm,tangentDir[1]/tangentNorm];
- const c0=zt, c1=[zt[0]+52*tangentUnit[0],zt[1]+52*tangentUnit[1]], c2=[150,44], c3=[235,8];
+ const c0=zt, c1=[zt[0]+72*tangentUnit[0],zt[1]+72*tangentUnit[1]], c2=[205,65], c3=[260,8];
  const curve=curvePath(c0,c1,c2,c3,5.2,.96);
  const vstarFraction=0.58*d;
  const zrStar=lerp(zt,xpt,vstarFraction);
