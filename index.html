@@ -1104,18 +1104,18 @@ function diagram(){
  // so it reads clearly as a curved trajectory rather than a near-line.
  const vstarDir=[xpt[0]-zt[0],xpt[1]-zt[1]];
  const vstarNorm=Math.hypot(vstarDir[0],vstarDir[1])||1;
- const tangentDir=[0.84,-0.54];
+ const tangentDir=[1,-0.19];
  const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
  const tangentUnit=[tangentDir[0]/tangentNorm,tangentDir[1]/tangentNorm];
- const c0=zt, c1=[zt[0]+50*tangentUnit[0],zt[1]+50*tangentUnit[1]], c2=[160,56], c3=[226,8];
- const curve=curvePath(c0,c1,c2,c3,5.2,.96);
+ const c0=zt, c1=[133.333333,149.1466667], c2=[184.666667,112.18], c3=[236,48];
+ const curve=curvePath(c0,c1,c2,c3,3.2,.96);
  const vstarFraction=0.58*d;
  const zrStar=lerp(zt,xpt,vstarFraction);
  // Actual generator endpoint lies on the curved ODE trajectory.
  const sR=0.52+0.28*d;
  const zr=bezierPt(c0,c1,c2,c3,sR);
  // B'(0)=3(c1-c0): initial tangent at z_t, aligned with v*.
- const tangentJumpLength=92*d;
+ const tangentJumpLength=(154/tangentUnit[0])*d;
  const vthetaLength=tangentJumpLength*0.34;
  const vthetaTip=[zt[0]+tangentUnit[0]*vthetaLength,zt[1]+tangentUnit[1]*vthetaLength];
  // Continue the same tangent beyond the yellow v_theta arrow. Drawing the
@@ -1133,10 +1133,8 @@ function diagram(){
  const zrCamf=[zt[0]+(xpt[0]-zt[0])*vstarCamfFraction,
                zt[1]+(xpt[1]-zt[1])*vstarCamfFraction];
  // The predicted endpoint starts exactly at z_t when Δ=t-r=0.
- // As the interval grows, it moves linearly along the u_theta direction.
- const camfJumpLength=92*d;
- const zhatCamf=[zt[0]+tangentUnit[0]*camfJumpLength,
-                 zt[1]+tangentUnit[1]*camfJumpLength];
+ // As the interval grows, the endpoint follows the curved ODE; the yellow mean-velocity arrow is the chord.
+ const zhatCamf=bezierPt(c0,c1,c2,c3,d);
  const camf=`${defs('camf')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
