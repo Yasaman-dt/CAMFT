@@ -631,6 +631,39 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 .method-legend .mft-camf,.legend .mft-camf{color:var(--method-mft-camf)}
 </style>
 
+
+<style id="simplified-method-label-colors">
+/* Consistent method-label palette: CAMF and MF-T share blue; all other method names are black. */
+:root{--method-label-blue:#245ca8;--method-label-black:#14243e;}
+#camf-explanation .mot-panel-afm > h3,
+#camf-explanation .mot-panel-cafm > h3,
+.method-title.afm-title,.afm-label,
+.method-title.cafm-title,.cafm-label,
+#comparison figure.method-afm figcaption,
+#comparison figure.method-cafm figcaption,
+#exp-body tr.method-afm td:first-child,
+#exp-body tr.method-cafm td:first-child,
+#exp-body tr.method-mft-afm td:first-child,
+#exp-body tr.method-mft-cafm td:first-child,
+.method-legend .afm,.legend .afm,
+.method-legend .cafm,.legend .cafm{color:var(--method-label-black)!important;}
+#camf-explanation .mot-panel-camf > h3,
+.method-title.camf-title,.camf-label,
+.method-title.mft-title,.mft-label,
+#comparison figure.method-camf figcaption,
+#comparison figure.comparison-ours figcaption,
+#comparison .comparison-block .comparison-ours figcaption,
+#exp-body tr.method-camf td:first-child,
+#exp-body tr.method-mft td:first-child,
+#exp-body tr.method-mft-camf td:first-child,
+.method-legend .camf,.legend .camf,
+.method-legend .mft,.legend .mft,
+.method-legend .mft-camf,.legend .mft-camf{color:var(--method-label-blue)!important;}
+#camf-explanation .mot-panel-afm > h3,
+#camf-explanation .mot-panel-cafm > h3{color:var(--method-label-black)!important;}
+#camf-explanation .mot-panel-camf > h3{color:var(--method-label-blue)!important;}
+</style>
+
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
