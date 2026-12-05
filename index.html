@@ -856,6 +856,9 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 }
 </style>
 
+<style>
+#camf-explanation .interactive-criteria-title{font-size:22px;font-weight:700;color:var(--ink);margin:0 0 12px;line-height:1.35;text-align:left;}
+</style>
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -978,7 +981,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 <p class="method-caption"><strong>CAMF.</strong> The discriminator compares normalized potential changes over real and predicted transport segments.</p>
 </div>
 <div class="camf-explanation" id="camf-explanation">
-<div class="camf-comparison"><label class="field" for="interval">Sampling interval \(\Delta=t-r\): <output id="delta">1.00</output></label><input id="interval" max="1" min="0.01" step="0.01" type="range" value="1"/><div class="two"><span class="caption" style="text-align:left">Small interval</span><span class="caption" style="text-align:right">Large interval</span></div>
+<div class="camf-comparison"><h3 class="interactive-criteria-title">Adversarial Criteria for Flow Models</h3><label class="field" for="interval">Sampling interval \(\Delta=t-r\): <output id="delta">1.00</output></label><input id="interval" max="1" min="0.01" step="0.01" type="range" value="1"/><div class="two"><span class="caption" style="text-align:left">Small interval</span><span class="caption" style="text-align:right">Large interval</span></div>
 <div class="mot-grid">
 <article class="mot-panel mot-panel-afm"><h3 style="color:#b16b28">AFM</h3><div class="mot-visual"><div class="mot-equation">\(\widehat z_r=G_\theta(z_t)\)</div><svg aria-label="AFM endpoint distributions converge as interval shrinks" id="mot-afm" role="img" viewbox="0 0 300 200"></svg><div aria-hidden="true" class="mot-math-layer" id="labels-afm"></div><div aria-hidden="true" class="mot-regime-stack"><span class="mot-regime-badge mot-win">\(r &lt; t\)</span><span class="mot-regime-badge mot-fail">\(r \to t\)</span></div></div><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-fail">\(r\to t\)</span></div><p>Compares predicted and real endpoint distributions. As the interval shrinks, both collapse toward \(z_t\), weakening the adversarial signal.</p></article>
 <article class="mot-panel mot-panel-cafm"><h3>CAFM</h3><div class="mot-visual"><div class="mot-equation"></div><svg aria-label="CAFM instantaneous tangent misses finite generator ODE endpoint" id="mot-cafm" role="img" viewbox="0 0 300 200"></svg><div aria-hidden="true" class="mot-math-layer" id="labels-cafm"></div><div aria-hidden="true" class="mot-regime-stack"><span class="mot-regime-badge mot-fail">\(r &lt; t\)</span><span class="mot-regime-badge mot-win">\(r \to t\)</span></div></div><div class="mot-regimes"><span class="mot-fail">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the instantaneous velocity \(v_\theta\). Extrapolating this tangent over a finite interval misses the curved generator ODE endpoint.</p></article>
@@ -1201,11 +1204,31 @@ function diagram(){
  afmEquation.style.left=(pred[0]/300*100)+'%';
  afmEquation.style.top=(pred[1]/200*100)+'%';
  const camfEquation=document.querySelector('.mot-panel-camf .mot-equation');
- camfEquation.style.left=((zhatCamf[0]-12)/300*100)+'%';
- camfEquation.style.top=((zhatCamf[1]-18)/200*100)+'%';
+ // Follow the endpoint, but clamp the entire equation inside the panel.
+ const placeCamfEquation=()=>{
+   const panel=camfEquation.closest('.mot-visual');
+   const svg=$('mot-camf');
+   const pw=panel.clientWidth, ph=panel.clientHeight;
+   const w=camfEquation.offsetWidth, h=camfEquation.offsetHeight;
+   const pad=9;
+   const x=(zhatCamf[0]-12)/300*svg.clientWidth-w/2;
+   const y=(zhatCamf[1]-18)/200*svg.clientHeight-h*1.15;
+   camfEquation.style.transform='none';
+   camfEquation.style.left=Math.max(pad,Math.min(x,pw-w-pad))+'px';
+   camfEquation.style.top=Math.max(pad,Math.min(y,ph-h-pad))+'px';
+ };
+ placeCamfEquation();
+ if(window.MathJax?.startup?.promise) MathJax.startup.promise.then(()=>requestAnimationFrame(placeCamfEquation));
+ requestAnimationFrame(placeCamfEquation);
+ if(!camfEquation._resizeObserver && window.ResizeObserver){
+   camfEquation._resizeObserver=new ResizeObserver(()=>{if(camfEquation._place)camfEquation._place();});
+   camfEquation._resizeObserver.observe(camfEquation);
+   camfEquation._resizeObserver.observe(camfEquation.closest('.mot-visual'));
+ }
+ camfEquation._place=placeCamfEquation;
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
-  afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
+  afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+34,real[1]+10]],
   cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\hat{z}_r',tangentExtrapTip[0]+5,tangentExtrapTip[1]-13],['zrstar','z_r^*',zrStar[0]-2,zrStar[1]+24],['vtheta','v_\\theta',vthetaTip[0]-6,vthetaTip[1]-15],['vstar','v^*',zt[0]+0.44*(zrStar[0]-zt[0]),zt[1]+0.44*(zrStar[1]-zt[1])+16]],
   camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+0.44*(zhatCamf[0]-zt[0])-8,zt[1]+0.44*(zhatCamf[1]-zt[1])-16],['vstar','v^*',zt[0]+0.44*(zrCamf[0]-zt[0]),zt[1]+0.44*(zrCamf[1]-zt[1])+15]]
  };
