@@ -1111,7 +1111,7 @@ function diagram(){
    ${line(zt,tangentExtrapTip,red,2.5,`stroke-dasharray="2.5 4" marker-end="url(#cafm-red)"`)}
    ${line(zt,zrStar,blue,3.1,`marker-end="url(#cafm-blue)"`)}
    ${line(zt,vthetaTip,yellow,3.5,`marker-end="url(#cafm-yellow)"`)}
-   ${dot(zt,ink,5.2)}${dot(zrStar,blue,5.2)}${dot(zr,red,5.2)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
+   ${dot(zt,ink,5.2)}${dot(zrStar,blue,5.2)}${dot(tangentExtrapTip,red,4.2)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
  const vstarCamfFraction=0.60*d;
  const zrCamf=[zt[0]+(xpt[0]-zt[0])*vstarCamfFraction,
@@ -1128,7 +1128,7 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zr[0]+5,zr[1]+19],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',zt[0]+25*tangentUnit[0]-2,zt[1]+25*tangentUnit[1]-15],['vstar','v^*',zt[0]+68,zt[1]+5]],
+  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\\hat{z}_r',tangentExtrapTip[0]+7,tangentExtrapTip[1]+16],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',zt[0]+25*tangentUnit[0]-2,zt[1]+25*tangentUnit[1]-15],['vstar','v^*',zt[0]+68,zt[1]+5]],
   camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+42*d,zt[1]-35*d],['vstar','v^*',zt[0]+75*d,zt[1]-3]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
@@ -1191,4 +1191,23 @@ $('exp-domain').addEventListener('change',expRender);expRender();
 .showcase .lead{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0 auto 22px!important;padding:0 8px;font-size:clamp(15px,1.4vw,17px)!important;font-weight:800!important;line-height:1.4!important;letter-spacing:-.35px!important;white-space:nowrap!important;overflow:hidden;text-overflow:clip;color:var(--ink)!important;text-align:center;}
 @media(max-width:900px){.showcase .lead{font-size:clamp(16px,2.2vw,19px)!important;white-space:normal!important;overflow:visible;text-wrap:balance;padding:0 2px;}}
 </style>
+
+<style id="camf-equation-near-yellow-endpoint">
+/* Position the CAMF endpoint equation beside the yellow predicted endpoint,
+   rather than in the upper-left corner of its panel. */
+#camf-explanation .mot-panel-camf .mot-equation {
+  left: 65% !important;
+  top: 3% !important;
+  transform: translateX(-50%) !important;
+  text-align: center !important;
+}
+@media (max-width: 700px) {
+  #camf-explanation .mot-panel-camf .mot-equation {
+    left: 65% !important;
+    top: 3% !important;
+    transform: translateX(-50%) !important;
+  }
+}
+</style>
+
 </body></html>
