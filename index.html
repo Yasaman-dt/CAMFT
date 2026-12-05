@@ -847,6 +847,15 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 }
 </style>
 
+
+<style id="toggle-button-method-spacing-fix">
+/* Keep a visible space before MF-T inside the comparison toggle buttons. */
+#comparison .comparison-toggle button .method-mono {
+  margin-left: 0.3em !important;
+  margin-right: 0 !important;
+}
+</style>
+
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -1146,22 +1155,20 @@ function diagram(){
  // Actual generator endpoint lies on the curved ODE trajectory.
  const sR=0.52+0.28*d;
  const zr=bezierPt(c0,c1,c2,c3,sR);
- // B'(0)=3(c1-c0): initial tangent at z_t, aligned with v*.
- // CAFM: match the paper, with the red extrapolation above the gray path.
- // Use the exact same generator ODE trajectory in both CAFM and CAMF.
- // This keeps the orange curves geometrically identical across the panels.
+ // B'(0)=3(c1-c0): initial tangent at z_t. CAFM uses the instantaneous
+ // velocity at z_t and extrapolates it over a finite interval, which misses
+ // the curved generator ODE endpoint.
  const cafmCurve=curve;
- // Extend the tangent using the derivative of the shared CAMF curve at z_t.
- const tangentExtrapTip=[zt[0]+112*d*tangentUnit[0],
-                         zt[1]+112*d*tangentUnit[1]];
- const vthetaTip=lerp(zt,tangentExtrapTip,0.38);
+ const tangentExtrapTip=[zt[0]+94*d*tangentUnit[0],
+                         zt[1]+94*d*tangentUnit[1]];
+ const vthetaTip=lerp(zt,tangentExtrapTip,0.43);
  const cafm=`${defs('cafm')}${panel}
    ${axis}${cafmCurve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
    ${line(vthetaTip,tangentExtrapTip,red,2.5,`stroke-dasharray="2.5 4" marker-end="url(#cafm-red)"`)}
    ${line(zt,zrStar,blue,3.1,`marker-end="url(#cafm-blue)"`)}
    ${line(zt,vthetaTip,yellow,3.5,`marker-end="url(#cafm-yellow)"`)}
-   ${dot(zt,ink,5.2)}${dot(zrStar,blue,5.2)}${dot(tangentExtrapTip,red,4.2)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
+   ${dot(zt,ink,5.2)}${dot(zrStar,blue,5.2)}${dot(tangentExtrapTip,yellow,4.6)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
  const vstarCamfFraction=0.60*d;
  const zrCamf=[zt[0]+(xpt[0]-zt[0])*vstarCamfFraction,
@@ -1187,7 +1194,7 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\hat{z}_r',tangentExtrapTip[0]+3,tangentExtrapTip[1]-14],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',vthetaTip[0]+2,vthetaTip[1]-12],['vstar','v^*',zt[0]+0.44*(zrStar[0]-zt[0]),zt[1]+0.44*(zrStar[1]-zt[1])+15]],
+  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\hat{z}_r',tangentExtrapTip[0]-8,tangentExtrapTip[1]-20],['zrstar','z_r^*',zrStar[0]-2,zrStar[1]+24],['vtheta','v_\\theta',vthetaTip[0]-2,vthetaTip[1]-16],['vstar','v^*',zt[0]+0.44*(zrStar[0]-zt[0]),zt[1]+0.44*(zrStar[1]-zt[1])+16]],
   camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+0.44*(zhatCamf[0]-zt[0])-8,zt[1]+0.44*(zhatCamf[1]-zt[1])-16],['vstar','v^*',zt[0]+0.44*(zrCamf[0]-zt[0]),zt[1]+0.44*(zrCamf[1]-zt[1])+15]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
