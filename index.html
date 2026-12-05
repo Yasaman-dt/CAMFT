@@ -274,9 +274,9 @@ img[data-zoom]{cursor:zoom-in} dialog{border:0;border-radius:12px;padding:16px;m
 .result-table {border-collapse:collapse;width:100%;font-size:16px;min-width:320px;}
 .result-table th,.result-table td {padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;}
 .result-table th:not(:first-child),.result-table td:not(:first-child) {text-align:right;font-variant-numeric:tabular-nums;}
-.result-table tr.ours-row {background:#edf8f7;font-weight:400;}
+.result-table tr.ours-row {background:#eef5ff;font-weight:400;}
 .result-table tr.ours-row td:first-child {font-weight:700;}
-.result-table .best-score {color:#087f82;font-weight:800;}
+.result-table .best-score {color:var(--method-mft-camf,#1f6fd1);font-weight:800;}
 .result-table .result-note {font-size:12px;color:var(--muted);font-weight:400;}
 .result-summary {padding:12px 16px;background:#f3f7fb;border-radius:10px;margin:12px 0;font-size:15px;}
 @media(max-width:650px){.result-filters{grid-template-columns:1fr;}.result-table{font-size:14px;}}
@@ -475,8 +475,8 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #limited .compact-summary{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0;gap:12px}
 #limited .de-overview-table{width:100%;min-width:490px;table-layout:auto;margin:0}
 #limited .de-overview-table th:not(:first-child),#limited .de-overview-table td:not(:first-child){text-align:center}
-#limited .de-overview-table .de-overview-ours{background:#edf8f7;font-weight:700}
-#limited .de-overview-ours td:not(:first-child){color:var(--teal)}
+#limited .de-overview-table .de-overview-ours{background:#eef5ff;font-weight:700}
+#limited .de-overview-ours td:not(:first-child){color:var(--method-mft-camf,#1f6fd1)}
 #limited .de-both-table{table-layout:fixed;min-width:740px}
 #limited .de-both-table thead th[colspan]{text-align:center;background:var(--soft);border-bottom:1px solid var(--line)}
 #limited .de-both-table thead th[rowspan]{vertical-align:middle;text-align:left;width:14%}
@@ -869,7 +869,6 @@ function predictionMath(p){return `<math class="gallery-prediction-math" xmlns="
 function diagram(){
  const d=Number($('interval').value);$('delta').textContent=d.toFixed(2);
  const ink='#14243e', gray='#89929d', ode='#df8628', yellow='#d7b21b', blue='#5d9fd2', red='#d95a62';
- const start=[48,158], real=[48+151*d,158-50*d], pred=[48+112*d,158-108*d], tangent=[48+126*d,158-42*d];
  const defs=id=>`<defs>
    <marker id="${id}-yellow" markerWidth="5.5" markerHeight="5.5" refX="4.8" refY="2.75" orient="auto"><path d="M0 0 L5.5 2.75 L0 5.5 Z" fill="${yellow}"/></marker>
    <marker id="${id}-blue" markerWidth="5.5" markerHeight="5.5" refX="4.8" refY="2.75" orient="auto"><path d="M0 0 L5.5 2.75 L0 5.5 Z" fill="${blue}"/></marker>
@@ -878,55 +877,71 @@ function diagram(){
  const panel=`<rect x="5" y="5" width="290" height="190" rx="7" fill="#fff" fill-opacity=".0" stroke="#d7dfe8" stroke-width="1.05" stroke-dasharray="2.5 4"/>`;
  const line=(a,b,c,w=3,extra='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
  const dot=(p,c,r=4,opacity=1)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}" opacity="${opacity}"/>`;
- const commonPanel=(id)=>defs(id)+panel+dot(start,ink,5.2);
- const common=(id)=>commonPanel(id)+line([20,167],[274,84],gray,2.4);
- const bezier=(end)=>`<path d="M${start[0]} ${start[1]} C${start[0]+28*d} ${start[1]-5*d}, ${start[0]+80*d} ${start[1]-65*d}, ${end[0]} ${end[1]}" fill="none" stroke="${ode}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
- const offsets=[[-14,-6],[-4,-13],[8,-10],[15,0],[7,12],[-7,10],[-17,5],[0,1],[12,-17],[-11,-17],[20,9]];
- const cloud=(center,color,scale,r)=>offsets.map(([x,y])=>dot([center[0]+x*scale,center[1]+y*scale],color,r)).join('');
- const afm=`${commonPanel('afm')}
+ const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+ const mul=(a,s)=>[a[0]*s,a[1]*s];
+ const bezierPt=(p0,p1,p2,p3,t)=>{
+   const s=1-t;
+   return [
+     s*s*s*p0[0]+3*s*s*t*p1[0]+3*s*t*t*p2[0]+t*t*t*p3[0],
+     s*s*s*p0[1]+3*s*s*t*p1[1]+3*s*t*t*p2[1]+t*t*t*p3[1]
+   ];
+ };
+ const curvePath=(p0,p1,p2,p3,strokeWidth=3,opacity=.22)=>`<path d="M${p0[0]} ${p0[1]} C${p1[0]} ${p1[1]}, ${p2[0]} ${p2[1]}, ${p3[0]} ${p3[1]}" fill="none" stroke="${ode}" stroke-width="${strokeWidth}" opacity="${opacity}" stroke-linecap="round"/>`;
+ const cloudOffsets=[[-14,-6],[-4,-13],[8,-10],[15,0],[7,12],[-7,10],[-17,5],[0,1],[12,-17],[-11,-17],[20,9]];
+ const cloud=(center,color,scale,r)=>cloudOffsets.map(([x,y])=>dot([center[0]+x*scale,center[1]+y*scale],color,r)).join('');
+
+ // AFM panel.
+ const start=[48,158], pred=[48+112*d,158-108*d], real=[205,106];
+ const afm=`${defs('afm')}${panel}
    <circle cx="${start[0]+10*d}" cy="${start[1]-5*d}" r="${Math.max(1.5,25*d)}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
    ${cloud([start[0]+10*d,start[1]-5*d],blue,.62*d,Math.max(1.25,3.8*d))}
    ${cloud([start[0]+10*d,start[1]-5*d],yellow,.52*d,Math.max(1.25,3.5*d))}
    ${line([start[0]+18*d,start[1]-12*d],[pred[0]-4*d,pred[1]+5*d],yellow,2.5+0.45*d,`marker-end="url(#afm-yellow)"`)}
    ${cloud([pred[0]+3*d,pred[1]+4*d],yellow,.78*d,Math.max(1.25,4*d))}
-   ${cloud([real[0]+3*d,real[1]+7*d],blue,.78*d,Math.max(1.25,4*d))}`;
- const cafmStart=[82,164];
- const cafmReal=[82+120*d,164-55*d];
- const cafmPred=[82+118*d,164-110*d];
- const cafmTangent=[82+65*d,164-32*d];
- const cafmCurve=`<path d="M${cafmStart[0]} ${cafmStart[1]} C${cafmStart[0]+38*d} ${cafmStart[1]-18*d}, ${cafmStart[0]+80*d} ${cafmStart[1]-122*d}, 224 8" fill="none" stroke="${ode}" stroke-width="3.2" opacity=".24" stroke-linecap="round"/>`;
+   ${cloud(real,blue,.78,4.0)}`;
+
+ // CAFM panel: v* follows the gray reference line; v_theta is tangent to
+ // the curved generator trajectory. The red dashed segment connects the
+ // tangent extrapolation to the actual finite-interval endpoint zhat_r.
+ const zt= [82,164];
+ const xpt=[278,88], eps=[18,182];
+ const axis=line(eps,xpt,gray,2.4);
+ // Generator trajectory starts at z_t and bends upward, as in the paper.
+ const c0=zt, c1=[119,148], c2=[163,63], c3=[224,8];
+ const curve=curvePath(c0,c1,c2,c3,3.2,.22);
+ const zr=lerp(zt,xpt,0.58*d);                  // v* endpoint remains on gray line
+ const zhatCafm=bezierPt(c0,c1,c2,c3,0.52+0.28*d); // actual ODE endpoint on curve
+ const tangentDir=[c1[0]-c0[0],c1[1]-c0[1]];
+ const tangentScale=0.68;
+ const vthetaTip=[zt[0]+tangentDir[0]*tangentScale,zt[1]+tangentDir[1]*tangentScale];
  const cafm=`${defs('cafm')}${panel}
-   ${line([20,184],[274,84],gray,2.4)}
-   ${cafmCurve}
-   ${dot([20,184],'#e8ebef',5.2)}
-   ${dot([274,84],'#e8ebef',5.2)}
-   ${dot(cafmStart,ink,5.2)}
-   ${line(cafmStart,cafmReal,blue,3.1,`marker-end="url(#cafm-blue)"`)}
-   ${line(cafmStart,cafmTangent,yellow,3.1,`marker-end="url(#cafm-yellow)"`)}
-   ${line(cafmTangent,cafmPred,red,1.8,`stroke-dasharray="2.5 3" marker-end="url(#cafm-red)"`)}
-   ${dot(cafmReal,blue,Math.max(2.2,5.2*d))}
-   ${dot(cafmPred,yellow,Math.max(2.2,5.2*d))}`;
- // CAMF panel: match the paper's finite-jump geometry and label placement.
- const camfStart=[96,158];
- const camfReal=[camfStart[0]+105*d,camfStart[1]-53*d];
- const camfPred=[camfStart[0]+112*d,camfStart[1]-88*d];
- const camfCurve=`<path d="M205 8 C190 42, 150 120, ${camfStart[0]} ${camfStart[1]}" fill="none" stroke="${ode}" stroke-width="3" opacity=".22" stroke-linecap="round"/>`;
+   ${axis}${curve}
+   ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
+   ${dot(zt,ink,5.2)}
+   ${line(zt,zr,blue,3.1,`marker-end="url(#cafm-blue)"`)}
+   ${line(zt,vthetaTip,yellow,3.1,`marker-end="url(#cafm-yellow)"`)}
+   ${line(vthetaTip,zhatCafm,red,1.9,`stroke-dasharray="2.5 3" marker-end="url(#cafm-red)"`)}
+   ${dot(zr,blue,5.2)}${dot(zhatCafm,yellow,5.2)}`;
+
+ // CAMF panel: v* follows the gray line and u_theta is the finite jump
+ // from z_t to a point on the same generator trajectory.
+ const zrCamf=lerp(zt,xpt,0.60*d);
+ const zhatCamf=bezierPt(c0,c1,c2,c3,0.46+0.27*d);
  const camf=`${defs('camf')}${panel}
-   ${line([20,184],[280,85],gray,2.4)}
-   ${camfCurve}
-   ${dot([20,184],'#e8ebef',5.2)}
-   ${dot([280,85],'#e8ebef',5.2)}
-   ${dot(camfStart,ink,5.2)}
-   ${line(camfStart,camfReal,blue,3.1,`marker-end="url(#camf-blue)"`)}
-   ${line(camfStart,camfPred,yellow,3.1,`marker-end="url(#camf-yellow)"`)}
-   ${dot(camfReal,blue,Math.max(2.2,5.2*d))}
-   ${dot(camfPred,yellow,Math.max(2.2,5.2*d))}`;
+   ${axis}${curve}
+   ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
+   ${dot(zt,ink,5.2)}
+   ${line(zt,zrCamf,blue,3.1,`marker-end="url(#camf-blue)"`)}
+   ${line(zt,zhatCamf,yellow,3.1,`marker-end="url(#camf-yellow)"`)}
+   ${dot(zrCamf,blue,5.2)}${dot(zhatCamf,yellow,5.2)}`;
  $('mot-afm').innerHTML=afm;$('mot-cafm').innerHTML=cafm;$('mot-camf').innerHTML=camf;
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',17,193],['zt','z_t',70,171],['x','x',279,80],['zhat','\\widehat z_r',cafmPred[0]-10,cafmPred[1]-16],['zr','z_r',cafmReal[0]-2,cafmReal[1]+23],['vtheta','v_\\theta',cafmStart[0]+48*d,cafmStart[1]-39*d],['vstar','v^*',cafmStart[0]+75*d,cafmStart[1]+1*d]],
-  camf:[['eps','\\epsilon',15,194],['zt','z_t',camfStart[0]-12,camfStart[1]-20],['x','x',280,82],['zr','z_r',camfReal[0]-7,camfReal[1]+25],['utheta','u_\\theta',camfStart[0]+48*d,camfStart[1]-49*d],['vstar','v^*',camfStart[0]+69*d,camfStart[1]+1*d]]
+  cafm:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhat','\\widehat z_r',zhatCafm[0]-10,zhatCafm[1]-19],['zr','z_r',zr[0]+1,zr[1]+22],['vtheta','v_\\theta',zt[0]+40,zt[1]-39],['vstar','v^*',zt[0]+68,zt[1]-3]],
+  camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+42*d,zt[1]-35*d],['vstar','v^*',zt[0]+75*d,zt[1]-3]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
    const layer=$('labels-'+panelName);
