@@ -1156,8 +1156,8 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\\hat{z}_r',tangentExtrapTip[0]+3,tangentExtrapTip[1]+11],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',vthetaTip[0]+2,vthetaTip[1]-12],['vstar','v^*',zrStar[0]-4,zrStar[1]+22]],
-  camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+42*d,zt[1]-35*d],['vstar','v^*',zrCamf[0]-4,zrCamf[1]+22]]
+  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\\hat{z}_r',tangentExtrapTip[0]+3,tangentExtrapTip[1]+11],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',vthetaTip[0]+2,vthetaTip[1]-12],['vstar','v^*',zt[0]+0.56*(zrStar[0]-zt[0]),zt[1]+0.56*(zrStar[1]-zt[1])+16]],
+  camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+42*d,zt[1]-35*d],['vstar','v^*',zt[0]+0.56*(zrCamf[0]-zt[0]),zt[1]+0.56*(zrCamf[1]-zt[1])+16]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
    const layer=$('labels-'+panelName);
@@ -1267,6 +1267,7 @@ $('exp-domain').addEventListener('change',expRender);expRender();
       font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
       letter-spacing: 0 !important;
       font-style: normal;
+      margin-inline: -2px !important;
     }
   `;
   document.head.append(style);
