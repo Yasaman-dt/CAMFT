@@ -576,7 +576,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #camf-explanation .mot-equation mjx-container{margin:0!important;font-size:130%!important}
 #camf-explanation .mot-panel-afm .mot-equation{left:57%;transform:none;text-align:left;top:5%}
 #camf-explanation .mot-panel-cafm .mot-equation{left:50%;transform:translateX(-50%)}
-#camf-explanation .mot-panel-camf .mot-equation{left:20%;transform:none;text-align:left}
+#camf-explanation .mot-panel-camf .mot-equation{left:18%;top:7%;transform:none;text-align:left}
 #camf-explanation .mot-regime-stack{position:absolute;right:7%;bottom:10%;display:flex;flex-direction:column;gap:8px;z-index:4;pointer-events:none}
 #camf-explanation .mot-regime-badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 11px;border-radius:0;background:#fff;font-size:17px;line-height:1;border:2px solid #21c233;min-width:72px}
 #camf-explanation .mot-regime-badge.mot-fail{border-color:#e44740;background:#fff}
@@ -898,16 +898,27 @@ function diagram(){
    ${line(cafmTangent,cafmPred,red,1.8,`stroke-dasharray="2.5 3" marker-end="url(#cafm-red)"`)}
    ${dot(cafmReal,blue,Math.max(2.2,5.2*d))}
    ${dot(cafmPred,yellow,Math.max(2.2,5.2*d))}`;
- const camf=`${common('camf')}${bezier(pred)}
-   ${line(start,real,blue,2.5+0.45*d,`marker-end="url(#camf-blue)"`)}
-   ${line(start,pred,yellow,2.5+0.45*d,`marker-end="url(#camf-yellow)"`)}
-   ${dot(real,blue,Math.max(2.2,5.2*d))}${dot(pred,yellow,Math.max(2.2,5.2*d))}`;
+ // CAMF panel: match the paper's finite-jump geometry and label placement.
+ const camfStart=[96,158];
+ const camfReal=[camfStart[0]+132*d,camfStart[1]-45*d];
+ const camfPred=[camfStart[0]+112*d,camfStart[1]-88*d];
+ const camfCurve=`<path d="M${camfStart[0]} ${camfStart[1]} C${camfStart[0]+38} ${camfStart[1]-18}, ${camfStart[0]+78} 28, 222 8" fill="none" stroke="${ode}" stroke-width="3" opacity=".22" stroke-linecap="round"/>`;
+ const camf=`${defs('camf')}${panel}
+   ${line([20,184],[280,85],gray,2.4)}
+   ${camfCurve}
+   ${dot([20,184],'#e8ebef',5.2)}
+   ${dot([280,85],'#e8ebef',5.2)}
+   ${dot(camfStart,ink,5.2)}
+   ${line(camfStart,camfReal,blue,3.1,`marker-end="url(#camf-blue)"`)}
+   ${line(camfStart,camfPred,yellow,3.1,`marker-end="url(#camf-yellow)"`)}
+   ${dot(camfReal,blue,Math.max(2.2,5.2*d))}
+   ${dot(camfPred,yellow,Math.max(2.2,5.2*d))}`;
  $('mot-afm').innerHTML=afm;$('mot-cafm').innerHTML=cafm;$('mot-camf').innerHTML=camf;
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['eps','\\epsilon',17,193],['zt','z_t',39,178],['x','x',279,80],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
   cafm:[['eps','\\epsilon',17,193],['zt','z_t',70,171],['x','x',279,80],['zhat','\\widehat z_r',cafmPred[0]-8,cafmPred[1]-15],['zr','z_r',cafmReal[0]+11,cafmReal[1]+18],['vtheta','v_\\theta',cafmStart[0]+62*d,cafmStart[1]-42*d],['vstar','v^*',cafmStart[0]+92*d,cafmStart[1]-5*d]],
-  camf:[['eps','\\epsilon',17,193],['zt','z_t',39,178],['x','x',279,80],['zhat','\\widehat z_r',pred[0]-8,pred[1]-15],['zr','z_r',real[0]+11,real[1]+18],['utheta','u_\\theta',start[0]+75*d,start[1]-58*d],['vstar','v^*',start[0]+92*d,start[1]-7*d]]
+  camf:[['eps','\\epsilon',15,194],['zt','z_t',camfStart[0]-12,camfStart[1]-20],['x','x',280,82],['zhat','\\widehat z_r',camfPred[0]-9,camfPred[1]-17],['zr','z_r',camfReal[0]+10,camfReal[1]+17],['utheta','u_\\theta',camfStart[0]+55*d,camfStart[1]-54*d],['vstar','v^*',camfStart[0]+78*d,camfStart[1]-8*d]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
    const layer=$('labels-'+panelName);
