@@ -683,6 +683,25 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 }
 </style>
 
+
+<style id="sampling-interval-layout-fix">
+#camf-explanation .camf-comparison{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px!important;margin:0 0 22px!important;padding:0!important}
+#camf-explanation .camf-comparison .field{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0!important;color:var(--ink)!important;font-size:15px!important;font-weight:650!important}
+#camf-explanation #delta{display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:3px 9px;border-radius:7px;background:#eef3f9;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:750}
+#camf-explanation #interval{display:block;width:100%;margin:3px 0 0!important;}
+#camf-explanation .camf-comparison .two{display:flex!important;justify-content:space-between;gap:16px!important;margin-top:-2px}
+#camf-explanation .camf-comparison .two .caption{font-size:12px!important;line-height:1.25;color:var(--muted);}
+#camf-explanation .camf-comparison .two .caption:last-child{text-align:right}
+@media(max-width:650px){#camf-explanation .camf-comparison{gap:7px!important;margin-bottom:18px!important}#camf-explanation .camf-comparison .field{font-size:14px!important}#camf-explanation .camf-comparison .two .caption{font-size:11px!important}}
+</style>
+
+
+<style id="cafm-label-color-fix">
+#camf-explanation #labels-cafm [data-math-label="zhat"]{color:#d95a62!important;font-weight:700}
+#camf-explanation #labels-cafm [data-math-label="vtheta"]{color:#b88c12!important;font-weight:650}
+#camf-explanation #labels-cafm [data-math-label="vstar"]{color:#397fb8!important;font-weight:650}
+</style>
+
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -965,17 +984,20 @@ function diagram(){
  const curve=curvePath(c0,c1,c2,c3,5.2,.96);
  const zr=lerp(zt,xpt,0.58*d);                  // v* endpoint remains on gray line
  const zhatCafm=bezierPt(c0,c1,c2,c3,0.52+0.28*d); // actual ODE endpoint on curve
- const tangentDir=[c1[0]-c0[0],c1[1]-c0[1]];
- const tangentScale=0.82;
- const vthetaTip=[zt[0]+tangentDir[0]*tangentScale,zt[1]+tangentDir[1]*tangentScale];
+ // The instantaneous velocity v_theta is the derivative of the generator curve at z_t.
+ // Draw its tangent as a clear yellow arrow; the red dashed extrapolation reaches zhat_r on the curve.
+ const tangentDir=[3*(c1[0]-c0[0]),3*(c1[1]-c0[1])];
+ const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
+ const tangentLength=58;
+ const vthetaTip=[zt[0]+tangentDir[0]/tangentNorm*tangentLength,zt[1]+tangentDir[1]/tangentNorm*tangentLength];
  const cafm=`${defs('cafm')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
    ${dot(zt,ink,5.2)}
    ${line(zt,zr,blue,3.1,`marker-end="url(#cafm-blue)"`)}
-   ${line(zt,vthetaTip,yellow,3.1,`marker-end="url(#cafm-yellow)"`)}
-   ${line(vthetaTip,zhatCafm,red,1.9,`stroke-dasharray="2.5 3" marker-end="url(#cafm-red)"`)}
-   ${dot(zr,blue,5.2)}${dot(zhatCafm,yellow,5.2)}`;
+   ${line(zt,vthetaTip,yellow,3.4,`marker-end="url(#cafm-yellow)"`)}
+   ${line(vthetaTip,zhatCafm,red,2.4,`stroke-dasharray="5 3" marker-end="url(#cafm-red)"`)}
+   ${dot(zr,blue,5.2)}${dot(zhatCafm,red,5.5)}`;
 
  // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
@@ -992,7 +1014,7 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhat','\\widehat z_r',zhatCafm[0]-10,zhatCafm[1]-19],['zr','z_r',zr[0]+1,zr[1]+22],['vtheta','v_\\theta',zt[0]+40,zt[1]-39],['vstar','v^*',zt[0]+68,zt[1]-3]],
+  cafm:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhat','\\widehat z_r',zhatCafm[0]+10,zhatCafm[1]-16],['zr','z_r',zr[0]+1,zr[1]+22],['vtheta','v_\\theta',zt[0]+29,zt[1]-30],['vstar','v^*',zt[0]+68,zt[1]-3]],
   camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+42*d,zt[1]-35*d],['vstar','v^*',zt[0]+75*d,zt[1]-3]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
