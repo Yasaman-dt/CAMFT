@@ -1376,7 +1376,9 @@ $('exp-domain').addEventListener('change',expRender);expRender();
 </script>
 
 <style id="uniform-experimental-method-colors">
-#exp-body tr td:first-child,
-#exp-body tr td:first-child .method-mono { color: var(--method-label-black, #14243e) !important; font-weight:700; }
+#exp-body tr[class] td:first-child,
+#exp-body tr[class] td:first-child * { color: #14243e !important; font-weight:700; }
+#comparison figure.comparison-strip figcaption .method-combination,
+#comparison figure.comparison-strip figcaption .method-combination * { color: #14243e !important; }
 </style>
 </body></html>
