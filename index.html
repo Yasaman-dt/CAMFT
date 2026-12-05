@@ -664,6 +664,25 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #camf-explanation .mot-panel-camf > h3{color:var(--method-label-blue)!important;}
 </style>
 
+
+<style id="remove-camf-divider-lines">
+/* Keep the interactive slider and theory section, but remove the two divider rules. */
+#camf-explanation {
+  border-top: 0 !important;
+  padding-top: 8px !important;
+  margin-top: 18px !important;
+}
+#camf-explanation .camf-theory {
+  border-top: 0 !important;
+  padding-top: 8px !important;
+  margin-top: 18px !important;
+}
+@media (max-width: 650px) {
+  #camf-explanation { padding-top: 6px !important; margin-top: 14px !important; }
+  #camf-explanation .camf-theory { padding-top: 6px !important; margin-top: 14px !important; }
+}
+</style>
+
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -799,7 +818,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 </section>
 <section id="results">
 <h2>Results</h2><div id="comparison"><h3>Comparing Adversarial Refinement Methods</h3>
-<p class="lead refinement-description">Comparing CAMF, AFM, and CAFM with and without MeanFlow-Transfer at 4 and 250 NFEs on the CUB dataset.</p>
+
 <div class="panel comparison-panel"><div aria-label="MeanFlow-Transfer comparison" class="comparison-toggle" role="group"><button aria-pressed="true" data-comparison-view="with" type="button">With MF-T</button><button aria-pressed="false" data-comparison-view="without" type="button">Without MF-T</button></div>
 <div class="comparison-block" data-initialization="with">
 <div class="comparison-matrix">
@@ -943,11 +962,11 @@ function diagram(){
  const axis=line(eps,xpt,gray,2.4);
  // Generator trajectory starts at z_t and bends upward, as in the paper.
  const c0=zt, c1=[112,154], c2=[174,66], c3=[224,8];
- const curve=curvePath(c0,c1,c2,c3,4.4,.68);
+ const curve=curvePath(c0,c1,c2,c3,5.2,.96);
  const zr=lerp(zt,xpt,0.58*d);                  // v* endpoint remains on gray line
  const zhatCafm=bezierPt(c0,c1,c2,c3,0.52+0.28*d); // actual ODE endpoint on curve
  const tangentDir=[c1[0]-c0[0],c1[1]-c0[1]];
- const tangentScale=0.68;
+ const tangentScale=0.82;
  const vthetaTip=[zt[0]+tangentDir[0]*tangentScale,zt[1]+tangentDir[1]*tangentScale];
  const cafm=`${defs('cafm')}${panel}
    ${axis}${curve}
