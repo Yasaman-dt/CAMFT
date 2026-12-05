@@ -697,9 +697,12 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 
 
 <style id="cafm-label-color-fix">
-#camf-explanation #labels-cafm [data-math-label="zhat"]{color:#d95a62!important;font-weight:700}
-#camf-explanation #labels-cafm [data-math-label="vtheta"]{color:#b88c12!important;font-weight:650}
-#camf-explanation #labels-cafm [data-math-label="vstar"]{color:#397fb8!important;font-weight:650}
+/* Keep v_theta and v* labels in the same dark ink as the other math labels. */
+#camf-explanation #labels-cafm [data-math-label="vtheta"],
+#camf-explanation #labels-cafm [data-math-label="vstar"]{
+  color:#14243e!important;
+  font-weight:500!important;
+}
 </style>
 
 
@@ -1080,28 +1083,28 @@ function diagram(){
  const xpt=[278,88], eps=[18,182];
  const axis=line(eps,xpt,gray,2.4);
  // Concave-up generator ODE trajectory.
- const c0=zt, c1=[124,146], c2=[182,62], c3=[235,8];
+ // Make the initial ODE derivative exactly parallel to v*: the angle
+ // between the CAFM tangent and the target velocity is therefore 0 degrees.
+ const vstarDir=[xpt[0]-zt[0],xpt[1]-zt[1]];
+ const vstarNorm=Math.hypot(vstarDir[0],vstarDir[1])||1;
+ const tangentUnit=[vstarDir[0]/vstarNorm,vstarDir[1]/vstarNorm];
+ const c0=zt, c1=[zt[0]+48*tangentUnit[0],zt[1]+48*tangentUnit[1]], c2=[182,62], c3=[235,8];
  const curve=curvePath(c0,c1,c2,c3,5.2,.96);
  const vstarFraction=0.58*d;
  const zrStar=lerp(zt,xpt,vstarFraction);
  // Actual generator endpoint lies on the curved ODE trajectory.
  const sR=0.52+0.28*d;
  const zr=bezierPt(c0,c1,c2,c3,sR);
- // Initial ODE tangent: B'(0) = 3(c1-c0), evaluated at z_t.
- const tangentDir=[c1[0]-c0[0],c1[1]-c0[1]];
- const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
- const tangentUnit=[tangentDir[0]/tangentNorm,tangentDir[1]/tangentNorm];
- // Show v_theta as a short vector at z_t, followed by its finite extrapolation.
+ // B'(0)=3(c1-c0): initial tangent at z_t, aligned with v*.
  const tangentJumpLength=94*d;
  const vthetaLength=Math.min(27,tangentJumpLength*0.36);
  const vthetaTip=[zt[0]+tangentUnit[0]*vthetaLength,zt[1]+tangentUnit[1]*vthetaLength];
  const tangentExtrapTip=[zt[0]+tangentUnit[0]*tangentJumpLength,zt[1]+tangentUnit[1]*tangentJumpLength];
- const redStart=[zt[0]+tangentUnit[0]*vthetaLength,zt[1]+tangentUnit[1]*vthetaLength];
  const cafm=`${defs('cafm')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
    ${line(zt,zrStar,blue,3.1,`marker-end="url(#cafm-blue)"`)}
-   ${line(redStart,tangentExtrapTip,red,2.5,`stroke-dasharray="5 4" marker-end="url(#cafm-red)"`)}
+   ${line(zt,tangentExtrapTip,red,2.5,`stroke-dasharray="5 4" marker-end="url(#cafm-red)"`)}
    ${line(zt,vthetaTip,yellow,3.5,`marker-end="url(#cafm-yellow)"`)}
    ${dot(zt,ink,5.2)}${dot(zrStar,blue,5.2)}${dot(zr,red,5.2)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
