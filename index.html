@@ -887,7 +887,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 <article class="mot-panel mot-panel-camf"><h3 style="color:var(--method-mft-camf)">CAMF (ours)</h3><div class="mot-visual"><div class="mot-equation">\(\widehat z_r=z_t-(t-r)u_\theta\)</div><svg aria-label="CAMF mean velocity reaches finite generator ODE endpoint" id="mot-camf" role="img" viewbox="0 0 300 200"></svg><div aria-hidden="true" class="mot-math-layer" id="labels-camf"></div><div aria-hidden="true" class="mot-regime-stack"><span class="mot-regime-badge mot-win">\(r &lt; t\)</span><span class="mot-regime-badge mot-win">\(r \to t\)</span></div></div><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the finite jump induced by the average velocity \(u_\theta\), comparing it with the real endpoint reached along \(v^*\).</p></article></div>
 <div class="mot-legend"><span><i class="mot-key-real"></i>Real conditional path</span><span><i class="mot-key-ode"></i>Generator ODE path</span><span><i class="mot-key-model"></i>Generator model</span><span><i class="mot-key-target"></i>Target velocity</span><span><i class="mot-key-fail"></i>Failure regime</span><span><i class="mot-key-win"></i>Win regime</span></div>
 </div>
-<div class="camf-theory"><h3 style="margin-top:0">Theoretical and practical properties of CAMF</h3><div class="theory-grid"><article><h3>Finite-Interval Potential Scores</h3><p>For \\(\\Delta=t-r>0\\), CAMF compares normalized potential increments between the shared upper-time state and the real or predicted lower-time endpoint:</p><div class="mot-formula">\(\mathcal{A}^{\mathrm{real}}=\frac{D_\psi(z_t,t)-D_\psi(z_r,r)}{\Delta}\)</div><div class="mot-formula">\(\mathcal{A}^{\mathrm{fake}}=\frac{D_\psi(z_t,t)-D_\psi(\widehat z_r,r)}{\Delta}\)</div><p>The centering penalty regularizes the potential at all three evaluated states, helping keep the scores well-conditioned despite the \(1/\Delta\) normalization.</p></article><article><h3>Consistency with CAFM</h3><p><strong>Proposition 1.</strong> Fix \((z_t,t)\), assume \(D_\psi\) is differentiable, and let the endpoints satisfy \(z_r=z_t-\Delta v^*\) and \(\widehat z_r=z_t-\Delta u_\theta(z_t,r,t,c,w)\). As \(r\to t\):</p><div class="mot-formula">\(\mathcal{A}^{\mathrm{real}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v^*,1)\)</div><div class="mot-formula">\(\mathcal{A}^{\mathrm{fake}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v_\theta,1)\)</div><p>Here, \(v_\theta=u_\theta(z_t,t,t,c,w)\). Thus, both the real and fake CAMF scores recover their corresponding instantaneous CAFM scores.</p></article><article><h3>No JVP in CAMF Training</h3><p>The finite-interval adversarial objective uses potential differences rather than explicitly computing Jacobian-vector products. JVPs appear only in the theoretical continuous-limit characterization, not as a training computation.</p></article>
+<div class="camf-theory"><h3 style="margin-top:0">Theoretical and practical properties of CAMF</h3><div class="theory-grid"><article><h3>Finite-Interval Potential Scores</h3><p>For \(\Delta=t-r>0\), CAMF compares normalized potential increments between the shared upper-time state and the real or predicted lower-time endpoint:</p><div class="mot-formula">\(\mathcal{A}^{\mathrm{real}}=\frac{D_\psi(z_t,t)-D_\psi(z_r,r)}{\Delta}\)</div><div class="mot-formula">\(\mathcal{A}^{\mathrm{fake}}=\frac{D_\psi(z_t,t)-D_\psi(\widehat z_r,r)}{\Delta}\)</div><p>The centering penalty regularizes the potential at all three evaluated states, helping keep the scores well-conditioned despite the \(1/\Delta\) normalization.</p></article><article><h3>Consistency with CAFM</h3><p><strong>Proposition 1.</strong> Fix \((z_t,t)\), assume \(D_\psi\) is differentiable, and let the endpoints satisfy \(z_r=z_t-\Delta v^*\) and \(\widehat z_r=z_t-\Delta u_\theta(z_t,r,t,c,w)\). As \(r\to t\):</p><div class="mot-formula">\(\mathcal{A}^{\mathrm{real}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v^*,1)\)</div><div class="mot-formula">\(\mathcal{A}^{\mathrm{fake}}\to\operatorname{JVP}_{z_t,t}(D_\psi;v_\theta,1)\)</div><p>Here, \(v_\theta=u_\theta(z_t,t,t,c,w)\). Thus, both the real and fake CAMF scores recover their corresponding instantaneous CAFM scores.</p></article><article><h3>No JVP in CAMF Training</h3><p>The finite-interval adversarial objective uses potential differences rather than explicitly computing Jacobian-vector products. JVPs appear only in the theoretical continuous-limit characterization, not as a training computation.</p></article>
 <article><h3>No Gradient Penalty</h3><p>CAMF post-training does not require the discriminator gradient penalties used by raw-endpoint adversarial flow models.</p></article></div></div>
 </div>
 </section>
@@ -1045,22 +1045,27 @@ function diagram(){
  const vstarFraction=0.58*d;
  const zr=[zt[0]+(xpt[0]-zt[0])*vstarFraction,
            zt[1]+(xpt[1]-zt[1])*vstarFraction]; // v* endpoint is parameterized on the gray line at every interval
- // v_theta is the exact initial derivative B'(0)=3(c1-c0) at z_t.
- // The red dashed segment is a collinear continuation of that same tangent.
- // Exact derivative of the cubic generator path at its start: B'(0)=3(c1-c0).
- const tangentDir=[3*(c1[0]-c0[0]),3*(c1[1]-c0[1])];
+ // Evaluate the generator ODE curve at the finite-interval point z_r.
+ // v_theta is the derivative B'(s_r) at that point, not the initial tangent at z_t.
+ const sR=0.52+0.28*d;
+ const zhatCafm=bezierPt(c0,c1,c2,c3,sR);
+ const oneMinus=1-sR;
+ const tangentDir=[
+   3*oneMinus*oneMinus*(c1[0]-c0[0])+6*oneMinus*sR*(c2[0]-c1[0])+3*sR*sR*(c3[0]-c2[0]),
+   3*oneMinus*oneMinus*(c1[1]-c0[1])+6*oneMinus*sR*(c2[1]-c1[1])+3*sR*sR*(c3[1]-c2[1])
+ ];
  const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
  const tangentUnit=[tangentDir[0]/tangentNorm,tangentDir[1]/tangentNorm];
- const tangentLength=50;
- const redExtrapolationLength=52*d;
- const vthetaTip=[zt[0]+tangentUnit[0]*tangentLength,zt[1]+tangentUnit[1]*tangentLength];
- const zhatCafm=[zt[0]+tangentUnit[0]*(tangentLength+redExtrapolationLength),zt[1]+tangentUnit[1]*(tangentLength+redExtrapolationLength)];
+ const tangentLength=43;
+ const redBackLength=50*d;
+ const vthetaTip=[zhatCafm[0]+tangentUnit[0]*tangentLength,zhatCafm[1]+tangentUnit[1]*tangentLength];
+ const redBack=[zhatCafm[0]-tangentUnit[0]*redBackLength,zhatCafm[1]-tangentUnit[1]*redBackLength];
  const cafm=`${defs('cafm')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
    ${line(zt,zr,blue,3.1,`marker-end="url(#cafm-blue)"`)}
-   ${line(zt,vthetaTip,yellow,3.4,`marker-end="url(#cafm-yellow)"`)}
-   ${line(vthetaTip,zhatCafm,red,2.4,`stroke-dasharray="4 3" marker-end="url(#cafm-red)"`)}
+   ${line(zhatCafm,vthetaTip,yellow,3.4,`marker-end="url(#cafm-yellow)"`)}
+   ${line(redBack,zhatCafm,red,2.4,`stroke-dasharray="4 3" marker-end="url(#cafm-red)"`)}
    ${dot(zt,ink,5.2)}${dot(zr,blue,5.2)}${dot(zhatCafm,red,5.2)}`;
 
  // CAMF panel: v* follows the gray line and u_theta is the finite jump
@@ -1080,7 +1085,7 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhat','\\widehat z_r',zhatCafm[0]+10,zhatCafm[1]-16],['zr','z_r',zr[0]+1,zr[1]+22],['vtheta','v_\\theta',zt[0]+42,zt[1]-45],['vstar','v^*',zt[0]+68,zt[1]+5]],
+  cafm:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhat','\\widehat z_r',zhatCafm[0]-12,zhatCafm[1]+18],['zr','z_r',zr[0]+1,zr[1]+22],['vtheta','v_\\theta',zhatCafm[0]+30,zhatCafm[1]-24],['vstar','v^*',zt[0]+68,zt[1]+5]],
   camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+42*d,zt[1]-35*d],['vstar','v^*',zt[0]+75*d,zt[1]-3]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
