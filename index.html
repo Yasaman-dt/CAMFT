@@ -1232,4 +1232,70 @@ $('exp-domain').addEventListener('change',expRender);expRender();
 
 
 
+
+<script id="global-mft-camf-monospace">
+(() => {
+  const terms = /\b(MF-T|CAMF)\b/g;
+  const excluded = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "CODE", "PRE"]);
+  function formatTerms(root) {
+    if (!root) return;
+    const doc = root.ownerDocument || document;
+    const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || excluded.has(parent.tagName) ||
+            parent.closest(".method-mono, mjx-container, math, svg")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return terms.test(node.nodeValue)
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const value = node.nodeValue;
+      const fragment = doc.createDocumentFragment();
+      let last = 0;
+      value.replace(terms, (match, term, offset) => {
+        if (offset > last) fragment.append(doc.createTextNode(value.slice(last, offset)));
+        const span = doc.createElement("span");
+        span.className = "method-mono";
+        span.textContent = term;
+        fragment.append(span);
+        last = offset + match.length;
+        return match;
+      });
+      if (last < value.length) fragment.append(doc.createTextNode(value.slice(last)));
+      node.replaceWith(fragment);
+    });
+  }
+  const style = document.createElement("style");
+  style.textContent = `
+    .method-mono {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
+      letter-spacing: 0 !important;
+      font-style: normal;
+    }
+  `;
+  document.head.append(style);
+  const run = () => {
+    formatTerms(document.body);
+    const observer = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) formatTerms(node.parentNode);
+        else if (node.nodeType === Node.ELEMENT_NODE) formatTerms(node);
+      }));
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run, { once: true });
+  } else {
+    run();
+  }
+})();
+</script>
+
 </body></html>
