@@ -1145,10 +1145,11 @@ function diagram(){
  // so it reads clearly as a curved trajectory rather than a near-line.
  const vstarDir=[xpt[0]-zt[0],xpt[1]-zt[1]];
  const vstarNorm=Math.hypot(vstarDir[0],vstarDir[1])||1;
- const tangentDir=[1,-0.19];
+ // Shared concave-up ODE: its initial tangent is steeper than the gray conditional path.
+ const c0=zt, c1=[133.333333,129.1266667], c2=[195,87], c3=[236,24];
+ const tangentDir=sub(c1,c0);
  const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
- const tangentUnit=[tangentDir[0]/tangentNorm,tangentDir[1]/tangentNorm];
- const c0=zt, c1=[133.333333,149.1466667], c2=[184.666667,112.18], c3=[236,48];
+ const tangentUnit=mul(tangentDir,1/tangentNorm);
  const curve=curvePath(c0,c1,c2,c3,3.2,.96);
  const vstarFraction=0.58*d;
  const zrStar=lerp(zt,xpt,vstarFraction);
@@ -1159,9 +1160,9 @@ function diagram(){
  // velocity at z_t and extrapolates it over a finite interval, which misses
  // the curved generator ODE endpoint.
  const cafmCurve=curve;
- const tangentExtrapTip=[zt[0]+94*d*tangentUnit[0],
-                         zt[1]+94*d*tangentUnit[1]];
- const vthetaTip=lerp(zt,tangentExtrapTip,0.43);
+ const tangentExtrapTip=[zt[0]+140*d*tangentUnit[0],
+                         zt[1]+140*d*tangentUnit[1]];
+ const vthetaTip=lerp(zt,tangentExtrapTip,0.38);
  const cafm=`${defs('cafm')}${panel}
    ${axis}${cafmCurve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
@@ -1194,7 +1195,7 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\hat{z}_r',tangentExtrapTip[0]-8,tangentExtrapTip[1]-20],['zrstar','z_r^*',zrStar[0]-2,zrStar[1]+24],['vtheta','v_\\theta',vthetaTip[0]-2,vthetaTip[1]-16],['vstar','v^*',zt[0]+0.44*(zrStar[0]-zt[0]),zt[1]+0.44*(zrStar[1]-zt[1])+16]],
+  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\hat{z}_r',tangentExtrapTip[0]+5,tangentExtrapTip[1]-13],['zrstar','z_r^*',zrStar[0]-2,zrStar[1]+24],['vtheta','v_\\theta',vthetaTip[0]-6,vthetaTip[1]-15],['vstar','v^*',zt[0]+0.44*(zrStar[0]-zt[0]),zt[1]+0.44*(zrStar[1]-zt[1])+16]],
   camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+0.44*(zhatCamf[0]-zt[0])-8,zt[1]+0.44*(zhatCamf[1]-zt[1])-16],['vstar','v^*',zt[0]+0.44*(zrCamf[0]-zt[0]),zt[1]+0.44*(zrCamf[1]-zt[1])+15]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
