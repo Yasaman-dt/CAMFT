@@ -987,18 +987,22 @@ function diagram(){
      s*s*s*p0[1]+3*s*s*t*p1[1]+3*s*t*t*p2[1]+t*t*t*p3[1]
    ];
  };
- const curvePath=(p0,p1,p2,p3,strokeWidth=4.4,opacity=.68)=>`<path d="M${p0[0]} ${p0[1]} C${p1[0]} ${p1[1]}, ${p2[0]} ${p2[1]}, ${p3[0]} ${p3[1]}" fill="none" stroke="#e6a04b" stroke-width="${strokeWidth}" opacity="${opacity}" stroke-linecap="round"/>`; 
+ const curvePath=(p0,p1,p2,p3,strokeWidth=4.4,opacity=.68)=>`<path d="M${p0[0]} ${p0[1]} C${p1[0]} ${p1[1]}, ${p2[0]} ${p2[1]}, ${p3[0]} ${p3[1]}" fill="none" stroke="#e6a04b" stroke-width="${strokeWidth}" opacity="${opacity}" stroke-linecap="round" stroke-dasharray="8 7"/>`; 
  const cloudOffsets=[[-14,-6],[-4,-13],[8,-10],[15,0],[7,12],[-7,10],[-17,5],[0,1],[12,-17],[-11,-17],[20,9]];
  const cloud=(center,color,scale,r)=>cloudOffsets.map(([x,y])=>dot([center[0]+x*scale,center[1]+y*scale],color,r)).join('');
 
  // AFM panel.
- const start=[48,158], pred=[48+112*d,158-108*d], real=[205,106];
+ // The slider changes only the locations of the two endpoint distributions.
+ // Keep every sample point, cluster spread, and outline radius fixed in size.
+ const start=[48,158];
+ const pred=lerp(start,[160,50],d);
+ const real=lerp(start,[205,106],d);
  const afm=`${defs('afm')}${panel}
-   <circle cx="${start[0]+10*d}" cy="${start[1]-5*d}" r="${Math.max(1.5,25*d)}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
-   ${cloud([start[0]+10*d,start[1]-5*d],blue,.62*d,Math.max(1.25,3.8*d))}
-   ${cloud([start[0]+10*d,start[1]-5*d],yellow,.52*d,Math.max(1.25,3.5*d))}
-   ${line([start[0]+18*d,start[1]-12*d],[pred[0]-4*d,pred[1]+5*d],yellow,2.5+0.45*d,`marker-end="url(#afm-yellow)"`)}
-   ${cloud([pred[0]+3*d,pred[1]+4*d],yellow,.78*d,Math.max(1.25,4*d))}
+   <circle cx="${start[0]+10*d}" cy="${start[1]-5*d}" r="25" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
+   ${cloud(lerp(start,real,.18),blue,.62,3.8)}
+   ${cloud(lerp(start,pred,.18),yellow,.52,3.5)}
+   ${line([start[0]+5,start[1]-2], [pred[0]-4,pred[1]+5], yellow,3.0,`marker-end="url(#afm-yellow)"`)}
+   ${cloud(pred,yellow,.78,4.0)}
    ${cloud(real,blue,.78,4.0)}`;
 
  // CAFM panel: v* follows the gray reference line; v_theta is tangent to
@@ -1008,9 +1012,11 @@ function diagram(){
  const xpt=[278,88], eps=[18,182];
  const axis=line(eps,xpt,gray,2.4);
  // Generator trajectory starts at z_t and bends upward, as in the paper.
- const c0=zt, c1=[92,151], c2=[150,30], c3=[224,8];
+ const c0=zt, c1=[132,115], c2=[178,28], c3=[224,8];
  const curve=curvePath(c0,c1,c2,c3,5.2,.96);
- const zr=lerp(zt,xpt,0.58*d);                  // v* starts at z_t and ends on the gray reference line
+ const vstarFraction=0.58*d;
+ const zr=[zt[0]+(xpt[0]-zt[0])*vstarFraction,
+           zt[1]+(xpt[1]-zt[1])*vstarFraction]; // v* endpoint is parameterized on the gray line at every interval
  const zhatCafm=bezierPt(c0,c1,c2,c3,0.52+0.28*d); // actual ODE endpoint lies on the curved trajectory
  // v_theta is the instantaneous derivative at z_t: its arrow must be tangent
  // to the orange curve at its starting point. The red dashed arrow shows
@@ -1029,7 +1035,9 @@ function diagram(){
 
  // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
- const zrCamf=lerp(zt,xpt,0.60*d);
+ const vstarCamfFraction=0.60*d;
+ const zrCamf=[zt[0]+(xpt[0]-zt[0])*vstarCamfFraction,
+               zt[1]+(xpt[1]-zt[1])*vstarCamfFraction];
  const zhatCamf=bezierPt(c0,c1,c2,c3,0.46+0.27*d);
  const camf=`${defs('camf')}${panel}
    ${axis}${curve}
