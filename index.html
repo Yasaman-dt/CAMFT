@@ -1097,13 +1097,14 @@ function diagram(){
  // Concave-up generator ODE trajectory.
  // The generator ODE has a steeper initial tangent than the straight
  // reference path. v_theta follows this tangent at z_t; v* remains on
- // the gray reference line. The curve then bends farther upward.
+ // the gray reference line. The curve is intentionally more pronounced
+ // so it reads clearly as a curved trajectory rather than a near-line.
  const vstarDir=[xpt[0]-zt[0],xpt[1]-zt[1]];
  const vstarNorm=Math.hypot(vstarDir[0],vstarDir[1])||1;
  const tangentDir=[0.84,-0.54];
  const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
  const tangentUnit=[tangentDir[0]/tangentNorm,tangentDir[1]/tangentNorm];
- const c0=zt, c1=[zt[0]+52*tangentUnit[0],zt[1]+52*tangentUnit[1]], c2=[182,62], c3=[235,8];
+ const c0=zt, c1=[zt[0]+52*tangentUnit[0],zt[1]+52*tangentUnit[1]], c2=[150,44], c3=[235,8];
  const curve=curvePath(c0,c1,c2,c3,5.2,.96);
  const vstarFraction=0.58*d;
  const zrStar=lerp(zt,xpt,vstarFraction);
@@ -1143,8 +1144,8 @@ function diagram(){
  afmEquation.style.left=(pred[0]/300*100)+'%';
  afmEquation.style.top=(pred[1]/200*100)+'%';
  const camfEquation=document.querySelector('.mot-panel-camf .mot-equation');
- camfEquation.style.left=(zhatCamf[0]/300*100)+'%';
- camfEquation.style.top=(zhatCamf[1]/200*100)+'%';
+ camfEquation.style.left=((zhatCamf[0]+4)/300*100)+'%';
+ camfEquation.style.top=((zhatCamf[1]-3)/200*100)+'%';
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
@@ -1212,22 +1213,6 @@ $('exp-domain').addEventListener('change',expRender);expRender();
 @media(max-width:900px){.showcase .lead{font-size:clamp(16px,2.2vw,19px)!important;white-space:normal!important;overflow:visible;text-wrap:balance;padding:0 2px;}}
 </style>
 
-<style id="camf-equation-near-yellow-endpoint">
-/* Position the CAMF endpoint equation beside the yellow predicted endpoint,
-   rather than in the upper-left corner of its panel. */
-#camf-explanation .mot-panel-camf .mot-equation {
-  left: 65% !important;
-  top: 3% !important;
-  transform: translateX(-50%) !important;
-  text-align: center !important;
-}
-@media (max-width: 700px) {
-  #camf-explanation .mot-panel-camf .mot-equation {
-    left: 65% !important;
-    top: 3% !important;
-    transform: translateX(-50%) !important;
-  }
-}
-</style>
+
 
 </body></html>
