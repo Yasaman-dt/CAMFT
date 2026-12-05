@@ -198,12 +198,12 @@ pre { font-size: 14px; line-height: 1.6; }
 .comparison-strip img { display:block; width:100%; height:auto; border-radius:4px; }
 .comparison-group + .comparison-group { border-top:1px solid var(--line); padding-top:28px; }
 #comparison .comparison-panel{padding:28px;}
-#comparison .comparison-toggle{display:flex;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:0 auto 26px;padding:6px;background:#f1f5f9;border:1px solid var(--line);border-radius:12px;}
-#comparison .comparison-toggle button{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:18px;padding:12px 24px;border-radius:8px;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease;}
+#comparison .comparison-toggle{display:flex;justify-content:center;gap:6px;width:max-content;min-width:420px;max-width:100%;box-sizing:border-box;margin:0 auto 26px;padding:6px;background:#f1f5f9;border:1px solid var(--line);border-radius:12px;}
+#comparison .comparison-toggle button{appearance:none;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;white-space:nowrap!important;overflow:visible;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:18px;padding:12px 18px;border-radius:8px;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease;}
 #comparison .comparison-toggle button[aria-pressed="true"]{background:var(--blue);color:white;box-shadow:0 2px 6px rgba(25,55,90,.16);}
 #comparison .comparison-toggle button:focus-visible{outline:3px solid #58a9d6;outline-offset:3px;}
 #comparison .comparison-block[hidden]{display:none !important;}
-@media(max-width:650px){#comparison .comparison-toggle{width:100%;}#comparison .comparison-toggle button{flex:1;padding:11px 8px;font-size:15px;}}
+@media(max-width:650px){#comparison .comparison-toggle{width:100%;min-width:0;}#comparison .comparison-toggle button{flex:1;min-width:0;white-space:nowrap!important;padding:11px 8px;font-size:15px;}}
 #comparison .comparison-hidden-controls{display:none !important;}
 #comparison .comparison-block + .comparison-block{margin-top:0;padding-top:0;border-top:0;}
 #comparison .comparison-main-heading{max-width:var(--gallery-width);margin:0 auto 22px;padding:14px 18px;border-radius:12px;background:#eaf3fc;color:var(--blue);text-align:center;font-size:32px;line-height:1.2;}
@@ -827,6 +827,26 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #overview .showcase-contributions .overview-contributions {align-items: stretch;}
 @media(max-width:700px){#overview .showcase-contributions .overview-stage{padding:16px;}}
 </style>
+
+<style id="tight-method-plus-spacing">
+/* Pull MF-T and CAMF slightly closer to the plus sign in comparison captions. */
+#comparison .comparison-strip figcaption .method-mono {
+  margin-inline: -5px !important;
+}
+</style>
+\n
+<style id="compact-method-combination-spacing">
+#comparison .comparison-strip figcaption .method-combination {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+#comparison .comparison-strip figcaption .method-combination .method-mono {
+  margin-inline: 0 !important;
+}
+</style>
+
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -968,15 +988,15 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 <div class="comparison-matrix">
 <div class="comparison-column">
 <div class="comparison-column-title">4 NFE</div>
-<figure class="comparison-strip comparison-ours"><figcaption>MF-T + CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>2.88</b></span><span>FDD ↓ <b>84.24</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, with MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcamf_nfe4.jpg"/></a></figure>
-<figure class="comparison-strip method-afm"><figcaption>MF-T + AFM<span class="comparison-scores"><span>FID ↓ <b>3.01</b></span><span>FDD ↓ <b>75.72</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, with MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftafm_nfe4.jpg"/></a></figure>
-<figure class="comparison-strip method-cafm"><figcaption>MF-T + CAFM<span class="comparison-scores"><span>FID ↓ <b>79.00</b></span><span>FDD ↓ <b>891.57</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, with MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcafm_nfe4.jpg"/></a></figure>
+<figure class="comparison-strip comparison-ours"><figcaption><span class="method-combination">MF-T+CAMF (Ours)</span><span class="comparison-scores"><span>FID ↓ <b>2.88</b></span><span>FDD ↓ <b>84.24</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, with MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcamf_nfe4.jpg"/></a></figure>
+<figure class="comparison-strip method-afm"><figcaption><span class="method-combination">MF-T+AFM</span><span class="comparison-scores"><span>FID ↓ <b>3.01</b></span><span>FDD ↓ <b>75.72</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, with MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftafm_nfe4.jpg"/></a></figure>
+<figure class="comparison-strip method-cafm"><figcaption><span class="method-combination">MF-T+CAFM</span><span class="comparison-scores"><span>FID ↓ <b>79.00</b></span><span>FDD ↓ <b>891.57</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe4.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, with MF-T, 4 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcafm_nfe4.jpg"/></a></figure>
 </div>
 <div class="comparison-column">
 <div class="comparison-column-title">250 NFE</div>
-<figure class="comparison-strip comparison-ours"><figcaption>MF-T + CAMF (Ours)<span class="comparison-scores"><span>FID ↓ <b>2.80</b></span><span>FDD ↓ <b>87.77</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, with MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcamf_nfe250.jpg"/></a></figure>
-<figure class="comparison-strip method-afm"><figcaption>MF-T + AFM<span class="comparison-scores"><span>FID ↓ <b>3.09</b></span><span>FDD ↓ <b>76.29</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, with MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftafm_nfe250.jpg"/></a></figure>
-<figure class="comparison-strip method-cafm"><figcaption>MF-T + CAFM<span class="comparison-scores"><span>FID ↓ <b>8.01</b></span><span>FDD ↓ <b>237.93</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, with MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcafm_nfe250.jpg"/></a></figure>
+<figure class="comparison-strip comparison-ours"><figcaption><span class="method-combination">MF-T+CAMF (Ours)</span><span class="comparison-scores"><span>FID ↓ <b>2.80</b></span><span>FDD ↓ <b>87.77</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcamf_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAMF, with MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcamf_nfe250.jpg"/></a></figure>
+<figure class="comparison-strip method-afm"><figcaption><span class="method-combination">MF-T+AFM</span><span class="comparison-scores"><span>FID ↓ <b>3.09</b></span><span>FDD ↓ <b>76.29</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="AFM, with MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftafm_nfe250.jpg"/></a></figure>
+<figure class="comparison-strip method-cafm"><figcaption><span class="method-combination">MF-T+CAFM</span><span class="comparison-scores"><span>FID ↓ <b>8.01</b></span><span>FDD ↓ <b>237.93</b></span></span></figcaption><a href="assets/cub_birds/Comparison/mftcafm_nfe250.jpg" rel="noopener noreferrer" target="_blank"><img alt="CAFM, with MF-T, 250 NFE, unconditional CUB samples" decoding="async" loading="lazy" src="assets/cub_birds/Comparison/mftcafm_nfe250.jpg"/></a></figure>
 </div>
 </div>
 </div>
@@ -1128,10 +1148,12 @@ function diagram(){
  const zr=bezierPt(c0,c1,c2,c3,sR);
  // B'(0)=3(c1-c0): initial tangent at z_t, aligned with v*.
  // CAFM: match the paper, with the red extrapolation above the gray path.
- const cafmSlope=0.64;
- const cafmC1=[zt[0]+48,zt[1]-48*cafmSlope];
- const cafmCurve=curvePath(zt,cafmC1,[202,65],[236,8],3.2,.96);
- const tangentExtrapTip=[zt[0]+112*d,zt[1]-112*cafmSlope*d];
+ // Use the exact same generator ODE trajectory in both CAFM and CAMF.
+ // This keeps the orange curves geometrically identical across the panels.
+ const cafmCurve=curve;
+ // Extend the tangent using the derivative of the shared CAMF curve at z_t.
+ const tangentExtrapTip=[zt[0]+112*d*tangentUnit[0],
+                         zt[1]+112*d*tangentUnit[1]];
  const vthetaTip=lerp(zt,tangentExtrapTip,0.38);
  const cafm=`${defs('cafm')}${panel}
    ${axis}${cafmCurve}
