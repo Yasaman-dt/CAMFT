@@ -1079,8 +1079,8 @@ function diagram(){
  const start=[48,158];
  const pred=lerp(start,[160,50],d);
  const real=lerp(start,[205,106],d);
- const afmCircleCenter=lerp(real,pred,.5);
- const afmCircleRadius=25*(1-.28*d);
+ const afmCircleCenter=start;
+ const afmCircleRadius=25;
  const afm=`${defs('afm')}${panel}
    <circle cx="${afmCircleCenter[0]}" cy="${afmCircleCenter[1]}" r="${afmCircleRadius}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
    ${cloud(lerp(start,real,.18),blue,.62,3.8)}
@@ -1115,7 +1115,7 @@ function diagram(){
  const zr=bezierPt(c0,c1,c2,c3,sR);
  // B'(0)=3(c1-c0): initial tangent at z_t, aligned with v*.
  const tangentJumpLength=112*d;
- const vthetaLength=Math.min(34,tangentJumpLength*0.34);
+ const vthetaLength=tangentJumpLength*0.34;
  const vthetaTip=[zt[0]+tangentUnit[0]*vthetaLength,zt[1]+tangentUnit[1]*vthetaLength];
  // Continue the same tangent beyond the yellow v_theta arrow. Drawing the
  // red dashed continuation first lets the yellow arrow sit visibly on top.
@@ -1155,7 +1155,7 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\\hat{z}_r',tangentExtrapTip[0]+3,tangentExtrapTip[1]+11],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',zt[0]+25*tangentUnit[0]-2,zt[1]+25*tangentUnit[1]-15],['vstar','v^*',zt[0]+68,zt[1]+5]],
+  cafm:[['eps','\\epsilon',27,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zhatr','\\\hat{z}_r',tangentExtrapTip[0]+3,tangentExtrapTip[1]+11],['zrstar','z_r^*',zrStar[0]+1,zrStar[1]+22],['vtheta','v_\\theta',vthetaTip[0]+2,vthetaTip[1]-12],['vstar','v^*',zrStar[0]-4,zrStar[1]+22]],
   camf:[['eps','\\epsilon',12,188],['zt','z_t',zt[0]-12,zt[1]+20],['x','x',274,83],['zr','z_r',zrCamf[0]+1,zrCamf[1]+22],['utheta','u_\\theta',zt[0]+42*d,zt[1]-35*d],['vstar','v^*',zt[0]+75*d,zt[1]-3]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
