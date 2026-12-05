@@ -999,7 +999,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 <article class="mot-panel mot-panel-camf"><h3 style="color:var(--method-mft-camf)">CAMF (ours)</h3><div class="mot-visual"><div class="mot-equation">\(\widehat{z}_r=z_t-(t-r)u_\theta\)</div><svg aria-label="CAMF mean velocity reaches finite generator ODE endpoint" id="mot-camf" role="img" viewbox="0 0 300 200"></svg><div aria-hidden="true" class="mot-math-layer" id="labels-camf"></div><div aria-hidden="true" class="mot-regime-stack"><span class="mot-regime-badge mot-win">\(r &lt; t\)</span><span class="mot-regime-badge mot-win">\(r \to t\)</span></div></div><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the finite jump induced by the average velocity \(u_\theta\), comparing it with the real endpoint reached along \(v^*\).</p></article></div>
 <div class="mot-legend"><span><i class="mot-key-real"></i>Real conditional path</span><span><i class="mot-key-ode"></i>Generator ODE path</span><span><i class="mot-key-model"></i>Generator model</span><span><i class="mot-key-target"></i>Target velocity</span><span><i class="mot-key-fail"></i>Failure Mode</span><span><i class="mot-key-win"></i>Win Mode</span></div>
 </div>
-<div class="camf-theory"><h3 style="margin-top:0">Theoretical and practical properties of CAMF</h3><div class="theory-grid"><article><h3>CAMF under finite interval lengths (\(r &lt; t\))</h3><p>For a Lipschitz discriminator, CAMF is well-conditioned for every finite interval \(r &lt; t\).</p></article><article><h3>CAMF under the continuous limit (\(r \to t\))</h3><p>For a differentiable discriminator, the adversarial scores of CAMF converge to those of CAFM as the interval vanishes.</p></article><article><h3>No Jacobian-Vector Product</h3><p>The finite-interval adversarial objective uses potential differences rather than explicitly computing Jacobian-vector products. JVPs appear only in the theoretical continuous-limit characterization, not as a training computation.</p></article>
+<div class="camf-theory"><h3 style="margin-top:0">Theoretical and practical properties of CAMF</h3><div class="theory-grid"><article><h3><span class="method-mono">CAMF</span> under finite interval lengths (\(r &lt; t\))</h3><p>For a Lipschitz discriminator, CAMF is well-conditioned for every finite interval \(r &lt; t\).</p></article><article><h3><span class="method-mono">CAMF</span> under the continuous limit (\(r \to t\))</h3><p>For a differentiable discriminator, the adversarial scores of CAMF converge to those of CAFM as the interval vanishes.</p></article><article><h3>No Jacobian-Vector Product</h3><p>The finite-interval adversarial objective uses potential differences rather than explicitly computing Jacobian-vector products. JVPs appear only in the theoretical continuous-limit characterization, not as a training computation.</p></article>
 <article><h3>No Gradient Penalty</h3><p>CAMF post-training does not require the discriminator gradient penalties used by raw-endpoint adversarial flow models.</p></article></div></div>
 </div>
 </section>
@@ -1311,6 +1311,7 @@ $('exp-domain').addEventListener('change',expRender);expRender();
 <script id="global-mft-camf-monospace">
 (() => {
   const terms = /\b(MF-T|CAMF)\b/g;
+  const hasTerms = /\b(MF-T|CAMF)\b/;
   const excluded = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "CODE", "PRE"]);
   function formatTerms(root) {
     if (!root) return;
@@ -1322,7 +1323,7 @@ $('exp-domain').addEventListener('change',expRender);expRender();
             parent.closest(".method-mono, mjx-container, math, svg")) {
           return NodeFilter.FILTER_REJECT;
         }
-        return terms.test(node.nodeValue)
+        return hasTerms.test(node.nodeValue)
           ? NodeFilter.FILTER_ACCEPT
           : NodeFilter.FILTER_REJECT;
       }
