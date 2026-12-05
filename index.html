@@ -593,7 +593,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 
 <style id="consistent-method-palette">
 :root{
-  --method-camf:#2876c7;
+  --method-camf:#087f82;
   --method-afm:#efa1a8;
   --method-cafm:#e3c45c;
   --method-afm-soft:#fff1f2;
@@ -883,10 +883,10 @@ function diagram(){
    ${cloud([pred[0]+3*d,pred[1]+4*d],yellow,.78*d,Math.max(1.25,4*d))}
    ${cloud([real[0]+3*d,real[1]+7*d],blue,.78*d,Math.max(1.25,4*d))}`;
  const cafmStart=[82,164];
- const cafmReal=[82+105*d,164-43*d];
- const cafmPred=[82+130*d,164-82*d];
- const cafmTangent=[82+72*d,164-40*d];
- const cafmCurve=`<path d="M${cafmStart[0]} ${cafmStart[1]} C${cafmStart[0]+42*d} ${cafmStart[1]-10*d}, ${cafmStart[0]+78*d} ${cafmStart[1]-115*d}, 224 8" fill="none" stroke="${ode}" stroke-width="3.2" opacity=".24" stroke-linecap="round"/>`;
+ const cafmReal=[82+120*d,164-55*d];
+ const cafmPred=[82+118*d,164-110*d];
+ const cafmTangent=[82+65*d,164-32*d];
+ const cafmCurve=`<path d="M${cafmStart[0]} ${cafmStart[1]} C${cafmStart[0]+38*d} ${cafmStart[1]-18*d}, ${cafmStart[0]+80*d} ${cafmStart[1]-122*d}, 224 8" fill="none" stroke="${ode}" stroke-width="3.2" opacity=".24" stroke-linecap="round"/>`;
  const cafm=`${defs('cafm')}${panel}
    ${line([20,184],[274,84],gray,2.4)}
    ${cafmCurve}
@@ -900,7 +900,7 @@ function diagram(){
    ${dot(cafmPred,yellow,Math.max(2.2,5.2*d))}`;
  // CAMF panel: match the paper's finite-jump geometry and label placement.
  const camfStart=[96,158];
- const camfReal=[camfStart[0]+132*d,camfStart[1]-45*d];
+ const camfReal=[camfStart[0]+105*d,camfStart[1]-53*d];
  const camfPred=[camfStart[0]+112*d,camfStart[1]-88*d];
  const camfCurve=`<path d="M${camfStart[0]} ${camfStart[1]} C${camfStart[0]+38} ${camfStart[1]-18}, ${camfStart[0]+78} 28, 222 8" fill="none" stroke="${ode}" stroke-width="3" opacity=".22" stroke-linecap="round"/>`;
  const camf=`${defs('camf')}${panel}
@@ -917,8 +917,8 @@ function diagram(){
  // Math labels are real MathJax expressions (not hand-drawn Unicode text).
  const labelSpecs={
   afm:[['zt','z_t',39,178],['g','G_\\theta',start[0]+53*d,start[1]-37*d],['zr','z_r',real[0]+12,real[1]+19]],
-  cafm:[['eps','\\epsilon',17,193],['zt','z_t',70,171],['x','x',279,80],['zhat','\\widehat z_r',cafmPred[0]-8,cafmPred[1]-15],['zr','z_r',cafmReal[0]+10,cafmReal[1]+17],['vtheta','v_\\theta',cafmStart[0]+43*d,cafmStart[1]-39*d],['vstar','v^*',cafmStart[0]+61*d,cafmStart[1]-7*d]],
-  camf:[['eps','\\epsilon',15,194],['zt','z_t',camfStart[0]-12,camfStart[1]-20],['x','x',280,82],['zhat','\\widehat z_r',camfPred[0]-9,camfPred[1]-17],['zr','z_r',camfReal[0]+10,camfReal[1]+17],['utheta','u_\\theta',camfStart[0]+55*d,camfStart[1]-54*d],['vstar','v^*',camfStart[0]+78*d,camfStart[1]-8*d]]
+  cafm:[['eps','\\epsilon',17,193],['zt','z_t',70,171],['x','x',279,80],['zhat','\\widehat z_r',cafmPred[0]-10,cafmPred[1]-16],['zr','z_r',cafmReal[0]-2,cafmReal[1]+23],['vtheta','v_\\theta',cafmStart[0]+48*d,cafmStart[1]-39*d],['vstar','v^*',cafmStart[0]+75*d,cafmStart[1]+1*d]],
+  camf:[['eps','\\epsilon',15,194],['zt','z_t',camfStart[0]-12,camfStart[1]-20],['x','x',280,82],['zhat','\\widehat z_r',camfPred[0]-8,camfPred[1]-17],['zr','z_r',camfReal[0]-7,camfReal[1]+25],['utheta','u_\\theta',camfStart[0]+48*d,camfStart[1]-49*d],['vstar','v^*',camfStart[0]+69*d,camfStart[1]+1*d]]
  };
  Object.entries(labelSpecs).forEach(([panelName,items])=>{
    const layer=$('labels-'+panelName);
