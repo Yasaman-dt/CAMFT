@@ -909,8 +909,8 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 @media (max-width: 700px) {
   /* Keep the r<t / r→t condition boxes fully inside each figure on mobile only. */
   #camf-explanation .mot-regime-stack{
-    right: 4% !important;
-    bottom: 7% !important;
+    right: 9% !important;
+    bottom: 13% !important;
     gap: 6px !important;
     transform: scale(0.92);
     transform-origin: bottom right;
@@ -1344,6 +1344,18 @@ function fitMobileDiagramLabels(){
    if(!frame)return;
    const bounds=frame.getBoundingClientRect(), matrix=svg.getScreenCTM();
    const parent=panel.getBoundingClientRect();
+   const stack=panel.querySelector('.mot-regime-stack');
+   if(stack){
+     if(mobile && matrix && bounds.width>0){
+       // Anchor to the actual SVG frame rather than the outer HTML container.
+       const inset=Math.max(6,bounds.width*0.05);
+       stack.style.setProperty('right',(parent.right-bounds.right+inset)+'px','important');
+       stack.style.setProperty('bottom',(parent.bottom-bounds.bottom+inset)+'px','important');
+     }else{
+       stack.style.removeProperty('right');
+       stack.style.removeProperty('bottom');
+     }
+   }
    panel.querySelectorAll('[data-anchor-x][data-anchor-y]').forEach(node=>{
      const x=Number(node.dataset.anchorX), y=Number(node.dataset.anchorY);
      if(!mobile){
