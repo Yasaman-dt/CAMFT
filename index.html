@@ -870,7 +870,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #camf-explanation .mot-legend i.mot-key-fail { position:relative; display:inline-block; width:32px; height:14px; flex:none; border:0; color:#e44740; }
 #camf-explanation .mot-legend i.mot-key-fail::before { content:""; position:absolute; left:0; right:0; top:50%; border-top:2px dotted currentColor; transform:translateY(-50%); }
 #camf-explanation .mot-legend i.mot-key-fail::after { content:""; position:absolute; left:50%; top:50%; width:11px; height:11px; box-sizing:border-box; border:2px solid currentColor; transform:translate(-50%,-50%); }
-#camf-explanation .mot-legend i.mot-key-win { position:relative; display:inline-block; width:11px; height:14px; flex:none; border:0; color:#23754b; }
+#camf-explanation .mot-legend i.mot-key-win { position:relative; display:inline-block; width:11px; height:14px; flex:none; border:0; color:#21c233; }
 #camf-explanation .mot-legend i.mot-key-win::after { content:""; position:absolute; left:50%; top:50%; width:11px; height:11px; box-sizing:border-box; border:2px solid currentColor; transform:translate(-50%,-50%); }
 </style>
 <style id="widehat-endpoint-accents">
@@ -1018,7 +1018,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 <p class="method-caption"><strong>CAMF.</strong> The discriminator compares normalized potential changes over real and predicted transport segments.</p>
 </div>
 <div class="camf-explanation" id="camf-explanation">
-<div class="camf-comparison"><h3 class="interactive-criteria-title">Adversarial Criteria for Flow Models</h3><label class="field" for="interval">Sampling interval \(\Delta=t-r\): <output id="delta">1.00</output></label><input id="interval" max="1" min="0.01" step="0.01" type="range" value="1"/><div class="two"><span class="caption" style="text-align:left">Small interval</span><span class="caption" style="text-align:right">Large interval</span></div>
+<div class="camf-comparison"><h3 class="interactive-criteria-title">Adversarial Criteria for Flow Models</h3><label class="field" for="interval">Sampling interval \(\Delta=t-r\)</label><input id="interval" max="1" min="0.01" step="0.01" type="range" value="1"/><div class="two"><span class="caption" style="text-align:left">Small interval</span><span class="caption" style="text-align:right">Large interval</span></div>
 <div class="mot-grid">
 <article class="mot-panel mot-panel-afm"><h3 style="color:#b16b28">AFM</h3><div class="mot-visual"><div class="mot-equation">\(\widehat{z}_r=G_\theta(z_t)\)</div><svg aria-label="AFM endpoint distributions converge as interval shrinks" id="mot-afm" role="img" viewbox="0 0 300 200"></svg><div aria-hidden="true" class="mot-math-layer" id="labels-afm"></div><div aria-hidden="true" class="mot-regime-stack"><span class="mot-regime-badge mot-win">\(r &lt; t\)</span><span class="mot-regime-badge mot-fail">\(r \to t\)</span></div></div><div class="mot-regimes"><span class="mot-win">\(r&lt;t\)</span><span class="mot-fail">\(r\to t\)</span></div><p>Compares predicted and real endpoint distributions. As the interval shrinks, both collapse toward \(z_t\), weakening the adversarial signal.</p></article>
 <article class="mot-panel mot-panel-cafm"><h3>CAFM</h3><div class="mot-visual"><div class="mot-equation"></div><svg aria-label="CAFM instantaneous tangent misses finite generator ODE endpoint" id="mot-cafm" role="img" viewbox="0 0 300 200"></svg><div aria-hidden="true" class="mot-math-layer" id="labels-cafm"></div><div aria-hidden="true" class="mot-regime-stack"><span class="mot-regime-badge mot-fail">\(r &lt; t\)</span><span class="mot-regime-badge mot-win">\(r \to t\)</span></div></div><div class="mot-regimes"><span class="mot-fail">\(r&lt;t\)</span><span class="mot-win">\(r\to t\)</span></div><p>Scores the instantaneous velocity \(v_\theta\). Extrapolating this tangent over longer finite intervals fails to reach the true endpoint of the curved generator ODE trajectory.</p></article>
@@ -1133,7 +1133,7 @@ const $=id=>document.getElementById(id);let domain='Birds',metric='FID';function
 function predictionMath(p){return `<math class="gallery-prediction-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="${p}"><mi>${p}</mi></math>`;}
 
 function diagram(){
- const d=Number($('interval').value);$('delta').textContent=d.toFixed(2);
+ const d=Number($('interval').value);
  const ink='#14243e', gray='#89929d', ode='#df8628', yellow='#d7b21b', blue='#5d9fd2', red='#d95a62';
  const defs=id=>`<defs>
    <marker id="${id}-yellow" markerWidth="5.5" markerHeight="5.5" refX="4.8" refY="2.75" orient="auto"><path d="M0 0 L5.5 2.75 L0 5.5 Z" fill="${yellow}"/></marker>
@@ -1203,8 +1203,12 @@ function diagram(){
  const tangentNorm=Math.hypot(tangentDir[0],tangentDir[1])||1;
  const tangentUnit=mul(tangentDir,1/tangentNorm);
  const curve=curvePath(c0,c1,c2,c3,3.2,.96);
- const vstarFraction=0.58*d;
- const zrStar=lerp(zt,xpt,vstarFraction);
+ // Orthogonal projection of the predicted endpoint onto the real conditional direction.
+ const projectToRealPath=(point)=>{
+   const delta=sub(point,zt);
+   const fraction=(delta[0]*vstarDir[0]+delta[1]*vstarDir[1])/(vstarNorm*vstarNorm);
+   return add(zt,mul(vstarDir,fraction));
+ };
  // Actual generator endpoint lies on the curved ODE trajectory.
  const sR=0.52+0.28*d;
  const zr=bezierPt(c0,c1,c2,c3,sR);
@@ -1214,6 +1218,7 @@ function diagram(){
  const cafmCurve=curve;
  const tangentExtrapTip=[zt[0]+140*d*tangentUnit[0],
                          zt[1]+140*d*tangentUnit[1]];
+ const zrStar=projectToRealPath(tangentExtrapTip);
  const vthetaTip=lerp(zt,tangentExtrapTip,0.38);
  const cafm=`${defs('cafm')}${panel}
    ${axis}${cafmCurve}
@@ -1223,12 +1228,11 @@ function diagram(){
    ${boundedArrow(zt,vthetaTip,yellow,3.5,6)}
    ${dot(zrStar,blue,5.2)}${dot(tangentExtrapTip,yellow,4.6)}${dot(zt,ink,5.2)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
- const vstarCamfFraction=0.60*d;
- const zrCamf=[zt[0]+(xpt[0]-zt[0])*vstarCamfFraction,
-               zt[1]+(xpt[1]-zt[1])*vstarCamfFraction];
+
  // The predicted endpoint starts exactly at z_t when Δ=t-r=0.
  // As the interval grows, the endpoint follows the curved ODE; the yellow mean-velocity arrow is the chord.
  const zhatCamf=bezierPt(c0,c1,c2,c3,d);
+ const zrCamf=projectToRealPath(zhatCamf);
  const camf=`${defs('camf')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
