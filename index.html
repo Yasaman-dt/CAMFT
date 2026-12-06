@@ -973,7 +973,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 <div class="metric"><b>4</b><span><strong>Source Model Families</strong></span><span>iMF · SiT · DiT · JiT</span></div>
 <div class="metric"><b>5</b><span><strong>Target Domains</strong></span><span>CUB-200 · ArtBench-10 · Caltech-101 · Food-101 · Stanford Cars</span></div>
 <div class="metric"><b>Up to 125×</b><span><strong>Fewer NFEs</strong></span><span>Versus fine-tuned teachers</span></div>
-<div class="metric"><b>~30%</b><span><strong>average FID Reduction</strong></span><span>with <span class="method-mono">MF-T</span> + <span class="method-mono">CAMF</span> versus <span class="method-mono">MF-T</span></span></div>
+<div class="metric"><b>~30%</b><span><strong>average FID Reduction</strong></span><span><span style="white-space:nowrap;display:inline-block">with&nbsp;<span class="method-mono">MF-T</span> + <span class="method-mono">CAMF</span></span><br/><span style="white-space:nowrap;display:inline-block">versus&nbsp;<span class="method-mono">MF-T</span></span></span></div>
 </div>
 </section>
 <section id="method">
@@ -1176,9 +1176,9 @@ function diagram(){
  const pred=lerp(start,[160,50],d);
  const real=lerp(start,[205,106],d);
  const afmCircleRadius=25;
- const afmOutline=(center)=>`<circle cx="${center[0]}" cy="${center[1]}" r="${afmCircleRadius}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>`;
+ const afmOutline=(center)=>`<circle cx="${center[0]}" cy="${center[1]}" r="${afmCircleRadius}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(0,Math.min(1,(1-d)/0.99))}"/>`;
  const afm=`${defs('afm')}${panel}
-   ${afmOutline(pred)}${afmOutline(real)}
+   ${afmOutline(pred)}
    ${boundedArrow(start,pred,yellow,3.0,0)}
    ${cloud(pred,yellow,.78,4.0)}
    ${cloud(real,blue,.78,4.0)}${dot(start,ink,5.2)}`;
