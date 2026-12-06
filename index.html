@@ -1175,10 +1175,10 @@ function diagram(){
  const start=[48,158];
  const pred=lerp(start,[160,50],d);
  const real=lerp(start,[205,106],d);
- const afmCircleCenter=start;
  const afmCircleRadius=25;
+ const afmOutline=(center)=>`<circle cx="${center[0]}" cy="${center[1]}" r="${afmCircleRadius}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>`;
  const afm=`${defs('afm')}${panel}
-   <circle cx="${afmCircleCenter[0]}" cy="${afmCircleCenter[1]}" r="${afmCircleRadius}" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${Math.max(.35,d)}"/>
+   ${afmOutline(pred)}${afmOutline(real)}
    ${boundedArrow(start,pred,yellow,3.0,0)}
    ${cloud(pred,yellow,.78,4.0)}
    ${cloud(real,blue,.78,4.0)}${dot(start,ink,5.2)}`;
