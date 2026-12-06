@@ -1260,7 +1260,9 @@ function diagram(){
  afmEquation.dataset.anchorX=pred[0];afmEquation.dataset.anchorY=pred[1];
  const camfEquation=document.querySelector('.mot-panel-camf .mot-equation');
  // Follow the endpoint, but clamp the entire equation inside the panel.
+ camfEquation.dataset.anchorX=zhatCamf[0];camfEquation.dataset.anchorY=zhatCamf[1];
  const placeCamfEquation=()=>{
+   if(window.matchMedia('(max-width:700px)').matches){fitMobileDiagramLabels();return;}
    const panel=camfEquation.closest('.mot-visual');
    const svg=$('mot-camf');
    const pw=panel.clientWidth, ph=panel.clientHeight;
@@ -1309,20 +1311,39 @@ function fitMobileDiagramLabels(){
    const svg=panel.querySelector('svg');
    const frame=svg?.querySelector('rect');
    if(!frame)return;
-   const bounds=frame.getBoundingClientRect();
+   const bounds=frame.getBoundingClientRect(), matrix=svg.getScreenCTM();
+   const parent=panel.getBoundingClientRect();
    panel.querySelectorAll('[data-anchor-x][data-anchor-y]').forEach(node=>{
-     node.style.left=(Number(node.dataset.anchorX)/300*100)+'%';
-     node.style.top=(Number(node.dataset.anchorY)/200*100)+'%';
-     if(!mobile)return;
-     const box=node.getBoundingClientRect(), pad=4;
-     const dx=Math.max(bounds.left+pad-box.left,Math.min(0,bounds.right-pad-box.right));
-     const dy=Math.max(bounds.top+pad-box.top,Math.min(0,bounds.bottom-pad-box.bottom));
-     node.style.left=(node.offsetLeft+dx)+'px';
-     node.style.top=(node.offsetTop+dy)+'px';
+     const x=Number(node.dataset.anchorX), y=Number(node.dataset.anchorY);
+     if(!mobile){
+       if(node.classList.contains('mot-equation') && panel.closest('.mot-panel-camf')){return;}
+       node.style.left=(x/300*100)+'%';node.style.top=(y/200*100)+'%';return;
+     }
+     if(!matrix)return;
+     const key=node.dataset.mathLabel, equation=node.classList.contains('mot-equation');
+     const point=(xx,yy)=>new DOMPoint(xx,yy).matrixTransform(matrix);
+     let anchor=point(x,y), w=node.offsetWidth,h=node.offsetHeight;
+     let left=anchor.x-w/2, top=anchor.y-h/2;
+     if(key==='zt'){
+       const center=point(x+7,y-12);
+       left=center.x-w/2-3;top=center.y+5.2*matrix.a+2;
+     }else if(key==='zhatr'){
+       const tip=point(x-5,y+13);
+       left=tip.x-w/2+3;top=tip.y-5.2*matrix.a-h-3;
+     }else if(equation){
+       left=anchor.x-w/2;
+       const clearance=panel.closest('.mot-panel-afm')?23:6;
+       top=anchor.y-clearance*matrix.a-h-3;
+     }
+     const pad=4;
+     left=Math.max(bounds.left+pad,Math.min(left,bounds.right-pad-w));
+     top=Math.max(bounds.top+pad,Math.min(top,bounds.bottom-pad-h));
+     node.style.left=(left-parent.left+(equation?0:w/2))+'px';
+     node.style.top=(top-parent.top+(equation?0:h/2))+'px';
    });
  });
 }
-window.addEventListener('resize',()=>requestAnimationFrame(fitMobileDiagramLabels));
+window.addEventListener('resize',()=>requestAnimationFrame(()=>{fitMobileDiagramLabels();if(!window.matchMedia('(max-width:700px)').matches)document.querySelector('.mot-panel-camf .mot-equation')?._place?.();}));
 $('interval').addEventListener('input',diagram);window.addEventListener('load',()=>{if(window.MathJax?.startup?.promise){MathJax.startup.promise.then(diagram);}else{diagram();}});$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bibtex').textContent.trim());$('copy').textContent='Copied!';}catch(e){$('copy').textContent='Select and copy the citation below';}};
 const comparisonViewButtons=[...document.querySelectorAll('#comparison [data-comparison-view]')];
 const comparisonViewBlocks=[...document.querySelectorAll('#comparison .comparison-block[data-initialization]')];
