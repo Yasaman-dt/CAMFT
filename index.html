@@ -1216,9 +1216,15 @@ function diagram(){
  // velocity at z_t and extrapolates it over a finite interval, which misses
  // the curved generator ODE endpoint.
  const cafmCurve=curve;
- const tangentExtrapTip=[zt[0]+140*d*tangentUnit[0],
-                         zt[1]+140*d*tangentUnit[1]];
- const zrStar=projectToRealPath(tangentExtrapTip);
+ const zhatCamf=bezierPt(c0,c1,c2,c3,d);
+ const zrCamf=projectToRealPath(zhatCamf);
+ // Use the same real endpoint in both panels. Scale the tangent extrapolation
+ // so its orthogonal projection is exactly the shared real endpoint.
+ const realUnit=mul(vstarDir,1/vstarNorm);
+ const realDistance=Math.hypot(...sub(zrCamf,zt));
+ const tangentProjection=tangentUnit[0]*realUnit[0]+tangentUnit[1]*realUnit[1];
+ const tangentExtrapTip=add(zt,mul(tangentUnit,realDistance/tangentProjection));
+ const zrStar=zrCamf;
  const vthetaTip=lerp(zt,tangentExtrapTip,0.38);
  const cafm=`${defs('cafm')}${panel}
    ${axis}${cafmCurve}
@@ -1226,13 +1232,11 @@ function diagram(){
    ${Math.hypot(vthetaTip[0]-zt[0],vthetaTip[1]-zt[1])>6?boundedArrow(vthetaTip,tangentExtrapTip,red,2.5,0,true):''}
    ${boundedArrow(zt,zrStar,blue,3.1,6)}
    ${boundedArrow(zt,vthetaTip,yellow,3.5,6)}
-   ${dot(zrStar,blue,5.2)}${dot(tangentExtrapTip,yellow,4.6)}${dot(zt,ink,5.2)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
+   ${dot(zrStar,blue,5.2)}${dot(tangentExtrapTip,yellow,5.2)}${dot(zt,ink,5.2)}`; // CAMF panel: v* follows the gray line and u_theta is the finite jump
  // from z_t to a point on the same generator trajectory.
 
  // The predicted endpoint starts exactly at z_t when Δ=t-r=0.
  // As the interval grows, the endpoint follows the curved ODE; the yellow mean-velocity arrow is the chord.
- const zhatCamf=bezierPt(c0,c1,c2,c3,d);
- const zrCamf=projectToRealPath(zhatCamf);
  const camf=`${defs('camf')}${panel}
    ${axis}${curve}
    ${dot(eps,'#e8ebef',5.2)}${dot(xpt,'#e8ebef',5.2)}
