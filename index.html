@@ -871,6 +871,16 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
 #camf-explanation .mot-legend i.mot-key-fail::before { content:""; position:absolute; left:0; right:0; top:50%; border-top:2px dotted currentColor; transform:translateY(-50%); }
 #camf-explanation .mot-legend i.mot-key-fail::after { content:""; position:absolute; left:50%; top:50%; width:11px; height:11px; box-sizing:border-box; border:2px solid currentColor; transform:translate(-50%,-50%); }
 </style>
+<style id="widehat-endpoint-accents">
+/* All three endpoint labels use \widehat{z}; widen the rendered accent
+   consistently even when MathJax chooses a small single-letter glyph. */
+#camf-explanation .mot-panel-afm .mot-equation mjx-mover > mjx-over,
+#camf-explanation .mot-panel-camf .mot-equation mjx-mover > mjx-over,
+#camf-explanation #labels-cafm [data-math-label="zhatr"] mjx-mover > mjx-over {
+  transform: scaleX(1.4);
+  transform-origin: center;
+}
+</style>
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
