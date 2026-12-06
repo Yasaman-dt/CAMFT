@@ -904,6 +904,37 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
  #camf-explanation .mot-panel-camf .mot-equation mjx-container {font-size:108%!important;}
 }
 </style>
+
+<style id="mobile-regime-badges-inside-box-fix">
+@media (max-width: 700px) {
+  /* Keep the r<t / r→t condition boxes fully inside each figure on mobile only. */
+  #camf-explanation .mot-regime-stack{
+    right: 4% !important;
+    bottom: 7% !important;
+    gap: 6px !important;
+    transform: scale(0.92);
+    transform-origin: bottom right;
+  }
+  #camf-explanation .mot-regime-badge{
+    min-width: 56px !important;
+    padding: 3px 7px !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+  }
+  #camf-explanation .mot-regime-badge mjx-container{
+    font-size: 108% !important;
+  }
+}
+</style>
+
+<style id="mobile-endpoint-equation-fit">
+@media(max-width:700px){
+ #camf-explanation .mot-panel-afm .mot-equation,
+ #camf-explanation .mot-panel-camf .mot-equation{transform:none!important; width:max-content; max-width:none; font-size:clamp(11px,3.6vw,16px)!important;}
+ #camf-explanation .mot-panel-afm .mot-equation mjx-container,
+ #camf-explanation .mot-panel-camf .mot-equation mjx-container{font-size:108%!important;}
+}
+</style>
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -1316,13 +1347,23 @@ function fitMobileDiagramLabels(){
    panel.querySelectorAll('[data-anchor-x][data-anchor-y]').forEach(node=>{
      const x=Number(node.dataset.anchorX), y=Number(node.dataset.anchorY);
      if(!mobile){
+       if(node.classList.contains('mot-equation')){node.style.removeProperty('font-size');}
        if(node.classList.contains('mot-equation') && panel.closest('.mot-panel-camf')){return;}
        node.style.left=(x/300*100)+'%';node.style.top=(y/200*100)+'%';return;
      }
      if(!matrix)return;
      const key=node.dataset.mathLabel, equation=node.classList.contains('mot-equation');
      const point=(xx,yy)=>new DOMPoint(xx,yy).matrixTransform(matrix);
-     let anchor=point(x,y), w=node.offsetWidth,h=node.offsetHeight;
+     if(equation){
+       node.style.transform='none';
+       node.style.fontSize='';
+       const available=bounds.width-12;
+       const actual=node.getBoundingClientRect().width;
+       if(actual>available && available>0){
+         node.style.setProperty('font-size',(parseFloat(getComputedStyle(node).fontSize)*available/actual*0.98)+'px','important');
+       }
+     }
+     let anchor=point(x,y), w=node.getBoundingClientRect().width,h=node.getBoundingClientRect().height;
      let left=anchor.x-w/2, top=anchor.y-h/2;
      if(key==='zt'){
        const center=point(x+7,y-12);
