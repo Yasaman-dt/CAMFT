@@ -959,6 +959,24 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
   }
 }
 </style>
+<style id="mobile-author-pairs">
+.authors.authors-mobile-pairs{display:none;}
+@media(max-width:700px){
+ .hero .authors.authors-desktop{display:none;}
+ .hero .authors.authors-mobile-pairs{display:flex;flex-direction:column;gap:3px;width:100%;font-size:clamp(11px,3.35vw,17px);line-height:1.8;}
+ .authors-mobile-pairs .author-pair{display:flex;justify-content:center;align-items:baseline;gap:clamp(6px,2vw,14px);white-space:nowrap;}
+ .authors-mobile-pairs .author-item{white-space:nowrap;}
+ .authors-mobile-pairs .author-item sup{font-size:.68em;}
+}
+</style>
+<style id="mobile-affiliation-rows">
+.affiliations-mobile{display:none}
+@media(max-width:700px){
+  .affiliations-desktop{display:none!important}
+  .affiliations-mobile{display:block;text-align:center;font-size:clamp(10px,3.1vw,16px);line-height:1.8;letter-spacing:-.15px}
+  .affiliations-mobile>div{white-space:nowrap}
+}
+</style>
 </head><body><nav aria-label="Page sections"><a class="nav-brand" href="#top"><strong>CAMFT</strong></a><div class="nav-links"><a href="#research-overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div><div aria-hidden="true" class="reading-progress"><span id="reading-fill"></span></div></nav><main class="container" id="top"><header class="hero">
 <h1>
     Continuous Adversarial MeanFlow for Few-Step
@@ -968,7 +986,7 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
     AAAI 2027
   </div>
 <!-- AUTHORS + GOOGLE SCHOLAR -->
-<div class="authors">
+<div class="authors authors-desktop">
 <!-- First row -->
 <div>
 <a href="https://scholar.google.ca/citations?user=_etyGRcAAAAJ&amp;hl=en&amp;oi=ao" rel="noopener noreferrer" target="_blank">
@@ -998,8 +1016,25 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
       </a><sup>1,2,3</sup>
 </div>
 </div>
+<div class="authors authors-mobile-pairs">
+<div class="author-pair"><span class="author-item"><a href="https://scholar.google.ca/citations?user=_etyGRcAAAAJ&amp;hl=en&amp;oi=ao" rel="noopener noreferrer" target="_blank">
+        Yara Bahram*
+      </a><sup>1,2,3,4</sup></span><span class="author-item"><a href="https://scholar.google.ca/citations?user=VqHpMu4AAAAJ&amp;hl=en&amp;oi=ao" rel="noopener noreferrer" target="_blank">
+        Zahra Dehghani*
+      </a><sup>1,2,3,5</sup></span></div>
+<div class="author-pair"><span class="author-item"><a href="https://scholar.google.ca/citations?user=sANOdsQAAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">
+        Mélodie Desbos
+      </a><sup>1,2,3</sup></span><span class="author-item"><a href="https://scholar.google.ca/citations?user=TmfbdagAAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">
+        Eric Granger
+      </a><sup>1,2,3,5</sup></span></div>
+<div class="author-pair"><span class="author-item"><a href="https://scholar.google.ca/citations?user=QyBEFv0AAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">
+        Pablo Piantanida
+      </a><sup>2,5,6,7</sup></span><span class="author-item"><a href="https://scholar.google.ca/citations?user=TwJO3P5d1S8C&amp;hl=en" rel="noopener noreferrer" target="_blank">
+        Mohammadhadi Shateri
+      </a><sup>1,2,3</sup></span></div>
+</div>
 <!-- AFFILIATIONS -->
-<div class="affiliations">
+<div class="affiliations affiliations-desktop">
 <div>
 <sup>1</sup>LIVIA,
       <sup>2</sup>ILLS,
@@ -1011,6 +1046,11 @@ body{background:#fff}main section{margin-top:48px}main .showcase{margin-top:12px
       <sup>6</sup>CNRS,
       <sup>7</sup>CentraleSupélec – Université Paris-Saclay
     </div>
+</div>
+<div class="affiliations affiliations-mobile">
+<div><sup>1</sup>LIVIA, <sup>2</sup>ILLS, <sup>3</sup>ÉTS Montréal</div>
+<div><sup>4</sup>Electronic Arts, <sup>5</sup>Mila – Quebec AI Institute</div>
+<div><sup>6</sup>CNRS, <sup>7</sup>CentraleSupélec – Université Paris-Saclay</div>
 </div>
 <div class="equal">
     * Equal contribution
