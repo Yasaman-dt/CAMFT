@@ -1099,9 +1099,9 @@ document.getElementById('presentation-fullscreen').addEventListener('click',asyn
 <section class="showcase" id="overview"><p class="lead">A unified framework for <span style="color:var(--blue)">adapting</span> pretrained diffusion and flow models to new domains and <span style="color:var(--blue)">accelerating</span> generation.</p><img alt="Overview of source-to-target adaptation and acceleration with MF-T and CAMF" src="assets/1_teaser.png"/><div class="showcase-contributions" id="research-overview"><div class="overview-contributions"><div class="overview-stage stage-mft"><h3>MeanFlow-Transfer (MF-T)</h3><p>Jointly adapts and accelerates pretrained generators across source parameterizations through a common velocity representation.</p></div><div class="overview-stage stage-camf"><h3>Continuous Adversarial MeanFlow (CAMF)</h3><p>Refines few-step MeanFlow generators by scoring the change of a learned potential over finite sampling intervals.</p></div></div></div>
 <div class="metrics">
 <div class="metric"><b>4</b><span><strong>Source Model Families</strong></span><span>iMF · SiT · DiT · JiT</span></div>
-<div class="metric"><b>5</b><span><strong>Target Domains</strong></span><span>CUB-200 · ArtBench-10 · Caltech-101 · Food-101 · Stanford Cars</span></div>
+<div class="metric"><b>5</b><span><strong>Target Domains</strong></span><span>CUB (Birds) · ArtBench-10 · Caltech-101 · Food-101 · Stanford Cars</span></div>
 <div class="metric"><b>Up to 125×</b><span><strong>Fewer NFEs</strong></span><span>Versus fine-tuned teachers</span></div>
-<div class="metric"><b>~30%</b><span><strong>average FID Reduction</strong></span><span><span style="white-space:nowrap;display:inline-block">with&nbsp;<span class="method-mono">MF-T</span> + <span class="method-mono">CAMF</span></span><br/><span style="white-space:nowrap;display:inline-block">versus&nbsp;<span class="method-mono">MF-T</span></span></span></div>
+<div class="metric"><b>~30%</b><span><strong>average FID Reduction</strong></span><span><span style="white-space:nowrap;display:inline-block"><span class="method-mono">MF-T</span> + <span class="method-mono">CAMF</span> versus&nbsp;<span class="method-mono">MF-T</span></span></span></div>
 </div>
 </section>
 <section id="method">
@@ -1194,7 +1194,7 @@ document.getElementById('presentation-fullscreen').addEventListener('click',asyn
 </div>
 </div>
 </div>
-<p class="caption">Unconditional samples. FID and FDD are computed over the CUB dataset, not the individual samples shown.</p>
+<p class="caption">Unconditional samples. FID and FDD are computed over the CUB (Birds) dataset, not the individual samples shown.</p>
 </div></div><section id="explore"><h2>Target-Domain Generations</h2><p class="lead">Exploring MF-T + CAMF generations across source models and target domains, all at 4 NFE.</p><div class="panel"><div class="field">Target domain</div><div aria-label="Target domain" class="controls" id="domains" role="group"></div><div class="model-comparison" id="model-comparison"></div></div></section><div class="panel headline-nfe-panel" style="margin-top:24px">
 <h3>Generation quality across sampling budgets</h3>
 <p>Results for iMF-XL/2 are averaged across five target domains, with lower FID and FDD values indicating better generation quality.</p>
