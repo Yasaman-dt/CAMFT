@@ -145,6 +145,7 @@ mjx-container{margin:0!important}
     <h2 data-in="0.2" style="margin-top:12px;font-size:56px">Adversarial Criteria for Flow Models</h2>
     <div class="lead" data-in="0.4" style="margin-top:10px;font-size:28px">Few-step jumps span long intervals \(\Delta=t-r\). What should the critic score?</div></div>
   <div id="s5panels"></div>
+  <div class="abs" data-in="0.5" style="left:110px;width:1700px;top:244px;display:flex;justify-content:center;gap:46px;font-size:22px;color:var(--muted);font-weight:600" id="s5leg"><span style="display:inline-flex;align-items:center;gap:12px"><i style="display:inline-block;width:40px;border-top:4px solid #7f8996"></i>Real conditional path</span><span style="display:inline-flex;align-items:center;gap:12px"><i style="display:inline-block;width:40px;border-top:4px dashed #e07d1f"></i>Generator ODE path</span><span style="display:inline-flex;align-items:center;gap:12px"><i style="display:inline-block;width:40px;border-top:4px solid #d4a619"></i>Generator model</span><span style="display:inline-flex;align-items:center;gap:12px"><i style="display:inline-block;width:40px;border-top:4px solid #559bd6"></i>Target velocity</span></div>
   <div class="abs card" style="left:560px;top:930px;width:800px;height:92px;display:flex;align-items:center;padding:0 34px;gap:24px" data-in="0.6">
     <span style="font-size:24px;font-weight:700;white-space:nowrap">Small interval</span>
     <div style="flex:1;height:10px;border-radius:10px;background:#e5ecf4;position:relative"><div id="s5knob" style="position:absolute;top:-11px;width:32px;height:32px;border-radius:50%;background:var(--blue);margin-left:-16px;box-shadow:0 3px 10px rgba(36,92,168,.4)"></div></div>
@@ -304,6 +305,7 @@ const SC=[
  ['s2',0,17],['s4',17,35],['s5',35,52],['s6',52,63],['s6b',63,70],['sf2',70,79],
  ['s8',79,92],['s10',92,101],['s12',101,109]];
 let TOTAL=109;
+if(location.search.includes('intro')){SC.forEach(x=>{x[1]+=9;x[2]+=9});SC.unshift(['s1',0,9]);TOTAL+=9;}
 const R={}; // per-scene renderers
 
 // ---------- S1 ----------
@@ -391,8 +393,8 @@ R.s4=t=>{css($('mfaF'),{opacity:seg(t,.2,.6)});
 const PN=[['AFM','\\widehat{z}_r=G_\\theta(z_t)','Compares endpoint distributions. As the interval shrinks, both collapse to \\(z_t\\): the signal fades.'],
  ['CAFM','','Scores the tangent \\(v_\\theta\\). Over long jumps the straight tangent misses the curved ODE path.'],
  ['CAMF (ours)','\\widehat{z}_r=z_t-(t-r)u_\\theta','Scores the finite jump of \\(u_\\theta\\) against the real endpoint. Works at every interval.']];
-$('s5panels').innerHTML=PN.map((p,i)=>`<div class="abs card s5p" style="left:${110+i*580}px;top:270px;width:540px;height:630px;padding:22px 26px;${i==2?'border:3px solid var(--blue)':''}">
-  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:36px;font-weight:850;${i==2?'color:var(--blue)':''}">${p[0]}</div><div class="s5badge" style="position:static;padding:6px 16px;border-radius:999px;font-weight:800;font-size:20px;color:#fff"></div></div>
+$('s5panels').innerHTML=PN.map((p,i)=>`<div class="abs card s5p" style="left:${110+i*580}px;top:295px;width:540px;height:600px;padding:22px 26px;${i==2?'border:3px solid var(--blue)':''}">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:36px;${i==2?'color:var(--blue)':''}"><span class="mono">${p[0].replace(' (ours)','')}</span>${i==2?'<span style="font-weight:800"> (ours)</span>':''}</div><div class="s5badge" style="position:static;padding:6px 16px;border-radius:999px;font-weight:800;font-size:20px;color:#fff"></div></div>
   <div style="position:relative;margin-top:10px"><svg viewBox="0 0 300 200" width="488" height="325" class="s5svg"></svg><div class="s5lab" style="position:absolute;inset:0"></div></div>
   <div style="font-size:23px;line-height:1.4;color:var(--muted);margin-top:10px">${p[2]}</div></div>`).join('');
 const ink='#14243e',gray='#89929d',yel='#d7b21b',blu='#5d9fd2',red='#d95a62';
@@ -487,7 +489,7 @@ const STRIP=[['CAMF',1,[2.88,84.24],[9.34,367.57]],['AFM',0,[3.01,75.72],[10.06,
 const s8cell=(src,fid,fdd,ours)=>`<div class="s8c" style="position:relative;width:700px"><div style="position:relative;width:700px;height:173px;border-radius:10px;overflow:hidden;${ours?'outline:4px solid var(--blue);outline-offset:3px':''}"><img src="assets/${src}" style="width:100%;height:100%;display:block"><div class="s8wipe" style="position:absolute;inset:0;background:#fff"></div></div>
   <div style="margin-top:10px;text-align:center;font-size:23px;color:var(--muted)">FID <b style="color:var(--ink)">${fid.toFixed(2)}</b> · FDD <b style="color:var(--ink)">${fdd.toFixed(2)}</b></div></div>`;
 $('s8rows').innerHTML=STRIP.map((s,i)=>`<div class="abs s8r" style="left:110px;top:${275+i*240}px;width:1700px;height:225px;display:flex;align-items:flex-start;gap:60px">
-  <div class="s8lab" style="width:180px;padding-top:62px;font-size:31px;font-weight:850;${s[1]?'color:var(--blue)':''}">${s[0]}${s[1]?'<div style="font-size:21px;font-weight:700">(ours)</div>':''}</div>
+  <div class="s8lab" style="width:180px;padding-top:62px;font-size:31px;${s[1]?'color:var(--blue)':''}"><span class="mono">${s[0]}</span>${s[1]?'<div style="font-size:21px;font-weight:700">(ours)</div>':''}</div>
   ${s8cell(s[0].toLowerCase()+'_nfe4.jpg',s[3][0],s[3][1],0)}${s8cell('mft'+s[0].toLowerCase()+'_nfe4.jpg',s[2][0],s[2][1],s[1])}</div>`).join('');
 R.s8=t=>{rise($('s8hA'),eout(seg(t,.4,1.0)),20);rise($('s8hB'),eout(seg(t,4.6,5.2)),20);
   [...document.querySelectorAll('.s8r')].forEach((r,i)=>{rise(r.querySelector('.s8lab'),eout(seg(t,.8+i*.9,1.4+i*.9)),20);
