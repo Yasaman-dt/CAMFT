@@ -49,7 +49,7 @@ mjx-container{margin:0!important}
 .person b{display:block;font-size:24px;margin-top:16px;white-space:nowrap;margin-left:-60px;margin-right:-60px}
 .person.sm{width:130px} .person.sm img{width:130px;height:130px} .person.sm b{font-size:19px;margin-top:10px} .person.sm span{font-size:15px}
 .person span{display:block;font-size:19px;color:var(--muted);margin-top:2px}
-.logos{position:absolute;left:70px;top:880px;display:flex;align-items:center;gap:48px}
+.logos{position:absolute;left:70px;top:880px;display:flex;align-items:center;gap:34px}
 .badge27{position:absolute;right:70px;top:835px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2f6fb8,#14243e 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Arial,sans-serif}
 .badge27 img{width:80px} .badge27 b{font-size:30px;margin-top:6px} .badge27 span{font-size:14px;letter-spacing:3px}
 .piece{position:absolute;background-image:url(assets/1_teaser.png);background-size:1855px 1674px;background-repeat:no-repeat}
@@ -74,7 +74,7 @@ mjx-container{margin:0!important}
     <h1 id="title" style="margin:34px auto 0;max-width:1640px;font-size:64px"></h1>
   </div>
   <div id="s1people"></div>
-  <div class="abs" data-in="3.0" style="left:0;right:0;top:650px;text-align:center;font-size:23px;color:var(--muted)"><b style="color:#c9a400">* equal contribution</b> &nbsp;·&nbsp; LIVIA · ILLS · ÉTS Montréal · Electronic Arts · Mila · CNRS · CentraleSupélec</div>
+  <div class="abs" data-in="3.0" style="left:0;right:0;top:650px;text-align:center;font-size:23px;color:var(--muted)"><b style="color:#c9a400">* equal contribution</b> &nbsp;·&nbsp; LIVIA · ILLS · ÉTS Montréal · Electronic Arts · Mila · CNRS · CentraleSupélec · Université Paris-Saclay</div>
   <div class="abs" data-in="3.2" style="left:0;right:0;top:690px;text-align:center;font-size:22px;color:var(--muted)">yara.mohammadi-bahram@livia.etsmtl.ca &nbsp;·&nbsp; zahra.dehghani-tafti.1@ens.etsmtl.ca</div>
   <div class="abs" data-in="3.4" style="left:0;right:0;top:748px;display:flex;justify-content:center;gap:22px;font-size:23px;font-weight:700">
     <div class="card" style="padding:14px 26px"><span style="color:var(--teal)">arXiv</span>&nbsp; arxiv.org/abs/2608.19540</div>
@@ -262,7 +262,7 @@ mjx-container{margin:0!important}
     <h1 data-in="0.1" style="margin:34px auto 0;max-width:1640px;font-size:64px">Continuous Adversarial <span style="color:var(--blue)">MeanFlow</span> for <span style="color:var(--blue)">Few-Step</span> Generative Adaptation from <span style="color:var(--blue)">Any</span> Parameterization</h1>
   </div>
   <div id="s12people"></div>
-  <div class="abs" data-in="1.3" style="left:0;right:0;top:650px;text-align:center;font-size:23px;color:var(--muted)"><b style="color:#c9a400">* equal contribution</b> &nbsp;·&nbsp; LIVIA · ILLS · ÉTS Montréal · Electronic Arts · Mila · CNRS · CentraleSupélec</div>
+  <div class="abs" data-in="1.3" style="left:0;right:0;top:650px;text-align:center;font-size:23px;color:var(--muted)"><b style="color:#c9a400">* equal contribution</b> &nbsp;·&nbsp; LIVIA · ILLS · ÉTS Montréal · Electronic Arts · Mila · CNRS · CentraleSupélec · Université Paris-Saclay</div>
   <div class="abs" data-in="1.4" style="left:0;right:0;top:690px;text-align:center;font-size:22px;color:var(--muted)">yara.mohammadi-bahram@livia.etsmtl.ca &nbsp;·&nbsp; zahra.dehghani-tafti.1@ens.etsmtl.ca</div>
   <div class="abs" data-in="1.6" style="left:0;right:0;top:748px;display:flex;justify-content:center;gap:22px;font-size:23px;font-weight:700">
     <div class="card" style="padding:14px 26px"><span style="color:var(--teal)">arXiv</span>&nbsp; arxiv.org/abs/2608.19540</div>
@@ -313,7 +313,7 @@ const TITLE="Continuous Adversarial MeanFlow for Few-Step Generative Adaptation 
 const PEOPLE=[['yara','Yara Bahram',1,'PhD Student'],['zahra','Zahra Dehghani',1,'PhD Student'],['melodie','Mélodie Desbos',0,'PhD Student'],
  ['granger','Eric Granger',0,'Professor'],['pablo','Pablo Piantanida',0,'Professor'],['shateri','Mohammadhadi Shateri',0,'Professor']];
 $('s1people').innerHTML=PEOPLE.map((p,i)=>`<div class="person" style="left:${220+i*260}px;top:330px"><img src="assets/people/${p[0]}.jpg"><b>${p[1]}${p[2]?'<span style="display:inline;color:#c9a400;font-size:24px">*</span>':''}</b><span>${p[3]||'&nbsp;'}</span></div>`).join('');
-const LOGOS=[['livia',46],['ets',72],['ills',66],['mila',48],['ea',44],['cnrs',72],['centrale',74]];
+const LOGOS=[['livia',46],['ets',72],['ills',66],['mila',48],['ea',44],['cnrs',72],['centrale',74],['saclay',44]];
 $('s12people').innerHTML=$('s1people').innerHTML;
 ['s1logos','s12logos'].forEach(id=>$(id).innerHTML=LOGOS.map(([k,h])=>`<img src="assets/logos/${k}.png" style="height:${h}px">`).join(''));
 function logosIn(id,t,t0){[...$(id).children].forEach((im,i)=>rise(im,eout(seg(t,t0+i*.12,t0+.6+i*.12)),20));}
@@ -394,7 +394,7 @@ const PN=[['AFM','\\widehat{z}_r=G_\\theta(z_t)','Compares endpoint distribution
  ['CAFM','','Scores the tangent \\(v_\\theta\\). Over long jumps the straight tangent misses the curved ODE path.'],
  ['CAMF (ours)','\\widehat{z}_r=z_t-(t-r)u_\\theta','Scores the finite jump of \\(u_\\theta\\) against the real endpoint. Works at every interval.']];
 $('s5panels').innerHTML=PN.map((p,i)=>`<div class="abs card s5p" style="left:${110+i*580}px;top:295px;width:540px;height:600px;padding:22px 26px;${i==2?'border:3px solid var(--blue)':''}">
-  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:36px;${i==2?'color:var(--blue)':''}"><span class="mono">${p[0].replace(' (ours)','')}</span>${i==2?'<span style="font-weight:800"> (ours)</span>':''}</div><div class="s5badge" style="position:static;padding:6px 16px;border-radius:999px;font-weight:800;font-size:20px;color:#fff"></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:36px;${i==2?'color:var(--blue)':''}">${i==2?'<span class="mono">CAMF</span>':'<b style="font-weight:850">'+p[0]+'</b>'}${i==2?'<span style="font-weight:800"> (ours)</span>':''}</div><div class="s5badge" style="position:static;padding:6px 16px;border-radius:999px;font-weight:800;font-size:20px;color:#fff"></div></div>
   <div style="position:relative;margin-top:10px"><svg viewBox="0 0 300 200" width="488" height="325" class="s5svg"></svg><div class="s5lab" style="position:absolute;inset:0"></div></div>
   <div style="font-size:23px;line-height:1.4;color:var(--muted);margin-top:10px">${p[2]}</div></div>`).join('');
 const ink='#14243e',gray='#89929d',yel='#d7b21b',blu='#5d9fd2',red='#d95a62';
@@ -489,7 +489,7 @@ const STRIP=[['CAMF',1,[2.88,84.24],[9.34,367.57]],['AFM',0,[3.01,75.72],[10.06,
 const s8cell=(src,fid,fdd,ours)=>`<div class="s8c" style="position:relative;width:700px"><div style="position:relative;width:700px;height:173px;border-radius:10px;overflow:hidden;${ours?'outline:4px solid var(--blue);outline-offset:3px':''}"><img src="assets/${src}" style="width:100%;height:100%;display:block"><div class="s8wipe" style="position:absolute;inset:0;background:#fff"></div></div>
   <div style="margin-top:10px;text-align:center;font-size:23px;color:var(--muted)">FID <b style="color:var(--ink)">${fid.toFixed(2)}</b> · FDD <b style="color:var(--ink)">${fdd.toFixed(2)}</b></div></div>`;
 $('s8rows').innerHTML=STRIP.map((s,i)=>`<div class="abs s8r" style="left:110px;top:${275+i*240}px;width:1700px;height:225px;display:flex;align-items:flex-start;gap:60px">
-  <div class="s8lab" style="width:180px;padding-top:62px;font-size:31px;${s[1]?'color:var(--blue)':''}"><span class="mono">${s[0]}</span>${s[1]?'<div style="font-size:21px;font-weight:700">(ours)</div>':''}</div>
+  <div class="s8lab" style="width:180px;padding-top:62px;font-size:31px;${s[1]?'color:var(--blue)':''}">${s[1]?'<span class="mono">'+s[0]+'</span>':'<b style="font-weight:850">'+s[0]+'</b>'}${s[1]?'<div style="font-size:21px;font-weight:700">(ours)</div>':''}</div>
   ${s8cell(s[0].toLowerCase()+'_nfe4.jpg',s[3][0],s[3][1],0)}${s8cell('mft'+s[0].toLowerCase()+'_nfe4.jpg',s[2][0],s[2][1],s[1])}</div>`).join('');
 R.s8=t=>{rise($('s8hA'),eout(seg(t,.4,1.0)),20);rise($('s8hB'),eout(seg(t,4.6,5.2)),20);
   [...document.querySelectorAll('.s8r')].forEach((r,i)=>{rise(r.querySelector('.s8lab'),eout(seg(t,.8+i*.9,1.4+i*.9)),20);
