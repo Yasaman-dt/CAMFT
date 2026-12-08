@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CAMFT — animated slides</title>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14243e;--muted:#52647a;--blue:#245ca8;--teal:#087f82;--line:#dfe7ef;--soft:#f4f7fb;
+  --red:#ff6666;--yellow:#ffd72a;--green:#2dfc9a;--sblue:#5d9fd2;--sred:#d95a62;--orange:#df8628}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d1626;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:radial-gradient(1200px 700px at 15% 0%,#eaf3ff 0,transparent 60%),radial-gradient(1000px 700px at 100% 100%,#e9f8f5 0,transparent 60%),#fff}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.abs{position:absolute}
+.eyebrow{font-size:22px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--teal)}
+h1{font-size:76px;line-height:1.08;letter-spacing:-2.5px;margin:0;font-weight:850}
+h2{font-size:58px;letter-spacing:-1.6px;line-height:1.12;margin:0;font-weight:800}
+.lead{font-size:30px;color:var(--muted);line-height:1.4}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-weight:700;letter-spacing:-1px}
+.pill{display:inline-block;padding:10px 26px;border:2px solid #cbdced;border-radius:12px;background:#f1f6fc;color:var(--blue);font-weight:800;font-size:30px;letter-spacing:2px}
+.card{background:#fff;border:1.5px solid #d7e1ec;border-radius:22px;box-shadow:0 10px 34px rgba(20,36,62,.09)}
+.box{border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:"STIX Two Text","Times New Roman",serif;color:#111}
+.redbox{background:var(--red)} .ybox{background:var(--yellow)} .gbox{background:var(--green)}
+.tile{position:absolute;border-radius:10px;overflow:hidden;background-repeat:no-repeat;box-shadow:0 6px 18px rgba(20,36,62,.18)}
+.tile canvas{position:absolute;inset:0;width:100%;height:100%}
+.footer{position:absolute;left:60px;bottom:34px;font-size:20px;font-weight:700;color:#8a98ab;letter-spacing:1px}
+#progress{position:absolute;left:0;bottom:0;height:7px;background:linear-gradient(90deg,var(--blue),var(--teal));width:0}
+.nfe{font-family:"STIX Two Text","Times New Roman",serif;font-size:44px}
+.badge{position:absolute;padding:8px 18px;border-radius:999px;font-weight:800;font-size:22px;color:#fff;letter-spacing:.5px}
+.chip{position:absolute;padding:22px 30px;border-radius:18px;background:#fff;border:2px solid var(--line);font-size:28px;font-weight:700;box-shadow:0 8px 24px rgba(20,36,62,.08);width:820px}
+.chip small{display:block;font-size:22px;font-weight:500;color:var(--muted);margin-top:6px}
+.bar-row{position:absolute;left:0;height:62px;display:flex;align-items:center}
+.bar-label{width:330px;text-align:right;padding-right:26px;font-size:28px;font-weight:700}
+.bar{height:46px;border-radius:0 10px 10px 0;position:relative}
+.bar-val{position:absolute;top:6px;font-size:28px;font-weight:800;white-space:nowrap}
+.stat{position:absolute;width:390px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.stat b{font-size:96px;font-weight:900;color:var(--blue);line-height:1;letter-spacing:-3px}
+.stat span{font-size:30px;font-weight:800;margin-top:14px}
+.stat i{font-style:normal;font-size:22px;color:var(--muted);margin-top:10px;font-weight:500}
+mjx-container{margin:0!important}
+.person{position:absolute;width:180px;text-align:center}
+.person img{width:180px;height:180px;object-fit:cover;border:3px solid #000;display:block}
+.person b{display:block;font-size:24px;margin-top:16px;white-space:nowrap;margin-left:-60px;margin-right:-60px}
+.person.sm{width:130px} .person.sm img{width:130px;height:130px} .person.sm b{font-size:19px;margin-top:10px} .person.sm span{font-size:15px}
+.person span{display:block;font-size:19px;color:var(--muted);margin-top:2px}
+.logos{position:absolute;left:70px;top:880px;display:flex;align-items:center;gap:48px}
+.badge27{position:absolute;right:70px;top:835px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2f6fb8,#14243e 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Arial,sans-serif}
+.badge27 img{width:80px} .badge27 b{font-size:30px;margin-top:6px} .badge27 span{font-size:14px;letter-spacing:3px}
+.piece{position:absolute;background-image:url(assets/1_teaser.png);background-size:1855px 1674px;background-repeat:no-repeat}
+.f1step{position:absolute;left:1080px;width:740px;padding:22px 26px 22px 92px;border-radius:18px;background:#fff;border:2px solid var(--line);font-size:27px;line-height:1.35;box-shadow:0 8px 24px rgba(20,36,62,.07)}
+.f1step i{position:absolute;left:24px;top:22px;width:46px;height:46px;border-radius:50%;background:var(--line);color:var(--ink);font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:24px}
+.f1step.on{border-color:var(--blue)} .f1step.on i{background:var(--blue);color:#fff}
+.fig{position:absolute;transform-origin:0 0;font-family:"STIX Two Text","Times New Roman",serif;color:#111}
+.fig .lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.fig .bx{position:absolute;border-radius:40px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.figframe{position:absolute;inset:0;border:5px dotted #c9ccd2}
+.figtag{position:absolute;font-size:20px;font-weight:700;color:#8a98ab;letter-spacing:1px}
+#controls{position:fixed;right:14px;bottom:14px;color:#9fb0c6;font:13px Inter,sans-serif;z-index:5}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- S1 TITLE -->
+<section class="scene" id="s1">
+  <div class="abs" style="left:0;right:0;top:56px;text-align:center">
+    <div data-in="0.1" style="display:inline-block"><span class="pill">AAAI 2027</span></div>
+    <h1 id="title" style="margin:34px auto 0;max-width:1640px;font-size:64px"></h1>
+  </div>
+  <div id="s1people"></div>
+  <div class="abs" data-in="3.0" style="left:0;right:0;top:650px;text-align:center;font-size:23px;color:var(--muted)"><b style="color:#c9a400">* equal contribution</b> &nbsp;·&nbsp; LIVIA · ILLS · ÉTS Montréal · Electronic Arts · Mila · CNRS · CentraleSupélec</div>
+  <div class="abs" data-in="3.2" style="left:0;right:0;top:690px;text-align:center;font-size:22px;color:var(--muted)">yara.mohammadi-bahram@livia.etsmtl.ca &nbsp;·&nbsp; zahra.dehghani-tafti.1@ens.etsmtl.ca</div>
+  <div class="abs" data-in="3.4" style="left:0;right:0;top:748px;display:flex;justify-content:center;gap:22px;font-size:23px;font-weight:700">
+    <div class="card" style="padding:14px 26px"><span style="color:var(--teal)">arXiv</span>&nbsp; arxiv.org/abs/2608.19540</div>
+    <div class="card" style="padding:14px 26px"><span style="color:var(--teal)">Code</span>&nbsp; github.com/yaramohamadi/CAMFT</div>
+    <div class="card" style="padding:14px 26px"><span style="color:var(--teal)">Project page</span>&nbsp; yasaman-dt.github.io/CAMFT</div></div>
+  <div class="logos" id="s1logos"></div>
+  <div class="badge27" id="s1badge"><img src="assets/logos/aaai27_white.png"><b>AAAI-27</b><span>MONTRÉAL</span></div>
+</section>
+
+<!-- S2 PROBLEM -->
+<section class="scene" id="s2">
+  <div class="abs" style="left:110px;top:56px"><div class="eyebrow" data-in="0"><span class="mono">CAMFT</span> · AAAI 2027 · TL;DR</div>
+    <h2 data-in="0.15" style="margin-top:10px;font-size:40px;max-width:1700px;letter-spacing:-1px">A unified framework for <span style="color:var(--blue)">adapting</span> pretrained diffusion and flow models to new domains and <span style="color:var(--blue)">accelerating</span> generation.</h2></div>
+  <div id="f1" class="abs" style="left:150px;top:215px;width:1855px;height:1674px;transform:scale(.455);transform-origin:0 0"><div class="piece" id="f1A" style="left:30px;top:20px;width:475px;height:565px;background-position:-30px -20px"></div><div class="piece" id="f1C" style="left:560px;top:10px;width:740px;height:580px;background-position:-560px -10px"></div><div class="piece" id="f1D" style="left:1300px;top:10px;width:525px;height:580px;background-position:-1300px -10px"></div><div class="piece" id="f1E" style="left:180px;top:612px;width:1490px;height:205px;background-position:-180px -612px"></div><div class="piece" id="f1F" style="left:180px;top:817px;width:1490px;height:262px;background-position:-180px -817px"></div><div class="piece" id="f1G" style="left:30px;top:1085px;width:475px;height:589px;background-position:-30px -1085px"></div><div class="piece" id="f1H" style="left:560px;top:1085px;width:740px;height:589px;background-position:-560px -1085px"></div><div class="piece" id="f1I" style="left:1300px;top:1085px;width:525px;height:589px;background-position:-1300px -1085px"></div>
+    <svg id="f1svg" class="abs" style="left:0;top:0" width="1855" height="1674"></svg>
+    <div id="f1nsrc" class="abs" style="left:1300px;top:470px;width:330px;padding:10px 18px;border-radius:14px;background:#d93d3d;color:#fff;font:800 40px Inter,sans-serif;text-align:center"></div>
+    <div id="f1ntrg" class="abs" style="left:1300px;top:1545px;width:330px;padding:10px 18px;border-radius:14px;background:#c9a400;color:#fff;font:800 40px Inter,sans-serif;text-align:center"></div>
+  </div>
+  <div id="s2mft" class="abs card" style="left:1080px;top:235px;width:740px;padding:24px 32px;border-left:10px solid var(--sblue)">
+    <div style="font-size:30px;font-weight:800;color:var(--blue)">MeanFlow-Transfer (<span class="mono">MF-T</span>)</div>
+    <div style="font-size:24px;line-height:1.45;color:var(--muted);margin-top:10px">Jointly adapts and accelerates pretrained generators across source parameterizations through a common velocity representation.</div></div>
+  <div id="s2camf" class="abs card" style="left:1080px;top:448px;width:740px;padding:24px 32px;border-left:10px solid var(--sblue)">
+    <div style="font-size:30px;font-weight:800;color:var(--blue)">Continuous Adversarial MeanFlow (<span class="mono">CAMF</span>)</div>
+    <div style="font-size:24px;line-height:1.45;color:var(--muted);margin-top:10px">Refines few-step MeanFlow generators by scoring the change of a learned potential over finite sampling intervals.</div></div>
+  <div id="s2tiles"></div>
+</section>
+
+
+<!-- S4 MF-T DIAGRAM -->
+<section class="scene" id="s4">
+  <div class="abs" style="left:110px;top:56px"><div class="eyebrow" data-in="0">Step 1 · MeanFlow-Transfer (<span class="mono">MF-T</span>)</div>
+    <h2 id="s4h2a" data-in="0.15" style="margin-top:12px;font-size:50px">Adapt to the target domain <i>and</i> accelerate, jointly.</h2>
+    <h2 id="s4h2b" style="position:absolute;left:0;top:44px;margin:0;font-size:50px;white-space:nowrap;opacity:0">Velocity Mapping Across Parameterizations</h2></div>
+  <div class="fig" id="mfa" style="left:409px;top:215px;width:1470px;height:937px;transform:scale(.75)">
+    <div class="figframe" id="mfaF"></div>
+    <svg class="abs" id="mfaSvg" style="left:0;top:0" width="1470" height="937"></svg>
+    <div class="lab" id="mfa_i1" style="left:180px;top:100px;font-size:56px">\(z_t^{src}\)</div>
+    <div class="lab" id="mfa_i2" style="left:305px;top:100px;font-size:56px">\(t\)</div>
+    <div class="lab" id="mfa_i3" style="left:430px;top:100px;font-size:56px;color:#aaa">\(r\)</div><div class="lab" id="mfa_i3b" style="left:565px;top:104px;font-size:44px;color:#aaa">(MF only)</div>
+    <div class="bx" id="mfaR" style="left:55px;top:232px;width:495px;height:300px;background:#ff6666;font-size:62px">Any<br>Source Model
+      <div class="abs" id="mfaLock" style="left:32px;top:24px"><svg viewBox="0 0 40 50" width="56" height="70"><path class="shackle" d="M10 24 V15 a10 10 0 0 1 20 0 V24" fill="none" stroke="#000" stroke-width="6"/><rect x="3" y="22" width="34" height="27" rx="4" fill="#000"/></svg></div><div class="abs" style="right:40px;top:28px;font-size:56px">\(\phi\)</div></div>
+    <div class="lab" id="mfa_o1" style="left:305px;top:655px;font-size:56px">Any Output</div>
+    <div class="lab" id="mfa_o2" style="left:305px;top:752px;font-size:54px">\(\boldsymbol{\epsilon_\phi/x_\phi/v_\phi/u_\phi}\)</div>
+    <div class="lab" id="mfaInit" style="left:727px;top:328px;font-size:54px">Initialize</div>
+    <div class="lab" id="mfa_j1" style="left:1035px;top:100px;font-size:56px">\(z_t\)</div>
+    <div class="lab" id="mfa_j2" style="left:1158px;top:100px;font-size:56px">\(t\)</div>
+    <div class="lab" id="mfa_j3" style="left:1282px;top:100px;font-size:56px">\(r\)</div>
+    <div class="bx" id="mfaY" style="left:908px;top:235px;width:495px;height:300px;background:#ffd72a;font-size:62px">MeanFlow<br>Target Model
+      <div class="abs" style="right:40px;top:28px;font-size:56px">\(\theta\)</div></div>
+    <div class="bx" id="mfaV" style="left:928px;top:560px;width:455px;height:152px;border:9px solid #ffd72a;border-radius:30px;background:#fff;font-size:56px">Velocity Map</div>
+    <div class="lab" id="mfaU" style="left:1158px;top:830px;font-size:60px;color:#d4af00">\(\boldsymbol{u_\theta}\)</div>
+  </div>
+  <div id="s3wrap" class="abs" style="left:0;top:0;width:1920px;height:1080px;transform-origin:1275px 692px;opacity:0">
+  <div id="s3cards"></div>
+  <svg class="abs" style="left:0;top:0" width="1920" height="1080" id="s3svg"></svg>
+  <div id="s3hub" class="abs card" style="left:1290px;top:430px;width:520px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--sblue)">
+    <div style="font-size:24px;color:#b89400;font-weight:800;letter-spacing:2px">VELOCITY MAP</div><div style="font-size:24px;color:var(--muted);font-weight:600;margin-top:4px">one shared instantaneous velocity</div>
+    <div style="font-size:64px;margin-top:8px">\(v(z_t,t)\)</div>
+  </div>
+  <div id="s3gen" class="abs box ybox" style="left:1340px;top:760px;width:420px;height:170px">
+    <div style="font-size:34px">initializes few-step MeanFlow</div><div style="font-size:48px">\(u_\theta\)</div></div>
+</div>
+</section>
+
+<!-- S5 ADVERSARIAL CRITERIA -->
+<section class="scene" id="s5">
+  <div class="abs" style="left:110px;top:70px"><div class="eyebrow" data-in="0">Step 2 · Why <span class="mono">CAMF</span>?</div>
+    <h2 data-in="0.2" style="margin-top:12px;font-size:56px">Adversarial Criteria for Flow Models</h2>
+    <div class="lead" data-in="0.4" style="margin-top:10px;font-size:28px">Few-step jumps span long intervals \(\Delta=t-r\). What should the critic score?</div></div>
+  <div id="s5panels"></div>
+  <div class="abs card" style="left:560px;top:930px;width:800px;height:92px;display:flex;align-items:center;padding:0 34px;gap:24px" data-in="0.6">
+    <span style="font-size:24px;font-weight:700;white-space:nowrap">Small interval</span>
+    <div style="flex:1;height:10px;border-radius:10px;background:#e5ecf4;position:relative"><div id="s5knob" style="position:absolute;top:-11px;width:32px;height:32px;border-radius:50%;background:var(--blue);margin-left:-16px;box-shadow:0 3px 10px rgba(36,92,168,.4)"></div></div>
+    <span style="font-size:24px;font-weight:700;white-space:nowrap">Large interval</span>
+  </div>
+</section>
+
+<!-- S6 CAMF MECHANICS -->
+<section class="scene" id="s6">
+  <div class="abs" style="left:110px;top:56px"><div class="eyebrow" data-in="0">Step 2 · Continuous Adversarial MeanFlow (<span class="mono">CAMF</span>)</div>
+    <h2 data-in="0.15" style="margin-top:12px;font-size:50px">Score the change of a learned potential over the jump.</h2></div>
+  <div class="fig" id="cmf" style="left:60px;top:205px;width:2000px;height:703px;transform:scale(.9)">
+    <div class="figframe" id="cmfF"></div>
+    <svg class="abs" id="cmfSvg" style="left:0;top:0" width="2000" height="703"></svg>
+    <div class="lab cin0" style="left:152px;top:85px;font-size:52px">\(z_t\)</div><div class="lab cin0" style="left:246px;top:85px;font-size:52px">\(t\)</div><div class="lab cin0" style="left:338px;top:85px;font-size:52px">\(r\)</div>
+    <div class="bx" id="cmfY" style="left:60px;top:178px;width:370px;height:225px;background:#ffd72a;font-size:50px;border-radius:34px">MeanFlow<br>Target Model<div class="abs" style="right:26px;top:16px;font-size:50px">\(\theta\)</div></div>
+    <div class="bx" id="cmfV" style="left:75px;top:425px;width:340px;height:112px;border:8px solid #ffd72a;border-radius:26px;background:#fff;font-size:46px">Velocity Map</div>
+    <div class="lab" id="cmfJ" style="left:262px;top:626px;font-size:46px">\(\color{#c9a400}{\boldsymbol{\widehat z_r}}=z_t-(t-r)\,\color{#c9a400}{\boldsymbol{u_\theta}}\)</div>
+    <div class="lab" id="cmfInit" style="left:560px;top:240px;font-size:48px">Initialize</div>
+    <div class="bx cD" style="left:695px;top:185px;width:370px;height:222px;background:#2dfc9a;font-size:50px;border-radius:34px">Discriminator<div class="abs" style="right:26px;top:16px;font-size:50px">\(\psi\)</div></div>
+    <div class="bx cD" style="left:1130px;top:185px;width:370px;height:222px;background:#2dfc9a;font-size:50px;border-radius:34px">Discriminator<div class="abs" style="right:26px;top:16px;font-size:50px">\(\psi\)</div></div>
+    <div class="bx cD" style="left:1570px;top:185px;width:370px;height:222px;background:#2dfc9a;font-size:50px;border-radius:34px">Discriminator<div class="abs" style="right:26px;top:16px;font-size:50px">\(\psi\)</div></div>
+    <div class="lab cin1" style="left:835px;top:88px;font-size:52px">\(\color{#c9a400}{\boldsymbol{\widehat z_r}}\)</div><div class="lab cin1" style="left:930px;top:88px;font-size:52px">\(r\)</div>
+    <div class="lab cin2" style="left:1272px;top:88px;font-size:52px">\(z_t\)</div><div class="lab cin2" style="left:1365px;top:88px;font-size:52px">\(t\)</div>
+    <div class="lab cin3" style="left:1712px;top:88px;font-size:52px">\(z_r\)</div><div class="lab cin3" style="left:1805px;top:88px;font-size:52px">\(r\)</div>
+    <div class="lab cout" style="left:892px;top:485px;font-size:50px">\(\color{#c9a400}{\boldsymbol{D_{\psi,\widehat z_r}}}\)</div>
+    <div class="lab cout" style="left:1322px;top:490px;font-size:46px">\(D_{\psi,z_t}\)</div>
+    <div class="lab cout" style="left:1765px;top:490px;font-size:46px">\(D_{\psi,z_r}\)</div>
+    <div class="lab" id="cmfAf" style="left:930px;top:628px;font-size:40px">\(\mathcal A^{\text{fake}}=\dfrac{D_{\psi,z_t}-\color{#c9a400}{\boldsymbol{D_{\psi,\widehat z_r}}}}{t-r}\)</div>
+    <div class="lab" id="cmfAr" style="left:1580px;top:628px;font-size:40px">\(\mathcal A^{\text{real}}=\dfrac{D_{\psi,z_t}-D_{\psi,z_r}}{t-r}\)</div>
+    <div class="abs" id="cmfDot" style="width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#e0b800;box-shadow:0 0 30px #e0b800"></div>
+  </div>
+  <div id="cmfCap" class="abs card" style="left:110px;top:875px;width:1700px;padding:26px 40px;font-size:28px;text-align:center;line-height:1.4">
+    The discriminator compares the average change of the potential \(D_\psi\) along the <b>real</b> and <b style="color:#c9a400">model-predicted</b> transport segments.</div>
+</section>
+<section class="scene" id="s6b">
+  <div class="abs" style="left:110px;top:70px"><div class="eyebrow" data-in="0">Step 2 · <span class="mono">CAMF</span></div>
+    <h2 data-in="0.15" style="margin-top:14px">Theoretical and practical properties</h2></div>
+  <div id="s6props"></div>
+</section>
+<section class="scene" id="sf2">
+  <div class="abs" style="left:110px;top:56px"><div class="eyebrow" data-in="0">Figure 2 · quality across sampling budgets</div>
+    <h2 data-in="0.15" style="margin-top:12px;font-size:50px">Best target-domain quality on iMF-XL/2, from 1 to 250 NFE</h2></div>
+  <div class="abs card" id="f2card" style="left:284px;top:205px;width:1352px;height:628px"></div>
+  <div class="abs" id="f2leg" style="left:304px;top:222px;width:1312px;height:80px;background:url(assets/fig2_headline_nfe.png) 0 0/1312px 578px no-repeat"></div>
+  <div class="abs" id="f2l" style="left:304px;top:302px;width:645px;height:498px;background:url(assets/fig2_headline_nfe.png) 0 -80px/1312px 578px no-repeat"></div>
+  <div class="abs" id="f2r" style="left:949px;top:302px;width:667px;height:498px;background:url(assets/fig2_headline_nfe.png) -645px -80px/1312px 578px no-repeat"></div>
+  <div class="abs" id="f2cap" style="left:200px;top:860px;width:1520px;text-align:center;font-size:24px;color:var(--muted)"><b class="mono" style="color:var(--blue)">MF-T + CAMF</b> has the best target-domain quality, while <b class="mono">MF-T</b> initialization consistently improves performance. FID and FDD averaged over five target datasets.</div>
+</section>
+
+<!-- S7 RESULTS BARS -->
+<section class="scene" id="s7">
+  <div class="abs" style="left:110px;top:70px"><div class="eyebrow" data-in="0">Results · iMF-XL/2 · 4 NFE</div>
+    <h2 data-in="0.2" style="margin-top:14px;font-size:52px">Average FID over five target domains <span style="color:var(--muted);font-weight:600">(lower is better)</span></h2></div>
+  <div id="s7bars" class="abs" style="left:110px;top:250px;width:1700px;height:760px"></div>
+</section>
+
+<!-- S8 COMPARISON STRIPS -->
+<section class="scene" id="s8">
+  <div class="abs" style="left:110px;top:70px"><div class="eyebrow" data-in="0">Results · Birds (CUB) · 4 NFE</div>
+    <h2 data-in="0.2" style="margin-top:14px;font-size:52px">Comparing Adversarial Refinement Methods</h2></div>
+  <div id="s8hA" class="abs" style="left:350px;top:205px;width:700px;text-align:center"><span class="pill" style="font-size:24px;color:var(--muted);border-color:#d5dce5;background:#f4f6f9">Without <span class="mono">MF-T</span></span></div>
+  <div id="s8hB" class="abs" style="left:1110px;top:205px;width:700px;text-align:center"><span class="pill" style="font-size:24px">With <span class="mono">MF-T</span></span></div>
+  <div id="s8rows"></div>
+  <div class="abs" style="right:110px;top:1035px;font-size:20px;color:var(--muted)" data-in="1">FID / FDD are over the whole CUB set, not the samples shown.</div>
+</section>
+
+<!-- S9 STATS -->
+<section class="scene" id="s9">
+  <div class="abs" style="left:0;right:0;top:110px;text-align:center"><div class="eyebrow" data-in="0">At a glance</div>
+    <h2 data-in="0.2" style="margin-top:14px">One recipe across models, domains and budgets.</h2></div>
+  <div id="s9stats"></div>
+  <div id="s9teacher" class="abs card" style="left:260px;top:770px;width:1400px;height:150px;display:flex;align-items:center;justify-content:center;gap:60px;font-size:30px">
+    <div>SiT-XL/2 fine-tuned teacher<br><b style="font-size:40px">500 NFE · FID 10.47</b></div>
+    <div style="font-size:60px;color:var(--teal)">→</div>
+    <div><span class="mono">MF-T + CAMF</span><br><b style="font-size:40px;color:var(--blue)">4 NFE · FID 10.30</b></div>
+    <div style="font-size:22px;color:var(--muted);max-width:260px">average over five domains</div>
+  </div>
+</section>
+
+<!-- S10 GALLERY -->
+<section class="scene" id="s10">
+  <div class="abs" style="left:110px;top:70px"><div class="eyebrow" data-in="0">Target-domain generations</div>
+    <h2 data-in="0.2" style="margin-top:14px;font-size:52px"><span class="mono">MF-T + CAMF</span> · iMF-XL/2 · <span style="color:var(--blue)">4 NFE</span></h2></div>
+  <div id="s10grids"></div>
+  <div id="s10step" class="abs" style="left:0;right:0;top:985px;text-align:center;font-size:30px;font-weight:800;color:var(--teal);letter-spacing:2px"></div>
+</section>
+
+<!-- S11 DATA EFFICIENCY -->
+<section class="scene" id="s11">
+  <div class="abs" style="left:110px;top:80px"><div class="eyebrow" data-in="0">Data efficiency</div>
+    <h2 data-in="0.2" style="margin-top:14px">Better with <span style="color:var(--blue)">10%</span> of the data and <span style="color:var(--blue)">half</span> the steps.</h2></div>
+  <div id="s11a" class="abs card" style="left:200px;top:340px;width:700px;height:520px;padding:50px;text-align:center">
+    <div class="mono" style="font-size:44px">MF-T</div>
+    <div style="font-size:28px;color:var(--muted);margin-top:16px">target data</div>
+    <div style="height:40px;margin:14px 40px;background:#e5ecf4;border-radius:12px;overflow:hidden"><div id="s11da" style="height:100%;background:#9fb3c9;width:0"></div></div>
+    <div style="font-size:30px;font-weight:700">100% · 4 NFE</div>
+    <div style="font-size:30px;color:var(--muted);margin-top:40px">FID</div>
+    <div style="font-size:110px;font-weight:900;line-height:1" id="s11fa">0</div></div>
+  <div id="s11b" class="abs card" style="left:1020px;top:340px;width:700px;height:520px;padding:50px;text-align:center;border:3px solid var(--blue)">
+    <div class="mono" style="font-size:44px;color:var(--blue)">MF-T + CAMF</div>
+    <div style="font-size:28px;color:var(--muted);margin-top:16px">target data</div>
+    <div style="height:40px;margin:14px 40px;background:#e5ecf4;border-radius:12px;overflow:hidden"><div id="s11db" style="height:100%;background:var(--blue);width:0"></div></div>
+    <div style="font-size:30px;font-weight:700">10% · 2 NFE</div>
+    <div style="font-size:30px;color:var(--muted);margin-top:40px">FID</div>
+    <div style="font-size:110px;font-weight:900;line-height:1;color:var(--blue)" id="s11fb">0</div></div>
+  <div class="abs" style="left:0;right:0;top:900px;text-align:center;font-size:24px;color:var(--muted)" data-in="1">iMF-XL/2, averaged over CUB and Stanford Cars · FDD 293.58 → 285.81</div>
+</section>
+
+<!-- S12 OUTRO -->
+<section class="scene" id="s12">
+  <div class="abs" style="left:0;right:0;top:56px;text-align:center">
+    <div data-in="0" style="display:inline-block"><span class="pill">AAAI 2027</span></div>
+    <h1 data-in="0.1" style="margin:34px auto 0;max-width:1640px;font-size:64px">Continuous Adversarial <span style="color:var(--blue)">MeanFlow</span> for <span style="color:var(--blue)">Few-Step</span> Generative Adaptation from <span style="color:var(--blue)">Any</span> Parameterization</h1>
+  </div>
+  <div id="s12people"></div>
+  <div class="abs" data-in="1.3" style="left:0;right:0;top:650px;text-align:center;font-size:23px;color:var(--muted)"><b style="color:#c9a400">* equal contribution</b> &nbsp;·&nbsp; LIVIA · ILLS · ÉTS Montréal · Electronic Arts · Mila · CNRS · CentraleSupélec</div>
+  <div class="abs" data-in="1.4" style="left:0;right:0;top:690px;text-align:center;font-size:22px;color:var(--muted)">yara.mohammadi-bahram@livia.etsmtl.ca &nbsp;·&nbsp; zahra.dehghani-tafti.1@ens.etsmtl.ca</div>
+  <div class="abs" data-in="1.6" style="left:0;right:0;top:748px;display:flex;justify-content:center;gap:22px;font-size:23px;font-weight:700">
+    <div class="card" style="padding:14px 26px"><span style="color:var(--teal)">arXiv</span>&nbsp; arxiv.org/abs/2608.19540</div>
+    <div class="card" style="padding:14px 26px"><span style="color:var(--teal)">Code</span>&nbsp; github.com/yaramohamadi/CAMFT</div>
+    <div class="card" style="padding:14px 26px"><span style="color:var(--teal)">Project page</span>&nbsp; yasaman-dt.github.io/CAMFT</div></div>
+  <div class="logos" id="s12logos"></div>
+  <div class="badge27" id="s12badge"><img src="assets/logos/aaai27_white.png"><b>AAAI-27</b><span>MONTRÉAL</span></div>
+</section>
+
+<div class="footer" id="footer"><span class="mono" style="color:#8a98ab">CAMFT</span> · AAAI 2027</div>
+<div id="progress"></div>
+</div>
+<div id="controls">space: play/pause · ←/→: seek · R: restart</div>
+
+<script>
+// ---------- helpers ----------
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eout=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const L2=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const css=(el,o)=>Object.assign(el.style,o);
+function rise(el,p,dy=34){const c=el.classList&&el.classList.contains('lab')?'translate(-50%,-50%) ':'';css(el,{opacity:p,transform:`${c}translateY(${(1-p)*dy}px)`});}
+function pop(el,p){css(el,{opacity:clamp(p*1.6),transform:`scale(${lerp(.6,1,back(p))})`});}
+
+// seeded noise canvases (deterministic)
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function noiseCanvas(w,h,seed){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const d=x.createImageData(w,h);const r=rng(seed);
+  for(let i=0;i<w*h;i++){d.data[i*4]=r()*255;d.data[i*4+1]=r()*255;d.data[i*4+2]=r()*255;d.data[i*4+3]=255}x.putImageData(d,0,0);c.style.imageRendering='pixelated';return c}
+
+// crop from teaser (1855 x 1674)
+function teaserCrop(el,x0,y0,w0){const W=parseFloat(el.style.width),s=W/w0;
+  css(el,{backgroundImage:'url(assets/1_teaser.png)',backgroundSize:`${1855*s}px ${1674*s}px`,backgroundPosition:`${-x0*s}px ${-y0*s}px`,backgroundColor:'#fff'})}
+
+// ---------- scene timing ----------
+const SC=[
+ ['s2',0,17],['s4',17,35],['s5',35,52],['s6',52,63],['s6b',63,70],['sf2',70,79],
+ ['s8',79,92],['s10',92,101],['s12',101,109]];
+let TOTAL=109;
+const R={}; // per-scene renderers
+
+// ---------- S1 ----------
+const TITLE="Continuous Adversarial MeanFlow for Few-Step Generative Adaptation from Any Parameterization";
+const PEOPLE=[['yara','Yara Bahram',1,'PhD Student'],['zahra','Zahra Dehghani',1,'PhD Student'],['melodie','Mélodie Desbos',0,'PhD Student'],
+ ['granger','Eric Granger',0,'Professor'],['pablo','Pablo Piantanida',0,'Professor'],['shateri','Mohammadhadi Shateri',0,'Professor']];
+$('s1people').innerHTML=PEOPLE.map((p,i)=>`<div class="person" style="left:${220+i*260}px;top:330px"><img src="assets/people/${p[0]}.jpg"><b>${p[1]}${p[2]?'<span style="display:inline;color:#c9a400;font-size:24px">*</span>':''}</b><span>${p[3]||'&nbsp;'}</span></div>`).join('');
+const LOGOS=[['livia',46],['ets',72],['ills',66],['mila',48],['ea',44],['cnrs',72],['centrale',74]];
+$('s12people').innerHTML=$('s1people').innerHTML;
+['s1logos','s12logos'].forEach(id=>$(id).innerHTML=LOGOS.map(([k,h])=>`<img src="assets/logos/${k}.png" style="height:${h}px">`).join(''));
+function logosIn(id,t,t0){[...$(id).children].forEach((im,i)=>rise(im,eout(seg(t,t0+i*.12,t0+.6+i*.12)),20));}
+R.s1=t=>{const n=Math.round(TITLE.length*eio(seg(t,.4,2.4)));
+  $('title').innerHTML=TITLE.slice(0,n).replace(/(MeanFlow|Few-Step|Any)/g,'<span style="color:var(--blue)">$1</span>')+(t<2.8&&Math.floor(t*3)%2?'<span style="color:var(--teal)">|</span>':'');
+  [...document.querySelectorAll('#s1people .person')].forEach((p,i)=>{const q=seg(t,1.4+i*.18,2.1+i*.18);css(p,{opacity:clamp(q*1.6),transform:`translateY(${(1-eout(q))*40}px) scale(${lerp(.85,1,back(q))})`})});
+  logosIn('s1logos',t,3.6);pop($('s1badge'),seg(t,4.3,5.0));};
+// ---------- S2 : animated Figure 1 ----------
+const REDLOOP=[[1195,358],[1262,358],[1262,520],[595,520],[595,358],[680,358]],YLOOP=[[1195,1435],[1262,1435],[1262,1595],[595,1595],[595,1435],[680,1435]];
+function along(pts,u){const L=[];let tot=0;for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);L.push(d);tot+=d}
+  let r=(u%1)*tot;for(let i=0;i<L.length;i++){if(r<=L[i])return L2(pts[i],pts[i+1],r/L[i]);r-=L[i]}return pts[pts.length-1]}
+const S2T=[[4,'','','Source model families','iMF · SiT · DiT · JiT'],[5,'','','Target domains','CUB · ArtB · Caltech · Food · Cars'],[125,'×','up to ','Fewer NFEs','versus fine-tuned teachers'],[30,'%','~','Average FID reduction','MF-T + CAMF versus MF-T']];
+$('s2tiles').innerHTML=S2T.map((s,i)=>`<div class="abs card s2t" style="left:${1080+(i%2)*380}px;top:${660+Math.floor(i/2)*165}px;width:360px;height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+ <div style="font-size:50px;font-weight:900;color:var(--blue);line-height:1;letter-spacing:-1.5px"><small style="font-size:24px;letter-spacing:0">${s[2]}</small><b class="s2n">0</b>${s[1]}</div>
+ <div style="font-size:21px;font-weight:800;margin-top:8px">${s[3]}</div><div style="font-size:16px;color:var(--muted);margin-top:4px">${s[4]}</div></div>`).join('');
+R.s2=t=>{const show=(k,a,dy=0,dx=0)=>{const p=eout(seg(t,a,a+.7));css($('f1'+k),{opacity:p,transform:`translate(${(1-p)*dx}px,${(1-p)*dy}px)`})};
+  show('A',.5,0,-60);show('C',1.1,0,-40);show('D',3.8,0,-40);show('E',5.0,-80);show('F',6.6,-80);show('G',8.2,0,-60);show('H',8.7,0,-40);show('I',11.2,0,-40);
+  let sv='';
+  const rl=seg(t,1.8,3.8);if(rl>0&&rl<1){const p=along(REDLOOP,rl*9);sv+=`<circle cx="${p[0]}" cy="${p[1]}" r="16" fill="#b32020"/>`}
+  const yl=seg(t,9.3,11.1);if(yl>0&&yl<1){const p=along(YLOOP,yl*4);sv+=`<circle cx="${p[0]}" cy="${p[1]}" r="16" fill="#9c7f00"/>`}
+  $('f1svg').innerHTML=sv;
+  const ns=$('f1nsrc');ns.textContent='NFE = '+(rl>=1?'250 × 2':Math.round(500*rl));css(ns,{opacity:seg(t,1.8,2.1)*(1-seg(t,3.7,4.0))});
+  const nt=$('f1ntrg');nt.textContent='NFE = '+Math.min(4,Math.floor(yl*4)+(yl>0?1:0));css(nt,{opacity:seg(t,9.3,9.6)*(1-seg(t,11.1,11.4))});
+  [['s2mft',5.2,6.6],['s2camf',6.8,8.2]].forEach(([id,a,b])=>{const el=$(id);const p=eout(seg(t,a,a+.6));css(el,{opacity:p,transform:`translateX(${(1-p)*60}px)`,
+    boxShadow:`0 10px 34px rgba(20,36,62,.09),0 0 ${36*Math.sin(clamp((t-a)/(b-a))*Math.PI)}px rgba(93,159,210,.55)`})});
+  [...document.querySelectorAll('.s2t')].forEach((e,i)=>{pop(e,seg(t,11.8+i*.35,12.4+i*.35));e.querySelector('.s2n').textContent=Math.round(S2T[i][0]*eout(seg(t,12.0+i*.35,13.6+i*.35)));});
+};
+
+// ---------- S3 ----------
+const S3=[['iMF','u','Linear','u_\\phi(z_t,t,t)'],['SiT','v','Linear','v_\\phi(z_t)'],
+ ['DiT','\\epsilon','DDPM','\\tfrac{\\dot{\\bar\\alpha}_\\tau}{2\\bar\\alpha_\\tau}\\big(z_t-\\tfrac{\\epsilon_\\phi(z_t)}{\\sqrt{1-\\bar\\alpha_\\tau}}\\big)'],
+ ['JiT','x','Linear','\\tfrac{z_t-x_\\phi(z_t)}{t}']];
+const S3C=['#ff6666','#f39c4a','#9a7bd6','#2fb3a0'];
+$('s3cards').innerHTML=S3.map((c,i)=>`<div class="abs card s3c" style="left:110px;top:${270+i*185}px;width:930px;height:160px;display:flex;align-items:center;padding:0 34px;gap:30px;border-left:12px solid ${S3C[i]}">
+  <div style="width:110px;font-size:40px;font-weight:850">${c[0]}</div>
+  <div style="width:200px;font-size:24px;color:var(--muted);line-height:1.4">predicts <b style="font-size:34px;color:var(--ink)">\\(${c[1]}\\)</b><br>${c[2]} schedule</div>
+  <div class="s3f" style="flex:1;font-size:36px;text-align:center">\\(v=${c[3]}\\)</div></div>`).join('');
+R.s3=t=>{const cards=[...document.querySelectorAll('.s3c')];
+  cards.forEach((c,i)=>{const p=eout(seg(t,1.0+i*.45,1.7+i*.45));css(c,{opacity:p,transform:`translateX(${(1-p)*-120}px)`});
+    css(c.querySelector('.s3f'),{opacity:seg(t,3.0+i*.35,3.6+i*.35)});});
+  let s='';cards.forEach((c,i)=>{const p=eio(seg(t,4.6+i*.2,5.8+i*.2));if(p<=0)return;const y0=350+i*185,x0=1040,x1=1290,y1=555;
+    const xe=lerp(x0,x1,p),ye=y0+(y1-y0)*p;
+    s+=`<path d="M${x0} ${y0} C ${x0+140} ${y0}, ${x1-140} ${y1}, ${x1} ${y1}" fill="none" stroke="${S3C[i]}" stroke-width="7" stroke-dasharray="1400" stroke-dashoffset="${1400*(1-p)}" opacity=".9"/>`;});
+  const g=eio(seg(t,7.4,8.1));
+  s+=`<line x1="1550" y1="680" x2="1550" y2="${680+80*g}" stroke="#5d9fd2" stroke-width="8" opacity="${g}"/>`;
+  $('s3svg').innerHTML=s;
+  pop($('s3hub'),seg(t,0,.6));pop($('s3gen'),seg(t,7.8,8.5));
+  css($('s3hub'),{boxShadow:`0 0 ${40*Math.sin(clamp((t-5.8)/1.2)*Math.PI)}px rgba(93,159,210,.8)`});
+};
+
+// ---------- S4 ----------
+const ARW=(id,c)=>`<marker id="${id}" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="${c}"/></marker>`;
+function tri(x,y,dx,dy,col,s=16){const n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n;return `<path class="ah" d="M${x} ${y} L${x-ux*s*1.6-uy*s} ${y-uy*s*1.6+ux*s} L${x-ux*s*1.6+uy*s} ${y-uy*s*1.6-ux*s} Z" fill="${col}"/>`}
+function vline(x,y1,y2,p,col='#000',w=5,dash=''){if(p<=0)return'';const ye=y1+(y2-y1)*p,hs=16,yl=ye-Math.sign(y2-y1)*hs*1.4;return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${p>.3?yl:ye}" stroke="${col}" stroke-width="${w}" ${dash}/>`+(p>.3?tri(x,ye,0,y2-y1,col,hs):'')}
+function hline(x1,x2,y,p,col='#000',w=5,dash='stroke-dasharray="2 14" stroke-linecap="round"',arrow=true){if(p<=0)return'';const xe=x1+(x2-x1)*p;return `<line x1="${x1}" y1="${y}" x2="${arrow&&p>.3?xe-22:xe}" y2="${y}" stroke="${col}" stroke-width="${w}" ${dash}/>`+(arrow&&p>.3?tri(xe,y,1,0,col,16):'')}
+const DEFS=`<defs>${ARW('ah_k','#000')}${ARW('ah_g','#bbb')}</defs>`;
+R.s4=t=>{css($('mfaF'),{opacity:seg(t,.2,.6)});
+  pop($('mfaR'),seg(t,.4,1.0));
+  const lk=seg(t,1.0,1.4);const sh=$('mfaLock').querySelector('.shackle');sh.style.transform=`translateY(${-9*(1-eout(lk))}px)`;css($('mfaLock'),{transform:`scale(${1+.25*Math.sin(seg(t,1.25,1.55)*Math.PI)})`});
+  const pin=eout(seg(t,.9,1.5));['mfa_i1','mfa_i2','mfa_i3','mfa_i3b'].forEach(i=>rise($(i),pin,-30));
+  const po=seg(t,1.5,2.0);['mfa_o1','mfa_o2'].forEach((i,k)=>rise($(i),eout(seg(t,1.7+k*.2,2.3+k*.2)),20));
+  const pinit=eio(seg(t,2.3,3.2));css($('mfaInit'),{opacity:seg(t,2.5,3.0)});
+  pop($('mfaY'),seg(t,3.2,3.8));const pj=eout(seg(t,3.6,4.2));['mfa_j1','mfa_j2','mfa_j3'].forEach(i=>rise($(i),pj,-30));
+  pop($('mfaV'),seg(t,4.2,4.7));const pu=seg(t,4.8,5.3);rise($('mfaU'),eout(pu),20);
+  $('mfaU').style.textShadow=`0 0 ${30*Math.sin(clamp((t-5.3)/1.2)*Math.PI)}px rgba(224,184,0,.9)`;
+  $('mfaSvg').innerHTML=DEFS+vline(180,180,228,pin)+vline(305,180,228,pin)+vline(430,180,228,pin,'#bbb',5,'stroke-dasharray="10 8"')
+    +vline(305,535,592,po)+hline(553,903,385,pinit)+vline(1035,180,230,pj)+vline(1158,180,230,pj)+vline(1282,180,230,pj)
+    +vline(1158,535,558,seg(t,4.1,4.3),'#000',5).replace(/<path class="ah"[^>]*\/>/,'')+vline(1158,715,778,pu);
+  css($('mfaV'),{boxShadow:`0 0 ${50*Math.sin(clamp((t-5.6)/1.2)*Math.PI)}px rgba(224,184,0,.9)`});
+  const z=eio(seg(t,6.9,7.6)),S=.75*(1+1.2*z),P=[1155,636];
+  css($('mfa'),{transform:`translate(${(.75-S)*P[0]}px,${(.75-S)*P[1]}px) scale(${S})`,opacity:1-seg(t,7.0,7.5)});
+  const z2=eio(seg(t,7.3,8.2));css($('s3wrap'),{opacity:z2,transform:`scale(${lerp(.2,1,z2)})`});
+  css($('s4h2a'),{opacity:eout(seg(t,.15,.85))*(1-seg(t,6.9,7.3))});rise($('s4h2b'),eout(seg(t,7.5,8.2)),20);
+  R.s3(t-7.6);
+};
+// ---------- S5 : AFM / CAFM / CAMF (geometry ported from the project page) ----------
+const PN=[['AFM','\\widehat{z}_r=G_\\theta(z_t)','Compares endpoint distributions. As the interval shrinks, both collapse to \\(z_t\\): the signal fades.'],
+ ['CAFM','','Scores the tangent \\(v_\\theta\\). Over long jumps the straight tangent misses the curved ODE path.'],
+ ['CAMF (ours)','\\widehat{z}_r=z_t-(t-r)u_\\theta','Scores the finite jump of \\(u_\\theta\\) against the real endpoint. Works at every interval.']];
+$('s5panels').innerHTML=PN.map((p,i)=>`<div class="abs card s5p" style="left:${110+i*580}px;top:270px;width:540px;height:630px;padding:22px 26px;${i==2?'border:3px solid var(--blue)':''}">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:36px;font-weight:850;${i==2?'color:var(--blue)':''}">${p[0]}</div><div class="s5badge" style="position:static;padding:6px 16px;border-radius:999px;font-weight:800;font-size:20px;color:#fff"></div></div>
+  <div style="position:relative;margin-top:10px"><svg viewBox="0 0 300 200" width="488" height="325" class="s5svg"></svg><div class="s5lab" style="position:absolute;inset:0"></div></div>
+  <div style="font-size:23px;line-height:1.4;color:var(--muted);margin-top:10px">${p[2]}</div></div>`).join('');
+const ink='#14243e',gray='#89929d',yel='#d7b21b',blu='#5d9fd2',red='#d95a62';
+function arrow(a,b,c,w=3,clear=0,dash=false){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<=clear+.5)return'';const ux=dx/L,uy=dy/L,av=L-clear,h=Math.min(5*w,av*.65),hf=Math.min(2.6*w,h*.55),s=[a[0]+ux*clear,a[1]+uy*clear],bs=[b[0]-ux*h,b[1]-uy*h];
+ return(av-h>.5?`<line x1="${s[0]}" y1="${s[1]}" x2="${bs[0]}" y2="${bs[1]}" stroke="${c}" stroke-width="${Math.min(w,av/3)}" stroke-linecap="round" ${dash?'stroke-dasharray="2.5 4"':''}/>`:'')+`<path d="M${b[0]} ${b[1]} L${bs[0]-uy*hf} ${bs[1]+ux*hf} L${bs[0]+uy*hf} ${bs[1]-ux*hf} Z" fill="${c}"/>`}
+const dot=(p,c,r=4,o=1)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}" opacity="${o}"/>`;
+const bz=(p0,p1,p2,p3,t)=>{const s=1-t;return[s*s*s*p0[0]+3*s*s*t*p1[0]+3*s*t*t*p2[0]+t*t*t*p3[0],s*s*s*p0[1]+3*s*s*t*p1[1]+3*s*t*t*p2[1]+t*t*t*p3[1]]};
+const CO=[[-14,-6],[-4,-13],[8,-10],[15,0],[7,12],[-7,10],[-17,5],[0,1],[12,-17],[-11,-17],[20,9]];
+const cloud=(c,col,s,r)=>CO.map(([x,y])=>dot([c[0]+x*s,c[1]+y*s],col,r)).join('');
+const lab=(x,y,tex,col='#14243e')=>`${x}|${y}|${tex}|${col}§`;
+const zsub=(b,s,hat)=>(hat?`\\widehat{${b}}`:b)+`_{${s.replace('θ','\\theta')}}`;
+const S5N=[[],[],[]];window.S5PENDING=[];
+function setLabs(i,str){const box=document.querySelectorAll('.s5lab')[i];const items=str.split('§').filter(Boolean);
+  items.forEach((it,k)=>{let [x,y,tex,col]=it.split('|');tex=tex.replace('ε','\\epsilon');let n=S5N[i][k];
+    if(!n||n.dataset.tex!==tex){if(!n){n=document.createElement('div');n.className='s5m';box.appendChild(n);S5N[i][k]=n}
+      n.dataset.tex=tex;n.innerHTML='\\('+tex+'\\)';window.S5PENDING.push(n);if(window.MathJax?.typesetPromise&&window.S5READY)MathJax.typesetPromise([n]);}
+    css(n,{display:'block',position:'absolute',left:(x/300*100)+'%',top:(y/200*100)+'%',transform:'translate(-50%,-50%)',color:col,fontSize:'25px',whiteSpace:'nowrap'});});
+  for(let k=items.length;k<S5N[i].length;k++)S5N[i][k].style.display='none';}
+function drawS5(d){const svgs=[...document.querySelectorAll('.s5svg')],labs=[...document.querySelectorAll('.s5lab')];
+ const frame=`<rect x="5" y="5" width="290" height="190" rx="7" fill="none" stroke="#d7dfe8" stroke-width="1.05" stroke-dasharray="2.5 4"/>`;
+ // AFM
+ const st=[48,158],pred=L2(st,[160,50],d),real=L2(st,[205,106],d);
+ svgs[0].innerHTML=frame+`<circle cx="${pred[0]}" cy="${pred[1]}" r="25" fill="none" stroke="${red}" stroke-width="1.25" stroke-dasharray="2.5 3" opacity="${clamp(1-d)}"/>`+arrow(st,pred,yel,3)+cloud(pred,yel,.78,4)+cloud(real,blu,.78,4)+dot(st,ink,5.2);
+ setLabs(0,lab(st[0]-7,st[1]+16,zsub('z','t'))+lab(real[0]+26,real[1]+9,zsub('z','r'),blu)+lab(pred[0]-6,pred[1]-30,zsub('z','r',1),'#a8890f'));
+ // CAFM + CAMF shared geometry
+ const zt=[82,158.9],xp=[278,88],ep=[18,182],vs=[xp[0]-zt[0],xp[1]-zt[1]],vn=Math.hypot(...vs);
+ const c0=zt,c1=[133.333,129.127],c2=[195,87],c3=[236,24];
+ const tdir=[c1[0]-c0[0],c1[1]-c0[1]],tn=Math.hypot(...tdir),tu=[tdir[0]/tn,tdir[1]/tn];
+ const curve=`<path d="M${c0} C${c1}, ${c2}, ${c3}" fill="none" stroke="#e6a04b" stroke-width="3.2" opacity=".96" stroke-linecap="round" stroke-dasharray="8 7"/>`;
+ const axis=`<line x1="${ep[0]}" y1="${ep[1]}" x2="${xp[0]}" y2="${xp[1]}" stroke="${gray}" stroke-width="2.4" stroke-linecap="round"/>`;
+ const proj=p=>{const q=[p[0]-zt[0],p[1]-zt[1]],f=(q[0]*vs[0]+q[1]*vs[1])/(vn*vn);return[zt[0]+vs[0]*f,zt[1]+vs[1]*f]};
+ const zh=bz(c0,c1,c2,c3,d),zr=proj(zh),ru=[vs[0]/vn,vs[1]/vn],rd=Math.hypot(zr[0]-zt[0],zr[1]-zt[1]),tp=tu[0]*ru[0]+tu[1]*ru[1];
+ const tip=[zt[0]+tu[0]*rd/tp,zt[1]+tu[1]*rd/tp],vt=L2(zt,tip,.38);
+ svgs[1].innerHTML=frame+axis+curve+dot(ep,'#e8ebef',5.2)+dot(xp,'#e8ebef',5.2)+(Math.hypot(vt[0]-zt[0],vt[1]-zt[1])>6?arrow(vt,tip,red,2.5,0,true):'')+arrow(zt,zr,blu,3.1,6)+arrow(zt,vt,yel,3.5,6)+dot(zr,blu,5.2)+dot(tip,yel,5.2)+dot(zt,ink,5.2);
+ setLabs(1,lab(zt[0]-6,zt[1]+16,zsub('z','t'))+lab(28,186,'ε')+lab(276,76,'x')+lab(zr[0]+4,zr[1]+16,zsub('z','r'),blu)+lab(tip[0]+6,tip[1]-15,zsub('z','r',1),'#a8890f')+lab(zt[0]+.5*(vt[0]-zt[0])+16*tu[1],zt[1]+.5*(vt[1]-zt[1])-16*tu[0],zsub('v','θ'),'#a8890f'));
+ svgs[2].innerHTML=frame+axis+curve+dot(ep,'#e8ebef',5.2)+dot(xp,'#e8ebef',5.2)+arrow(zt,zr,blu,3.1,6)+arrow(zt,zh,yel,3.1,6)+dot(zr,blu,5.2)+dot(zh,yel,5.2)+dot(zt,ink,5.2);
+ setLabs(2,lab(zt[0]-6,zt[1]+16,zsub('z','t'))+lab(14,186,'ε')+lab(276,76,'x')+lab(zr[0]+4,zr[1]+16,zsub('z','r'),blu)+lab(zh[0]-4,zh[1]-16,zsub('z','r',1),'#a8890f')+lab(zt[0]+.44*(zh[0]-zt[0])-10,zt[1]+.44*(zh[1]-zt[1])-18,zsub('u','θ'),'#a8890f'));
+ const bd=[...document.querySelectorAll('.s5badge')];
+ const set=(el,ok)=>{el.textContent=ok?'works':'fails';el.style.background=ok?'#2a9d6a':red};
+ set(bd[0],d>.35);set(bd[1],d<.45);set(bd[2],true);
+}
+R.s5=t=>{[...document.querySelectorAll('.s5p')].forEach((p,i)=>rise(p,eout(seg(t,.5+i*.35,1.2+i*.35)),50));
+  // interval schedule: start medium, shrink to small, grow to large, settle
+  let d;if(t<3)d=.6;else if(t<6.5)d=lerp(.6,.04,eio(seg(t,3,6.5)));else if(t<8.2)d=.04;else if(t<12.5)d=lerp(.04,1,eio(seg(t,8.2,12.5)));else if(t<14.3)d=1;else d=lerp(1,.6,eio(seg(t,14.3,16.2)));
+  drawS5(d);css($('s5knob'),{left:(d*100)+'%'});
+  [...document.querySelectorAll('.s5badge')].forEach(b=>b.style.opacity=seg(t,2.2,2.8));
+};
+
+// ---------- S6 ----------
+const PROPS=[['Well-conditioned for every finite interval \\(r\\lt t\\)','for a Lipschitz discriminator'],['Recovers CAFM in the limit \\(r\\to t\\)','for a differentiable discriminator'],['No Jacobian-vector product','uses potential differences instead'],['No gradient penalty','unlike raw-endpoint adversarial flow models']];
+$('s6props').innerHTML=PROPS.map((p,i)=>`<div class="chip s6c" style="left:${110+(i%2)*870}px;top:${290+Math.floor(i/2)*250}px;width:830px;height:210px;font-size:34px;padding:40px 44px">${p[0]}<small style="font-size:26px;margin-top:14px">${p[1]}</small></div>`).join('');
+R.s6b=t=>{[...document.querySelectorAll('.s6c')].forEach((c,i)=>pop(c,seg(t,.5+i*.45,1.2+i*.45)));};
+const CMF_PATH=[[245,585],[245,560],[600,560],[600,30],[835,30],[835,60]];
+R.s6=t=>{css($('cmfF'),{opacity:seg(t,.2,.6)});
+  const pi0=eout(seg(t,.4,1.0));document.querySelectorAll('.cin0').forEach(e=>rise(e,pi0,-30));
+  pop($('cmfY'),seg(t,.5,1.1));pop($('cmfV'),seg(t,1.2,1.7));rise($('cmfJ'),eout(seg(t,1.7,2.3)),20);
+  const pinit=eio(seg(t,2.3,3.1));css($('cmfInit'),{opacity:seg(t,2.4,2.9)});
+  const D=[...document.querySelectorAll('.cD')];D.forEach((d,i)=>pop(d,seg(t,3.0+i*.35,3.6+i*.35)));
+  const pin=[1,2,3].map(k=>eout(seg(t,3.9+k*.25,4.5+k*.25)));
+  [1,2,3].forEach(k=>document.querySelectorAll('.cin'+k).forEach(e=>rise(e,pin[k-1],-30)));
+  // the predicted endpoint travels from the generator jump to the first discriminator
+  const tr=seg(t,4.0,5.0),dot=$('cmfDot');css(dot,{opacity:tr>0&&tr<1?1:0});if(tr>0){const p=along(CMF_PATH,Math.min(tr,.999));css(dot,{left:p[0]+'px',top:p[1]+'px'})}
+  const pout=eout(seg(t,5.3,5.9));document.querySelectorAll('.cout').forEach(e=>rise(e,pout,-20));
+  rise($('cmfAf'),eout(seg(t,6.1,6.8)),30);rise($('cmfAr'),eout(seg(t,6.7,7.4)),30);
+  let sv=DEFS+[152,246,338].map(x=>vline(x,135,176,pi0)).join('')+vline(246,403,423,seg(t,1.1,1.3)).replace(/<path class="ah"[^>]*\/>/,'')+vline(246,540,578,seg(t,1.6,1.9))
+    +hline(432,690,297,pinit);
+  const dd=seg(t,3.6,4.2);sv+=hline(1067,1128,297,dd,'#000',5,'stroke-dasharray="2 14" stroke-linecap="round"',false)+hline(1502,1568,297,dd,'#000',5,'stroke-dasharray="2 14" stroke-linecap="round"',false);
+  [[837,932],[1272,1366],[1712,1806]].forEach((xs,k)=>xs.forEach(x=>sv+=vline(x,138,182,pin[k])));
+  [885,1320,1760].forEach(x=>sv+=vline(x,408,450,pout));
+  $('cmfSvg').innerHTML=sv;
+  rise($('cmfCap'),eout(seg(t,7.6,8.3)));
+};
+R.sf2=t=>{rise($('f2card'),eout(seg(t,.2,.8)),30);css($('f2leg'),{opacity:seg(t,.8,1.4)});
+  const pl=eio(seg(t,1.4,4.4)),pr=eio(seg(t,1.9,4.9));
+  $('f2l').style.clipPath=`inset(0 ${100-100*pl}% 0 0)`;$('f2r').style.clipPath=`inset(0 ${100-100*pr}% 0 0)`;
+  rise($('f2cap'),eout(seg(t,5.2,5.9)));};
+// ---------- S7 bars ----------
+const BARS=[['Without MF-T'],['AFM',21.98],['CAFM',81.03],['CAMF',17.27],['With MF-T'],['MF-T',13.13],['MF-T + AFM',9.01],['MF-T + CAFM',77.53],['MF-T + CAMF (ours)',7.88]];
+const BX=1150/30; // px per FID unit, axis to 30
+(()=>{let y=0,h='';BARS.forEach((b,i)=>{if(b.length==1){h+=`<div class="abs s7g" style="left:0;top:${y+10}px;font-size:22px;font-weight:800;letter-spacing:3px;color:var(--teal);text-transform:uppercase">${b[0]}</div>`;y+=56;return}
+  const ours=b[0].includes('ours'),col=ours?'var(--blue)':b[0].includes('CAFM')?'#e9a3a8':'#b9c6d6';
+  h+=`<div class="bar-row s7r" style="top:${y}px"><div class="bar-label" style="${ours?'color:var(--blue)':''}">${b[0]}</div><div class="bar" style="background:${col};width:0"></div><div class="bar-val" style="${ours?'color:var(--blue)':''}"></div></div>`;y+=74;});
+ $('s7bars').innerHTML=h;})();
+R.s7=t=>{let k=0;document.querySelectorAll('.s7g').forEach((g,i)=>css(g,{opacity:seg(t,.4+i*3,.9+i*3)}));
+  [...document.querySelectorAll('.s7r')].forEach((r,i)=>{const b=BARS.filter(x=>x.length>1)[i],st=i<3?.8+i*.5:4.0+(i-3)*.55,p=eio(seg(t,st,st+1.2)),v=b[1]*p;
+    const bar=r.children[1],val=r.children[2],w=Math.min(v,30)*BX;bar.style.width=w+'px';css(r,{opacity:seg(t,st-.2,st+.1)});
+    val.style.left=(356+w+18)+'px';val.textContent=p>0?v.toFixed(2)+(b[1]>30&&v>30?'  ≫ off scale':''):'';
+    if(b[0].includes('ours')){const g=seg(t,st+1.3,st+2);r.children[1].style.boxShadow=`0 0 ${30*g}px rgba(36,92,168,.6)`;val.innerHTML=p>0?`${v.toFixed(2)} <span style="font-size:22px;color:var(--teal);opacity:${g}">best</span>`:''}});};
+
+// ---------- S8 comparison strips ----------
+const STRIP=[['CAMF',1,[2.88,84.24],[9.34,367.57]],['AFM',0,[3.01,75.72],[10.06,589.22]],['CAFM',0,[79.00,891.57],[77.55,1083.80]]];
+const s8cell=(src,fid,fdd,ours)=>`<div class="s8c" style="position:relative;width:700px"><div style="position:relative;width:700px;height:173px;border-radius:10px;overflow:hidden;${ours?'outline:4px solid var(--blue);outline-offset:3px':''}"><img src="assets/${src}" style="width:100%;height:100%;display:block"><div class="s8wipe" style="position:absolute;inset:0;background:#fff"></div></div>
+  <div style="margin-top:10px;text-align:center;font-size:23px;color:var(--muted)">FID <b style="color:var(--ink)">${fid.toFixed(2)}</b> · FDD <b style="color:var(--ink)">${fdd.toFixed(2)}</b></div></div>`;
+$('s8rows').innerHTML=STRIP.map((s,i)=>`<div class="abs s8r" style="left:110px;top:${275+i*240}px;width:1700px;height:225px;display:flex;align-items:flex-start;gap:60px">
+  <div class="s8lab" style="width:180px;padding-top:62px;font-size:31px;font-weight:850;${s[1]?'color:var(--blue)':''}">${s[0]}${s[1]?'<div style="font-size:21px;font-weight:700">(ours)</div>':''}</div>
+  ${s8cell(s[0].toLowerCase()+'_nfe4.jpg',s[3][0],s[3][1],0)}${s8cell('mft'+s[0].toLowerCase()+'_nfe4.jpg',s[2][0],s[2][1],s[1])}</div>`).join('');
+R.s8=t=>{rise($('s8hA'),eout(seg(t,.4,1.0)),20);rise($('s8hB'),eout(seg(t,4.6,5.2)),20);
+  [...document.querySelectorAll('.s8r')].forEach((r,i)=>{rise(r.querySelector('.s8lab'),eout(seg(t,.8+i*.9,1.4+i*.9)),20);
+    const c=r.querySelectorAll('.s8c');
+    [[c[0],1.0+i*.9],[c[1],5.0+i*.9]].forEach(([el,a])=>{css(el,{opacity:seg(t,a,a+.3)});el.querySelector('.s8wipe').style.transform=`translateX(${eio(seg(t,a,a+.9))*100}%)`;});});
+};
+// ---------- S9 stats ----------
+const STATS=[[4,'','Source model families','iMF · SiT · DiT · JiT'],[5,'','Target domains','CUB · ArtBench · Caltech · Food · Cars'],[125,'×','Fewer NFEs, up to','versus fine-tuned teachers'],[30,'%','Avg. FID reduction, ~','MF-T + CAMF versus MF-T']];
+$('s9stats').innerHTML=STATS.map((s,i)=>`<div class="stat card s9s" style="left:${110+i*430}px;top:330px"><b>0</b><span>${s[2]}</span><i>${s[3]}</i></div>`).join('');
+R.s9=t=>{[...document.querySelectorAll('.s9s')].forEach((e,i)=>{const p=seg(t,.6+i*.4,1.3+i*.4);pop(e,p);const c=eout(seg(t,.8+i*.4,2.4+i*.4));
+  e.firstChild.textContent=(i==3?'~':'')+Math.round(s9v(i)*c)+STATS[i][1];});
+  rise($('s9teacher'),eout(seg(t,3.6,4.4)));};
+const s9v=i=>STATS[i][0];
+// small label fix: show "Up to" in caption, not the number
+STATS[2][2]='Fewer NFEs (up to)';STATS[3][2]='Average FID reduction';
+document.querySelectorAll('.s9s span').forEach((s,i)=>s.textContent=STATS[i][2]);
+
+// ---------- S10 gallery with 4-step "denoise" reveal ----------
+const GAL=[['g_birds.png','Birds (CUB)'],['g_art.png','ArtBench-10'],['g_caltech.png','Caltech-101'],['g_food.png','Food-101'],['g_cars.png','Stanford Cars']];
+$('s10grids').innerHTML=GAL.map((g,i)=>`<div class="abs s10g" style="left:${110+i*345}px;top:260px;width:320px">
+ <div style="position:relative;width:320px;height:640px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(20,36,62,.18)">
+   <div style="position:absolute;left:0;top:0;width:320px;height:320px;background:url(assets/${g[0]}) 0 0/640px 640px"></div>
+   <div style="position:absolute;left:0;top:320px;width:320px;height:320px;background:url(assets/${g[0]}) -320px -320px/640px 640px"></div>
+   <div class="s10n" style="position:absolute;inset:0"></div></div>
+ <div style="text-align:center;font-size:26px;font-weight:800;margin-top:14px">${g[1]}</div></div>`).join('');
+document.querySelectorAll('.s10n').forEach((n,i)=>{const c=noiseCanvas(80,160,99+i);c.style.width='100%';c.style.height='100%';n.appendChild(c)});
+R.s10=t=>{[...document.querySelectorAll('.s10g')].forEach((g,i)=>{const p=eout(seg(t,.4+i*.35,1.2+i*.35));css(g,{opacity:p,transform:`translateY(${(1-p)*40}px) scale(${lerp(.94,1,p)})`});
+  g.querySelector('.s10n').style.opacity=0;g.firstElementChild.style.filter='none';});
+  const s=$('s10step');s.textContent='4 network evaluations per image · uncurated samples';css(s,{opacity:seg(t,2.6,3.2)});};
+
+// ---------- S11 ----------
+R.s11=t=>{rise($('s11a'),eout(seg(t,.5,1.2)));rise($('s11b'),eout(seg(t,.9,1.6)));
+  const p=eio(seg(t,1.6,3));$('s11da').style.width=(100*p)+'%';$('s11db').style.width=(10*p)+'%';
+  const q=eout(seg(t,2.6,4.4));$('s11fa').textContent=(8.48*q).toFixed(2);$('s11fb').textContent=(6.86*q).toFixed(2);
+  css($('s11b'),{boxShadow:`0 0 ${50*seg(t,4.4,5)}px rgba(36,92,168,.35)`});};
+R.s12=t=>{[...document.querySelectorAll('#s12people .person')].forEach((p,i)=>{const q=seg(t,.4+i*.12,1.0+i*.12);css(p,{opacity:clamp(q*1.6),transform:`translateY(${(1-eout(q))*40}px) scale(${lerp(.85,1,back(q))})`})});logosIn('s12logos',t,1.9);pop($('s12badge'),seg(t,2.5,3.1));};
+
+// ---------- engine ----------
+function seek(T){
+  for(const [id,a,b] of SC){const el=$(id);const on=T>=a&&T<=b;el.style.visibility=on?'visible':'hidden';if(!on)continue;
+    const lt=T-a;el.style.opacity=Math.min(id==='s1'?seg(T,0,.4):seg(lt,0,.45),id==='s12'?1:1-seg(T,b-.45,b));
+    el.querySelectorAll('[data-in]').forEach(e=>rise(e,eout(seg(lt,+e.dataset.in,+e.dataset.in+.7))));
+    R[id](lt,b-a);}
+  $('progress').style.width=(100*T/TOTAL)+'%';
+  {const cur=SC.find(([id,a,b])=>T>=a&&T<=b);$('footer').style.opacity=cur&&cur[0]!=='s1'&&cur[0]!=='s12'?1:0;}
+}
+window.seek=seek;window.TOTAL=TOTAL;
+window.ready=async()=>{await document.fonts.ready;if(window.MathJax?.startup?.promise)await MathJax.startup.promise;drawS5(.6);drawS5(.04);drawS5(1);await MathJax.typesetPromise(window.S5PENDING);window.S5READY=1;
+  await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>i.onload=i.onerror=r)));
+  // preload css bg images
+  await Promise.all(['1_teaser.png','fig2_headline_nfe.png',...GAL.map(g=>g[0])].map(f=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src='assets/'+f})));return true};
+// preview playback
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+const REC=location.search.includes('record');
+if(REC){$('controls').remove();document.body.style.background='#fff';}
+if(location.search.includes('still')){$('progress').style.display='none';$('footer').style.display='none';}
+let T=0,playing=!REC,last=null;
+function loop(ts){if(last!=null&&playing){T+=(ts-last)/1000;if(T>TOTAL)T=0;}last=ts;seek(T);requestAnimationFrame(loop)}
+if(!REC)window.ready().then(()=>requestAnimationFrame(loop));
+addEventListener('keydown',e=>{if(e.key===' ')playing=!playing;if(e.key==='ArrowRight')T=Math.min(TOTAL,T+3);if(e.key==='ArrowLeft')T=Math.max(0,T-3);if(e.key==='r')T=0;});
+const h=location.hash.match(/t=([\d.]+)/);if(h)T=+h[1];
+</script>
+</body>
+</html>
